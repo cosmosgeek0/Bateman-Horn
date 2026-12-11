@@ -1,0 +1,293 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\one}{\mathbf 1}
+\title{Quotient transforms of fixed polynomial prime tuples and a moment transition for quadratic roots}
+\author{\small\texttt{admin@cosmosgeek.org}\\[-1pt]\small\texttt{b321014@iiit-bh.ac.in}}
+\date{12 December 2026\\\small Research draft --- MathDB \#406223}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a Dirichlet transform of genuine prime divisors of fixed polynomial values, weighted by the complementary integer factors. For arbitrary admissible fixed families we prove uniform summability on the right half-plane, including overlapping complementary divisors and exceptional prime powers. The predicted Bateman--Horn transform has an exact Euler product of joint $p$-adic valuation probabilities; its normalization at the boundary is independent of the singular series. Convergence to that product on a set with an interior accumulation point would imply Bateman--Horn for the original family, with no uniform prime-value conjecture in the varying quotient polynomials required. For the roots of $a^2+1\equiv0\pmod p$ at actual prime moduli $Y<p\le2Y$ we prove a uniform upper bound down to $a\asymp\sqrt Y$ by combining elementary complementary-divisor switching with an interior-range published quadratic sieve estimate. This gives an unconditional inverse-quotient moment asymptotic below exponent $1/2$, and a uniform, power-decaying tail at the prime-value scale above $1/2$. We specify the still-unproved supercritical estimate and show precisely why the subcritical asymptotic cannot determine the prime stratum. No nonlinear prime-value infinitude is proved, and priority is not asserted.
+\end{abstract}
+
+\section{Fixed families and a transform of actual primes}
+Let $f_1,\dots,f_k\in\Z[t]$ be distinct primitive irreducible polynomials of positive degrees $d_i$ and positive leading coefficients. Set $F=\prod_i f_i$, $d_* =\prod_i d_i$, and $r_F(p)=\#\{b\bmod p:p\mid F(b)\}$. Assume $r_F(p)<p$ for every prime. This is the setting of the full Bateman--Horn conjecture \cite{BH,MathDB}:
+\[
+Q_F(x):=\#\{1\le n\le x: f_i(n)\text{ prime for all }i\}
+\sim\frac{\Sg_F}{d_*}\frac{x}{(\log x)^k},\qquad
+\Sg_F=\prod_p\frac{1-r_F(p)/p}{(1-1/p)^k}.
+\]
+Primitivity follows from admissibility if it is not imposed explicitly. All products not absolutely convergent are in increasing prime order. The number-field Mertens theorem \cite[Theorem 1]{GL}, applied to the root fields, gives
+\begin{equation}\label{rootmertens}
+\sum_{p\le z}\frac{r_{f_i}(p)}p=\log\log z+c_i+o(1).
+\end{equation}
+To see the identification, replace $f_i(t)$ with the monic integral polynomial $a_i^{d_i-1}f_i(t/a_i)$, where $a_i$ is its leading coefficient. Outside finitely many primes, roots correspond to prime ideals of degree one; the higher-degree ideal reciprocal sum converges. Outside the primes dividing pairwise resultants the root sets are disjoint. Consequently $\sum_{p\le z}r_F(p)/p=k\log\log z+O_F(1)$, the singular series converges strictly positively, and
+\begin{equation}\label{Vmertens}
+\prod_{p\le z}(1-r_F(p)/p)\asymp_F(\log z)^{-k}.
+\end{equation}
+The October 2026 theorem of Grimmelt, Merikoski, Pandey and Pascadi \cite{GMPP} for almost all small quadratic shifts does not specialize to a prescribed shift. We do not average the coefficients or shifts in our statements.
+
+For $X$ sufficiently large that $f_i(n)>1$ on $X<n\le2X$, define, for $s\in\mathbb C$,
+\begin{equation}\label{Tdef}
+T_X(s)=\frac{(\log X)^k}{X}\sum_{X<n\le2X}
+\prod_{i=1}^k\left(\sum_{p\mid f_i(n)\atop p\ \mathrm{prime}}(f_i(n)/p)^{-s}\right).
+\end{equation}
+The inner sum uses distinct rational primes, not prime powers and not multiplicity. It is a finite entire function of $s$. For $\mathbf m=(m_1,\ldots,m_k)\in\N^k$, let $M=[m_1,\ldots,m_k]$ and $q(\mathbf m)=\prod_i m_i$. Write $N_{\mathbf m}(X)$ for the number of $n\in(X,2X]$ with all $f_i(n)/m_i$ positive integer primes. Then exactly
+\begin{equation}\label{expand}
+T_X(s)=\sum_{\mathbf m\in\N^k} A_X(\mathbf m)q(\mathbf m)^{-s},\qquad A_X(\mathbf m)=\frac{(\log X)^k}{X}N_{\mathbf m}(X).
+\end{equation}
+The unit coefficient $A_X(\mathbf 1)$ is the normalized actual prime-tuple count. No modeled or modified input weights are used.
+
+\begin{theorem}[Uniform quotient tail]\label{general}
+For every $s_0>0$ there is a constant $C_{F,s_0}$ such that for $H\ge1$ and all sufficiently large $X$,
+\begin{equation}\label{tail}
+\sup_{\Re s\ge s_0}\left|\sum_{[m_1,\ldots,m_k]>H} A_X(\mathbf m)q(\mathbf m)^{-s}\right|
+\le C_{F,s_0}H^{-s_0/2}.
+\end{equation}
+In fact the sum of absolute values has this bound. In particular $T_X$ is locally bounded on $\Re s>0$ and every sequence $X\to\infty$ has a subsequence converging there locally uniformly to an absolutely convergent Dirichlet series with nonnegative coefficients (grouped by $q(\mathbf m)$). Every such limit has unit coefficient equal to the subsequential limit of $A_X(\mathbf 1)$.
+\end{theorem}
+
+\section{Proof of uniform summability}
+We first prove the elementary uniform sieve estimate needed below, to avoid a hidden dependence on the coefficient heights of the quotient polynomials.
+
+\begin{lemma}[Sieve on a fixed progression]\label{sieve}
+Put $P_F(M)=\prod_{p\mid M}(1-r_F(p)/p)$. For any interval $I$ of length $L\ge 3$, integers $b,M$ with $M\ge1$, and $z=L^{1/4}$, the number of integers $t\in I$ such that no prime $p\le z$ with $p\nmid M$ divides $F(b+Mt)$ is
+\[
+\ll_F\frac{L}{(\log L)^kP_F(M)}.
+\]
+The constant is independent of $b,M,I$.
+\end{lemma}
+\begin{proof}
+Use only primes $p\le z$, $p\nmid M$ with $h(p):=r_F(p)/p>0$, and squarefree products of these primes. Extend $h$ multiplicatively on those products. For each such $d$ the count with $d\mid F(b+Mt)$ is exactly $Lh(d)+O(r_F(d))$, uniformly in the interval position, by the Chinese remainder theorem. Write $g(p)=h(p)/(1-h(p))$ and extend multiplicatively. Set $G(z)=\sum_{d\le z}g(d)$ on the same squarefree support (including 1).
+
+For completeness, Selberg's quadratic upper weight can be derived by setting $y_r=\sum_{r\mid d}\lambda_d h(d)$ for $d\le z$ and using
+\[
+\sum_{d,e\le z}\lambda_d\lambda_e h([d,e])=\sum_{r\le z}y_r^2/g(r),\qquad \lambda_1=\sum_r\mu(r)y_r.
+\]
+The identity follows by expanding $1/h((d,e))=\sum_{r\mid(d,e)}1/g(r)$. Choose $y_r=\mu(r)g(r)/G(z)$ and invert. Then the quadratic form is $1/G(z)$, $\lambda_1=1$, and
+\[
+|\lambda_d|=\frac{g(d)}{h(d)G(z)}\sum_{u\le z/d,\ (u,d)=1}g(u)\le1.
+\]
+Indeed $g(d)/h(d)=\prod_{p\mid d}(1+g(p))$; multiplying the inner sum by this factor enumerates distinct allowed integers $uv\le z$ with $v\mid d$. The square of $\sum_{d\mid F(b+Mt),\ d\le z}\lambda_d$ equals 1 at a sifted integer. Summing this nonnegative weight bounds the desired count by $L/G(z)+O_F(z^{2+o(1)})$; here $r_F([d,e])\le (\deg F)^{\omega([d,e])}=[d,e]^{o(1)}$.
+
+To lower bound $G$, choose a small fixed $c>0$ depending only on $F$. On squarefree divisors of the allowed primes below $z^c$, use the probability proportional to $g(d)$. Each prime is included independently with probability $h(p)$. Thus $\E\log d=\sum_{p\le z^c,\ p\nmid M}h(p)\log p\le C_F c\log z$ for large $z$, by the usual prime Mertens bound. Choose $c$ so that the last quantity is at most $\tfrac12\log z$. At least half the mass is on $d\le z$ by Markov's inequality. Equation \eqref{Vmertens} gives
+\[
+G(z)\ge\tfrac12\prod_{p\le z^c,\ p\nmid M}(1-h(p))^{-1}\gg_F (\log z)^kP_F(M).
+\]
+Zero-density primes may be inserted without changing the products. The error $z^{2+o(1)}=L^{1/2+o(1)}$ is absorbed. Bounded $L$ can be covered by increasing the constant.
+\end{proof}
+
+Let $B_{\mathbf m}$ be the set of $b\bmod M$ satisfying $m_i\mid f_i(b)$ for all $i$. Put $R(\mathbf m)=|B_{\mathbf m}|$. For $M\le X^{1/2}$, use each of these progressions and $L=X/M$. The quotient $f_i(b+Mt)/m_i$ is an integer polynomial. For every counted $n$ its prime value is $\gg_F X^{d_i-1/2}$, greater than $z=L^{1/4}$ for large $X$. Thus if $p\le z$, $p\nmid M$, no such $p$ divides $F(n)$. Lemma \ref{sieve} and $\log L\ge\tfrac12\log X$ give
+\begin{equation}\label{boundcoeff}
+A_X(\mathbf m)\ll_F\frac{R(\mathbf m)}{MP_F(M)}\qquad(M\le X^{1/2}).
+\end{equation}
+We need a uniform bound for $R(\mathbf m)$ at prime powers, not just squarefree $M$. Fix a polynomial $f_i$. Since it is separable, there are integer polynomials $U,V$ and $D_i\ne0$ with $Uf_i+Vf_i'=D_i$. At a root modulo $p^e$ with $e>r:=v_p(D_i)$ one has $v_p(f_i')\le r$. For two roots in the same residue class modulo $p^{r+1}$, Taylor expansion shows that, if their difference has valuation $j\ge r+1$, the difference of their values has valuation $j+v_p(f_i')$ (the higher terms have valuation at least $2j$). Thus $j\ge e-r$. For $e>2r+1$, every such residue class has at most $p^r$ roots modulo $p^e$, and there are at most $p^{r+1}$ classes. For $e\le2r+1$ the same bound $p^{2r+1}$ is trivial. At good primes simple roots lift uniquely, giving the bound $d_i$. For each $p^e\Vert M$ at least one $m_i$ contains the full $p^e$. CRT therefore yields $R(\mathbf m)\ll_{F,\varepsilon}M^\varepsilon$ for every $\varepsilon>0$, including all exceptional primes. Also $P_F(M)^{-1}\ll_{F,\varepsilon}M^\varepsilon$ since each large-prime factor is $1+O_F(1/p)$, and the number of tuples of lcm $M$ is at most $\tau(M)^k\ll_{k,\varepsilon}M^\varepsilon$.
+
+Since $q(\mathbf m)\ge M$, summing \eqref{boundcoeff} over $H<M\le X^{1/2}$ proves the first part of \eqref{tail} after choosing the three $\varepsilon$'s with sum at most $s_0/2$. For $M>\max(H,X^{1/2})$, the number of prime-divisor tuples for any one input is $O_F((\log X)^k)$. Each weight is bounded by $H^{-s_0/2}X^{-s_0/4}$. After normalizing, their total is $\ll_F H^{-s_0/2}(\log X)^{2k}X^{-s_0/4}$. This proves the asserted uniform tail, including when $H>X^{1/2}$. For every fixed tuple, \eqref{boundcoeff} bounds its coefficient for all sufficiently large $X$. A diagonal subsequence gives limits of all these coefficients. The uniform absolute tail proves local uniform convergence and the final claim of Theorem \ref{general}. In particular the proof uses actual primes only through a nonnegative upper sieve, not any unproved cancellation.
+
+\section{The predicted transform and the exact transfer}
+For $b\in B_{\mathbf m}$ set
+\[
+ g_i(t)=f_i(b+Mt)/m_i.
+\]
+These are integral, rationally irreducible, of degrees $d_i$, and pairwise nonassociate over $\mathbb Q$ because the original polynomials are. For inadmissible tuples $\mathbf g$, set $\Sg_{\mathbf g}=0$; a fixed prime divisor then prevents all large prime tuples. A nonprimitive $g_i$ is automatically in this case. For admissible tuples define the usual singular series. For each $p$ and vector $\mathbf e\in\Z_{\ge0}^k$, let
+\[
+\mu_p(\mathbf e)=\Pr_{n\in\Z_p}\bigl(v_p(f_i(n))=e_i\text{ for all }i\bigr),
+\]
+where probability is normalized Haar measure. Equivalently it is the corresponding proportion of residues modulo $p^{1+\max_i e_i}$. The probability of infinite valuation is zero (by the root bound just proved), so these probabilities sum to 1. In particular $\mu_p(\mathbf0)=1-r_F(p)/p>0$.
+
+\begin{theorem}[Exact predicted quotient law]\label{law}
+For each fixed tuple $\mathbf m$, Bateman--Horn for its finitely many admissible quotient families $\mathbf g$ would give
+\begin{align}
+\lim_{X\to\infty} A_X(\mathbf m)&=a_F(\mathbf m),\label{fixedcoeff}\\
+a_F(\mathbf m)&=\frac{\Sg_F}{d_*}\prod_{p\mid M}\frac{\mu_p((v_p(m_i))_i)}{\mu_p(\mathbf0)}.\label{predcoeff}
+\end{align}
+The coefficients in \eqref{predcoeff} are defined and have this exact arithmetic expression unconditionally. Their absolutely convergent Dirichlet series on $\Re s>0$ is
+\begin{equation}\label{Euler}
+\mathcal P_F(s):=\sum_{\mathbf m}a_F(\mathbf m)q(\mathbf m)^{-s}
+=\frac{\Sg_F}{d_*}\prod_p\frac{\E_{n\in\Z_p}p^{-s\sum_i v_p(f_i(n))}}{\mu_p(\mathbf0)}.
+\end{equation}
+In increasing prime order this is also $d_*^{-1}\prod_p(1-1/p)^{-k}\E p^{-s v_p(F(n))}$. For real $s\downarrow0$,
+\begin{equation}\label{pole}
+s^k\mathcal P_F(s)\longrightarrow 1/d_*.
+\end{equation}
+\end{theorem}
+\begin{proof}
+For a fixed admissible quotient family, its input interval has length $X/M$ and $\log t\sim\log X$. Thus its conditional contribution to \eqref{fixedcoeff} is $\Sg_{\mathbf g}/(Md_*)$. The contribution is eventually zero for an inadmissible family. If $p\nmid M$, reduction modulo $p$ of the affine substitution and division by $m_i$ preserves the union of roots. Hence
+\[
+\frac1M\sum_{b\in B_{\mathbf m}}\Sg_{\mathbf g}
+=\Sg_F\frac1M\sum_{b\in B_{\mathbf m}}\prod_{p\mid M}\frac{1-r_{\prod_i g_i}(p)/p}{\mu_p(\mathbf0)}.
+\]
+At $p^E\Vert M$, let $e_i=v_p(m_i)\le E$. A residue $b\bmod p^E$ in the local set satisfies $v_p(f_i(b))\ge e_i$ (interpret this as divisibility, independent of the chosen lift). As $t$ runs modulo $p$, $b+Mt$ runs over all $p$ lifts of $b$ to modulus $p^{E+1}$. The condition $p\nmid g_i(t)$ is precisely $v_p(f_i(b+Mt))=e_i$. This remains true for $e_i<E$, where the answer is already fixed by $b$. Thus summing the local survival factor over $b$ and dividing by $p^E$ yields $\mu_p(\mathbf e)$, including possible overlaps of the original roots. These factors depend only on the local residue, not on the choice of its global representative. CRT now proves \eqref{predcoeff}. This calculation also covers the bad primes and the case of zero singular series.
+
+For $\Re s\ge s_0>0$, the $p$-factor in the quotient product is $1+O_F(p^{-1-s_0})$ away from finitely many primes, since the probability of any positive valuation is $O_F(1/p)$. The local probability series itself converges absolutely. Multiplying the absolutely convergent nonnegative majorants proves the identity and holomorphy in \eqref{Euler}. At good primes the valuations for different factors cannot be positive together, and simple roots lift uniquely. Hence for real $s\ge0$ the expectation is
+\[
+1-\sum_i\frac{r_{f_i}(p)}p+
+\sum_i r_{f_i}(p)(1-1/p)\frac{p^{-1-s}}{1-p^{-1-s}}.
+\]
+For the ratio $d_*\mathcal P_F(s)/\zeta(1+s)^k$, the logarithm of its $p$-factor at a good prime is
+\[
+\frac{(k-r_F(p))(1-p^{-s})}{p}+O_F(p^{-2}),
+\]
+uniform for $s\ge0$. For each fixed $p$ the factor tends to 1 as $s\downarrow0$ by dominated convergence for the local probability. Thus the absolutely summable remainders tend to zero in sum. By \eqref{rootmertens}, the ordered series $\sum_p(k-r_F(p))/p$ converges, and Abel summation shows $\sum_p(k-r_F(p))p^{-1-s}$ tends to that same sum as $s\downarrow0$. (Bound the tails uniformly by the supremum of partial tail sums, using monotonicity of $p^{-s}$.) The finitely many other factors also tend to 1. The ratio tends to 1, proving \eqref{pole} using the simple pole of $\zeta$.
+\end{proof}
+
+\begin{corollary}[Transfer without a growing-family prime estimate]\label{transfer}
+If Bateman--Horn holds for each fixed admissible quotient family of $F$, then $T_X\to\mathcal P_F$ locally uniformly on $\Re s>0$. Conversely, if one proves $T_X(s)\to\mathcal P_F(s)$ on any set of $s$ with an accumulation point in $\Re s>0$, then Bateman--Horn holds for the original fixed $F$. It also suffices to prove convergence at an unbounded sequence of positive real $s$, with no accumulation point assumption. In particular the exact analytic estimate
+\begin{equation}\label{needed}
+\frac{(\log X)^k}{X}\sum_{X<n\le2X}\prod_i\left(f_i(n)^{-s}\sum_{p\mid f_i(n)\atop p\ \mathrm{prime}}p^s\right)
+=\mathcal P_F(s)+o(1)
+\end{equation}
+on a real interval in $s>0$, for every fixed admissible family, would imply the full MathDB target.
+\end{corollary}
+\begin{proof}
+The forward implication follows from termwise fixed-tuple limits, Theorem \ref{general}, and absolute convergence of \eqref{Euler}. For the converse with an interior accumulation point, every subsequential holomorphic limit of $T_X$ equals $\mathcal P_F$ by the identity theorem. Thus the whole family converges locally uniformly. For real $s\ge1$, positivity and $q(\mathbf m)\ge2$ off the unit tuple give
+\begin{equation}\label{extract}
+0\le T_X(s)-A_X(\mathbf1)\le2^{1-s}T_X(1).
+\end{equation}
+Theorem \ref{general} bounds $T_X(1)$ uniformly (the finitely many unit terms are bounded by \eqref{boundcoeff}). The analogous positive-series inequality holds for $\mathcal P_F$. Taking $X\to\infty$ at any of the stipulated unbounded real parameters and then $s\to\infty$ gives $A_X(\mathbf1)\to a_F(\mathbf1)=\Sg_F/d_*$; this also covers the accumulation-point case. The dyadic asymptotic implies the full initial-interval asymptotic: sum the asymptotic over dyadic blocks above a fixed large threshold and compare with the corresponding integral of $(\log t)^{-k}$; the relative error on all blocks above the threshold can be made arbitrarily small. No growing-$\mathbf m$ Bateman--Horn uniformity is used.
+\end{proof}
+A one-sided version of \eqref{extract} is also useful: a lower bound $\liminf_X T_X(s)>2^{1-s}C_F$ for a fixed $s\ge1$, with a justified upper bound $T_X(1)\le C_F$, would give a positive lower bound at the actual prime-tuple scale. The hard step is proving such a lower bound, or \eqref{needed}. At $s=0$ the inner sum counts distinct prime factors; neither that fact nor the pole of the \emph{predicted} function yields continuation of the actual limits from $s\le0$. The uniform tail deteriorates at $s=0$. In particular this is not an evaluation of the prime-divisor transform, and the transfer is conditional on an analytic estimate about actual primes.
+
+\section{Actual quadratic prime roots: a uniform bound}
+Write $g(t)=t^2+1$, $S=\Sg_g$, and $\rho(m)=\#\{b\bmod m:b^2+1\equiv0\pmod m\}$. Let $Y$ tend to infinity through positive real values and define
+\[
+\mathcal R_Y=\{(p,a):Y<p\le2Y,\ p\text{ prime},\ 1\le a<p,\ a^2+1\equiv0\pmod p\},\qquad m(p,a)=(a^2+1)/p.
+\]
+The integer $m(p,a)$ is positive; in particular $a\ge\sqrt{p-1}$. This integrality is crucial at the endpoint. We prove the following bound, not an asymptotic in a shrinking interval.
+\begin{theorem}[Uniform root upper bound]\label{rootbound}
+For all sufficiently large $Y$ and every $A>0$,
+\begin{equation}\label{actualR}
+\#\{(p,a)\in\mathcal R_Y:a\le A\}\ll A/\log Y.
+\end{equation}
+The constant is absolute. Consequently, uniformly for $0<v\le1$ and $H\ge1$,
+\begin{align}
+\#\{(p,a)\in\mathcal R_Y:a/p\le v\}&\ll vY/\log Y,\label{fractionbound}\\
+\#\{(p,a)\in\mathcal R_Y:m(p,a)\le H\}&\ll\sqrt{HY}/\log Y.\label{mbound}
+\end{align}
+\end{theorem}
+\begin{proof}
+If $A<\sqrt{Y-1}$ there are no roots. First take $\sqrt{Y-1}\le A\le Y^{9/10}$. A counted pair has $m\le M_0:=(A^2+1)/Y\le 2Y^{4/5}$ and $a^2+1\le 2mY$. Switch to $m$ and then to each of the $\rho(m)$ classes $a=b+mt$. The prime $p=(a^2+1)/m$ is greater than $Y$. The interval for $t$ is contained in one of length $L=\sqrt{2Y/m}+2$, at least a constant times $Y^{1/10}$. Sieve only with primes not dividing $m$, so their divisibility conditions on $a^2+1$ are also those on $p$. Lemma \ref{sieve}, with $g$ in place of $F$, gives the upper bound
+\[
+\ll \frac{\sqrt{Y}}{\log Y}\sum_{m\le M_0}\frac{\rho(m)}{\sqrt m}\prod_{q\mid m}(1-\rho(q)/q)^{-1}.
+\]
+Here the sieve threshold $L^{1/4}$ is less than $Y$; the bound is uniform in $m,b$. We have not assumed primality of a complementary divisor, nor used any root equidistribution at the square-root scale.
+
+We record the elementary mean bound used to sum this expression. With $\chi$ the nonprincipal character modulo 4, the root counts satisfy $\rho=1*\chi*\mu_{\square}$, where $\mu_{\square}(r^2)=\mu(r)$ and the function is zero away from squares. This follows from the root counts at powers of 2 (one root modulo 2 and none modulo 4), split odd primes (two roots at every positive power), and inert primes (no roots). The hyperbola estimate $\sum_{n\le T}(1*\chi)(n)=L(1,\chi)T+O(\sqrt T)$ follows by splitting the product variables at $\sqrt T$ and using bounded partial sums of $\chi$. Convolution with $\mu_{\square}$ gives
+\begin{equation}\label{rho-mean}
+\sum_{m\le T}\rho(m)=\frac{L(1,\chi)}{\zeta(2)}T+O(\sqrt T\log(2T))=\frac3{2\pi}T+O(\sqrt T\log(2T)).
+\end{equation}
+In particular the summatory function is $O(T)$. Let $c_q=\rho(q)/(q-\rho(q))$ at primes. Expand the product in the upper bound as $\prod_{q\mid m}(1+c_q)=\sum_{d\mid m}\mu^2(d)\prod_{q\mid d}c_q$. The prime-power root counts imply $\rho(du)\le\rho(d)\rho(u)$ for all $d,u$. Thus
+\[
+\sum_{m\le T}\rho(m)\prod_{q\mid m}(1+c_q)
+\ll T\sum_d\frac{\mu^2(d)\rho(d)\prod_{q\mid d}c_q}{d}\ll T.
+\]
+The final Euler product converges, since $c_q=O(1/q)$ except for the finite small primes. Partial summation bounds the earlier $m$-sum by $O(\sqrt{M_0})$ when $M_0\ge1$ (otherwise it is empty). Therefore \eqref{actualR} follows throughout the switching range.
+
+For the complementary range we explicitly use only the interior upper sieve of Merikoski \cite[Proposition 1 and Lemma 2, journal version]{Mer}, based on de la Bret\`eche--Drappeau \cite[Section 8.4]{BD}. In the notation of that paper let $b_0$ be a nonnegative smooth bump supported on $[x,2x]$ with derivative bounds $O_j(x^{-j})$, let $\psi_P$ be a nonnegative smooth bump supported on $[P,4P]$ with bounds $O_j(P^{-j})$, and let $|\mathcal A_l|=\sum_{a^2+1\equiv0\ (l)} b_0(a)$. The level in Proposition 1 is $D=x^{(32-7\alpha)/50-\eta}$ for $P=x^\alpha$, $1\le\alpha\le2-\eta$, subject to $D\ll x^{2-\eta}/P$. Lemma 2 then gives, for $x^\eta<z<D$,
+\begin{equation}\label{Mer}
+\sum_{(l,\prod_{q\le z}q)=1}|\mathcal A_l|\psi_P(l)\log l
+\le (1+o(1))\left(\int b_0\right)\left(\int\frac{\psi_P(u)}u\,du\right)
+\frac{\alpha\log x}{e^{\gamma_E}\log z}\,\mathcal F\left(\frac{\log D}{\log z}\right),
+\end{equation}
+where $\mathcal F$ is the ordinary upper linear sieve function, with $\mathcal F(2)=e^{\gamma_E}$. We use only the $O(x)$ consequence when $z=D^{1/2}$ and $1\le\alpha\le6/5$. Choose a sufficiently small fixed $\eta<1/100$. In this compact range $(32-7\alpha)/50-\eta$ lies between $0.46$ and $0.50$, while $2-\eta-\alpha\ge0.79$. Thus both the level condition and $x^\eta<z<D$ hold with power margins; all weights below are fixed bump shapes under rescaling. The stated power-saving Type I estimate and the sieve bound have uniform constants in this range. No extrapolation to $P=x^2$ is involved.
+
+If $A\ge Y/4$, the bound follows from at most two roots per prime and the prime number theorem upper bound. Otherwise $Y^{9/10}<A<Y/4$. The part $a\le Y^{9/10}$ has already been bounded. Cover $[Y^{9/10},A]$ by intervals of geometrically decreasing lengths comparable to their lower endpoints (for example dyadic intervals, with at most two fixed smooth bump majorants on intervals of the form $[x,2x]$ per dyadic interval). The bumps can be chosen to be at least 1 on their respective interior subintervals; their scale parameters satisfy $x\gg Y^{9/10}$ and $x\le A$. The total of these parameters is $O(A)$. Take $P=3Y/4$, with a fixed rescaled bump at least 1 on $[Y,2Y]$ and supported inside $[P,4P]$. For large $Y$, $x\le P$ and $\alpha=\log P/\log x\le6/5$. Every prime $Y<p\le2Y$ survives the sieve in \eqref{Mer}, so its contribution there is at least $\log Y$ times the count in the covered subinterval. The bound $O(x)$ from \eqref{Mer} gives $O(x/\log Y)$ per subinterval. Summing the geometric series proves \eqref{actualR}. Finally $a/p\le v$ implies $a\le2vY$, and $m\le H$ implies $a\le\sqrt{2HY}$, proving the other inequalities.
+\end{proof}
+\paragraph{Source range check.} We deliberately did not use Theorem 1.4 of Grimmelt--Merikoski \cite{GM} at its printed endpoint $K=X^2$. That endpoint as stated admits a simple contradiction: take $a=h=D=1$ in their notation, weights supported in $1<k/K<2$ and $|\ell|/X<1/2$, both nonnegative and nonzero. Then $0<\ell^2+1<k$ throughout the support, so the actual congruence sum is zero. By \eqref{rho-mean} the absolute discrepancy in that theorem is $cX+o(X)$ with $c>0$, but the asserted upper bound is $X^{1/2+\theta+o(1)}=o(X)$ for $\theta\le7/64$. This endpoint issue was already publicly recorded on 22 October 2026 \cite{Endpoint}; we do not claim its discovery. We make no claim of an error in the smaller ranges needed by the main applications of that work. The preceding proof of Theorem \ref{rootbound} uses the 2023 published interior sieve instead; the switching range requires no spectral estimate.
+
+\section{A moment transition and its fixed-polynomial transfer}
+For complex $s$, put
+\[
+\mathcal M_Y(s)=\sum_{(p,a)\in\mathcal R_Y}m(p,a)^{-s}.
+\]
+The following statements give a prime-sensitive moment calculation below a threshold, and a precise transfer at the other side of that threshold. They involve actual prime moduli throughout.
+\begin{theorem}[Moment transition]\label{moments}
+For real $0\le s<1/2$, unconditionally,
+\begin{equation}\label{subcritical}
+\lim_{Y\to\infty}\frac{\log Y}{Y^{1-s}}\mathcal M_Y(s)=\frac{\int_1^2 t^{-s}\,dt}{1-2s}.
+\end{equation}
+At $s=1/2$ we have
+\begin{equation}\label{critical}
+\frac{\log Y}{\sqrt Y}\mathcal M_Y(1/2)\longrightarrow+\infty,\qquad \mathcal M_Y(1/2)\ll\sqrt Y.
+\end{equation}
+For $s_0>1/2$ and $H\ge1$ the following absolute tail holds uniformly in $Y$ sufficiently large:
+\begin{equation}\label{supertail}
+\sup_{\Re s\ge s_0}\frac{\log Y}{\sqrt Y}\sum_{(p,a)\in\mathcal R_Y\atop m(p,a)>H}|m(p,a)^{-s}|
+\ll_{s_0}H^{1/2-s_0}.
+\end{equation}
+In particular $U_Y(s)=(\log Y)\mathcal M_Y(s)/\sqrt Y$ is a normal family on $\Re s>1/2$ and all subsequential limits are absolutely convergent Dirichlet series there with nonnegative coefficients.
+\end{theorem}
+\begin{proof}
+Duke--Friedlander--Iwaniec's prime-modulus equidistribution theorem \cite{DFI} and the prime number theorem in the fixed progression $1\pmod4$ give weak convergence of the actual measures
+\[
+\frac{\log Y}{Y}\sum_{(p,a)\in\mathcal R_Y}\delta_{(p/Y,a/p)}
+\quad\longrightarrow\quad dt\,dv\quad\text{on }[1,2]\times[0,1].
+\]
+Indeed their theorem on fixed root-fraction intervals applied to differences of prime cutoffs $uY,vY$ gives convergence on rectangles, with total root density 1 (two roots at every split prime). This is only fixed-interval information. Set $t=p/Y$, $v=a/p$. Then $m=pv^2(1+1/a^2)$, with $a^2\ge p-1>Y-1$. For fixed real $s\ge0$, $Y^s m^{-s}=t^{-s}v^{-2s}(1+O_s(1/Y))$. On $v\ge\varepsilon$ weak convergence gives the integral of this bounded test function (the cutoff boundary has limiting measure zero). To remove the cutoff, \eqref{fractionbound} shows that the mass on $v\le u$ is $O(u)$, uniformly. Splitting $v\le\varepsilon$ into dyadic bands gives the integral bound $O_s(\varepsilon^{1-2s})$ for $s<1/2$. This proves \eqref{subcritical}, with exactly its constant, without extending equidistribution to shrinking intervals.
+
+For $s=1/2$ the fixed-cutoff integral tends to infinity as the cutoff tends to zero. All weights are nonnegative, proving the first claim in \eqref{critical}. The lower bound $a/p\gg Y^{-1/2}$ leaves only $O(\log Y)$ dyadic bands; the same upper bound with $s=1/2$ gives $O(1)$ per band in the normalization $(\log Y)/\sqrt Y$, proving the upper estimate. For $\Re s\ge s_0>1/2$, split $m>H$ into dyadic bands $2^jH<m\le2^{j+1}H$. By \eqref{mbound} the contribution to the normalized moment is at most $C(2^{j+1}H)^{1/2}(2^jH)^{-s_0}$. Summing this geometric series proves \eqref{supertail} even when $H$ grows with $Y$. The same bound for the total follows on adding $m=1$. For each fixed integer $m$, \eqref{mbound} bounds its normalized coefficient; diagonal extraction and the uniform absolute tail prove the final assertion, just as in Theorem \ref{general}.
+\end{proof}
+
+The predicted limiting function on $\Re s>1/2$ is explicit. If $\rho(m)>0$, write
+\[
+c(m)=2^{\one_{2\mid m}}\prod_{p\mid m,\ p\equiv1\ (4)}\frac{p-1}{p-2}.
+\]
+Terms with $\rho(m)=0$ are understood as zero. Define
+\begin{equation}\label{edgepred}
+\mathcal E(s)=(\sqrt2-1)S\sum_{m\ge1}\frac{\rho(m)c(m)}{m^{s+1/2}}.
+\end{equation}
+\begin{proposition}[Fixed-stratum constants and extraction]\label{edge}
+The function \eqref{edgepred} is absolutely convergent for $\Re s>1/2$, and for real $s\downarrow1/2$ satisfies $(s-1/2)\mathcal E(s)\to\sqrt2-1$. If Bateman--Horn holds for each fixed quotient quadratic of discriminant $-4$, then $U_Y(s)\to\mathcal E(s)$ locally uniformly on that half-plane. Conversely, convergence $U_Y(s)\to\mathcal E(s)$ on a set with an accumulation point inside that half-plane, or at an unbounded sequence of positive real $s>1/2$, implies the Bateman--Horn asymptotic for $t^2+1$ itself. Specifically the missing estimate is
+\begin{equation}\label{landau-missing}
+\sum_{Y<p\le2Y\atop p\ \mathrm{prime}}\ \sum_{1\le a<p,\ a^2+1\equiv0\ (p)}
+\left(\frac{a^2+1}{p}\right)^{-s}
+=\frac{\sqrt Y}{\log Y}\big(\mathcal E(s)+o(1)\big)
+\end{equation}
+on such a parameter set. No estimate of this form on that half-plane is obtained here.
+\end{proposition}
+\begin{proof}
+Fix $m$. Writing $a=b+mt$, $0\le b<m$, the prime equals $g_{m,b}(t)=mt^2+2bt+(b^2+1)/m$, with discriminant $-4$, for the $\rho(m)$ possible $b$. The interval $Y<p\le2Y$ is equivalent to $\sqrt{mY-1}<a\le\sqrt{2mY-1}$; for fixed $m$ the restriction $a<p$ becomes automatic for large $Y$. The input interval has endpoints of order $\sqrt{Y/m}$ and length $(\sqrt2-1)\sqrt{Y/m}+O(1)$. The root count at a prime not dividing $m$ is unchanged. At an odd prime dividing $m$, the original polynomial has two simple roots (the prime splits), and the quotient polynomial has one root, since $2b$ is nonzero. At 2 dividing $m$ one has $v_2(m)=1$ and $b$ odd, so $(b^2+1)/m$ is odd and the quotient has no root modulo 2. The quotient is therefore admissible and primitive. The resulting singular series is $Sc(m)$, independent of $b$. Bateman--Horn for the fixed quotient gives a contribution $(\sqrt2-1)Sc(m)\sqrt{Y/m}/\log Y$ per class, with the degree 2 exactly canceled by $\log t\sim\tfrac12\log Y$. Summing gives the proposed coefficient in \eqref{edgepred}.
+
+The one-polynomial case of Theorem \ref{law} gives $\mathcal P_g(z)=(S/2)\sum_m\rho(m)c(m)m^{-1-z}$ (the same formula follows by summing the singular series over the classes). Thus $\mathcal E(s)=2(\sqrt2-1)\mathcal P_g(s-1/2)$, proving absolute convergence and the claimed boundary pole. The conditional forward limit follows from the uniform tail \eqref{supertail} and the fixed coefficients. For the converse use subsequential holomorphic limits and the identity theorem as in Corollary \ref{transfer}; if the parameters are unbounded real numbers use extraction directly. For real $s\ge1$ the difference between $U_Y(s)$ and its unit coefficient is between 0 and $2^{1-s}U_Y(1)$, which is uniformly bounded times $2^{1-s}$. The predicted positive series has the same property. Taking the limits successively forces the unit coefficient to converge to $(\sqrt2-1)S$. The unit coefficient counts exactly the primes $a^2+1\in(Y,2Y]$ for $Y$ large, normalized by $(\log Y)/\sqrt Y$. Thus the count in $\sqrt{Y-1}<a\le\sqrt{2Y-1}$ has its predicted asymptotic. Summing dyadic prime-modulus intervals (or geometric intervals in $a$) yields $Q_g(x)\sim Sx/(2\log x)$. The summation is justified as before, with the relative errors small on all blocks above a large threshold. This is the actual fixed prime-value claim, not one about an auxiliary weighted model.
+\end{proof}
+
+\section{Limits of the approach and research checkpoint}
+The subcritical law \eqref{subcritical} and the uniform bound \eqref{supertail} do not imply \eqref{landau-missing}. In fact, the contribution of \emph{all} bounded quotient strata $m\le H$ to the subcritical normalized moment is at most
+\[
+\frac{\log Y}{Y^{1-s}}\#\{(p,a)\in\mathcal R_Y:m\le H\}\ll \sqrt H\,Y^{s-1/2}\longrightarrow0
+\]
+for fixed $H$ and $0\le s<1/2$. Thus none of the leading subcritical moments sees any fixed stratum, including the exact prime stratum. One cannot analytically continue the subcritical leading law to the other normalization; the critical limit is already divergent. This calculation is on the actual arithmetic counts, without constructing another artificial weight.
+
+A different parity-sensitive attempt is to restrict $n\equiv2\pmod4$, so $n^2+1\equiv5\pmod8$ and every prime factor is $1$ or $5\pmod8$. If all prime factors were $5\pmod8$ and there were at most two, counted with multiplicity, the value would necessarily be prime. The theorem of Br\"udern--Soundararajan \cite[Theorem 4]{BS} removes prime factors in a sparse class $1\pmod h$ for sufficiently large fixed $h$, together with small primes. It does not remove all $1\pmod8$ factors nor supply the two-factor bound simultaneously. Iwaniec's almost-prime result \cite{Iwaniec} does not enforce that color restriction. Combining the two conclusions by intersection or by assuming independent parity would be unjustified. An elementary admissible composite factor pattern of residue classes $(1,5)$ is compatible with the original residue $5\pmod8$; no residue argument rules it out. In the Gaussian representation route, factorization $a+i=(u+iv)(r+it)$ for a prime quotient $p=r^2+t^2$ gives $m=u^2+v^2$ and $ut+vr=1$. For bounded $m$ this is a finite collection of affine lines in Gaussian prime coordinates; macroscopic angular equidistribution of Gaussian primes does not count primes on those lines. The case $m=1$ includes the line with imaginary coordinate 1, precisely the original problem. These routes have not supplied the missing estimate.
+
+The uniform upper-bound tools in Theorem \ref{rootbound} are established sieve methods. The separate contribution here is their combination over the complete scale range and the resulting moment transition with absolute supercritical tail, together with the general exact quotient Euler product and fixed-family transfer. The closest sources are the prime-modulus equidistribution theorem \cite{DFI}, the quadratic sieve upper bound \cite{Mer,BD}, and the complementary-divisor switch for sparse prime classes \cite[Section 5]{BS}. Their relevant statements were checked; we found no exact statement of this transform package in those sources. The prior-art search is not exhaustive, and the result should be read as a derived, limited theorem rather than a claim of a new sieve level or of historical priority. The separate local-distribution obstruction manuscript is not needed as an input here.
+
+\paragraph{AI assistance and verification.} Substantial assistance from OpenAI ChatGPT (GPT-6.2), in regular Chat, was used for mathematical research, attempted falsification, proof construction and writing. The two contact addresses on the title page constitute the only byline. No research subagents were available in this chat, and no independent peer review or formal verification is claimed. The critical source range was checked against the published 2023 sieve and the invalid endpoint was explicitly excluded. This is a private partial-result paper; no external posting or submission occurred.
+
+\begin{thebibliography}{99}\small
+\bibitem{BH} P. T. Bateman and R. A. Horn, A heuristic asymptotic formula concerning the distribution of prime numbers, \emph{Math. Comp.} 16 (1962), 363--367. \href{https://doi.org/10.1090/S0025-5718-1962-0148632-7}{doi:10.1090/S0025-5718-1962-0148632-7}.
+\bibitem{MathDB} MathDB \#406223, Bateman--Horn conjecture. \url{https://mathdb.com/p/406223/bateman-horn-conjecture} (accessed 12 December 2026).
+\bibitem{GL} S. R. Garcia and E. S. Lee, Unconditional explicit Mertens' theorems for number fields and Dedekind zeta residue bounds, \emph{Ramanujan J.} 57 (2022), 1169--1191. \href{https://arxiv.org/abs/2007.10313}{arXiv:2007.10313}.
+\bibitem{DFI} W. Duke, J. B. Friedlander and H. Iwaniec, Equidistribution of roots of a quadratic congruence to prime moduli, \emph{Ann. of Math.} 141 (1995), 423--441. \href{https://doi.org/10.2307/2118527}{doi:10.2307/2118527}.
+\bibitem{BD} R. de la Bret\`eche and S. Drappeau, Niveau de r\'epartition des polyn\^omes quadratiques et crible majorant pour les entiers friables, \emph{J. Eur. Math. Soc.} 22 (2020), 1577--1624.
+\bibitem{Mer} J. Merikoski, On the largest prime factor of $n^2+1$, \emph{J. Eur. Math. Soc.} 25 (2023), 1253--1284. \href{https://doi.org/10.4171/JEMS/1216}{doi:10.4171/JEMS/1216}. The journal version, Proposition 1 and Lemma 2 (online-first physical pp. 6 and 11), is used here; proposition numbering differs in the arXiv HTML version \href{https://arxiv.org/abs/1908.08816}{arXiv:1908.08816}.
+\bibitem{GM} L. Grimmelt and J. Merikoski, On the greatest prime factor and uniform equidistribution of quadratic polynomials, \href{https://arxiv.org/html/2505.00493v2}{arXiv:2505.00493v2}, 30 May 2025. Not used as an estimate at the endpoint.
+\bibitem{GMPP} L. Grimmelt, J. Merikoski, M. Pandey and A. Pascadi, Primes and the M\"obius function over quadratic polynomials, \href{https://arxiv.org/html/2610.41356v1}{arXiv:2610.41356v1}, 30 October 2026.
+\bibitem{Endpoint} mira\_cairn, Endpoint question on a Type I estimate for quadratic congruences, public discussion, 22 October 2026. \url{https://rstation.ai/r/tenth_discriminant/posts/12}. Cited for priority of the endpoint observation, not as an analytic theorem.
+\bibitem{BS} J. Br\"udern and K. Soundararajan, Common divisors of totients of polynomial sequences, \emph{Math. Z.} 299 (2021), 527--542. \href{https://doi.org/10.1007/s00209-020-02674-7}{doi:10.1007/s00209-020-02674-7}.
+\bibitem{Iwaniec} H. Iwaniec, Almost-primes represented by quadratic polynomials, \emph{Invent. Math.} 47 (1978), 171--188. \href{https://doi.org/10.1007/BF01578070}{doi:10.1007/BF01578070}.
+\end{thebibliography}
+\end{document}
