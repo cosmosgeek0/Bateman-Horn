@@ -1,0 +1,365 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\rhoF}{\rho_F}
+\newcommand{\om}{\omega}
+\title{Bounded prime-tuple-annihilating weights with small congruence discrepancy for fixed polynomial families}
+\author{\small\texttt{admin@cosmosgeek.org}\\[-1pt]\small\texttt{b321014@iiit-bh.ac.in}}
+\date{12 December 2026\\\small Revised research draft --- MathDB \#406223}
+\begin{document}
+\maketitle
+\begin{abstract}
+For any fixed admissible Bateman--Horn family of $k$ distinct irreducible integer polynomials and any $0<\delta<1/2$, we construct a single bounded nonnegative weight on the actual positive integer inputs that vanishes at every simultaneous prime value. Its difference from the constant weight $1$ has a power-saving summed congruence discrepancy for all moduli up to $x^\delta$, even with fixed exponential-in-$\omega(d)$ multiplicities and maximal initial intervals. The total absolute perturbation is $O(x/(\log x)^k)$, the conjectural prime-tuple scale. The construction uses a normalized count of hidden prime divisors and a bounded selector assembled from Chebyshev polynomials in counts of small prime divisors in logarithmic blocks. No Liouville cancellation is assumed. We give a strictly positive variant, an explicit statistic outside the preserved local range, and a counterexample even to absolute convergence with the Golomb coefficients. An exact quadratic small-root decomposition identifies a further critical-scale obstacle. The result is an obstruction to a specified class of local-data arguments, not a proof or disproof of Bateman--Horn. Priority is not asserted.
+\end{abstract}
+
+\section{Setting and scope}
+Let $f_1,\ldots,f_k\in\Z[t]$ be fixed, pairwise distinct primitive irreducible polynomials of positive degree and positive leading coefficient. Set $F=\prod_i f_i$, $R=\deg F$, and
+\[
+\rho_F(d)=\#\{a\bmod d:F(a)\equiv0\pmod d\}.
+\]
+Admissibility means $\rho_F(p)<p$ at each prime $p$. In particular $F$ is nonzero modulo each prime, so $\rho_F(p)\le R$. The hypotheses exclude nonprimitive polynomials automatically if admissibility holds. Define
+\begin{equation}\label{bh}
+\Sg_F=\prod_p\frac{1-\rho_F(p)/p}{(1-1/p)^k},\qquad
+Q_F(x)=\#\{1\le n\le x: f_i(n)\text{ prime for every }i\}.
+\end{equation}
+The target in MathDB \#406223 (JSP-000028) is
+\begin{equation}\label{target}
+Q_F(x)\sim \frac{\Sg_F}{\prod_i\deg f_i}\frac{x}{(\log x)^k}.
+\end{equation}
+The product is ordered by increasing primes. This is the classical conjecture \cite{BH,AFG}; it includes fixed twin primes and $t^2+1$. The average theorems of Skorobogatov--Sofos \cite{SS}, Browning--Sofos--Ter\"av\"ainen \cite{BST}, and Kravitz--Woo--Xu \cite{KWX} do not remove the coefficient averaging. The random-set theorem of Banks--Ford \cite{BF} is not a theorem on actual primes. The almost-prime result for quadratics \cite{Iwaniec} and the parity-sensitive sieve for special two-variable families \cite{FI} do not give the fixed univariate asymptotic.
+
+Our aim here is more limited: identify an explicit ambiguity in the information furnished by small congruences, even on the actual inputs of an arbitrary fixed family. Classical parity examples use Liouville on integers; directly replacing that function by $\lambda(F(n))$ would require unproved cancellation. We instead use divisor counts of the actual polynomial values, with a bounded selector to localize the perturbation at the scale of \eqref{target}.
+
+\begin{theorem}[Global bounded perturbation]\label{global}
+Fix the above family and $0<\delta<1/2$. There are constants $K<\infty$, $\sigma>0$, and a function $w:\N\to[0,K]$ such that:
+\begin{enumerate}
+\item $w(n)=0$ whenever every $f_i(n)$ is prime;
+\item $\displaystyle\sum_{n\le x}|w(n)-1|\ll_{F,\delta} x/(\log x)^k$;
+\item for every fixed real $B\ge1$,
+\begin{equation}\label{disc-global}
+\sum_{d\le x^\delta} B^{\omega(d)}\max_{a\bmod d}\ \sup_{0\le y\le x}
+\left|\sum_{\substack{1\le n\le y\\n\equiv a\ (d)}}(w(n)-1)\right|
+\ll_{F,\delta,B} x^{1-\sigma}.
+\end{equation}
+\end{enumerate}
+Here $\omega(d)$ counts distinct prime factors, $\omega(1)=0$. The weight does not depend on $x$ or $B$. The constants may depend on the fixed family and $\delta$, and $\sigma$ is independent of $B$.
+\end{theorem}
+
+In particular the weighted sequence has the same squarefree divisibility-density data as the unweighted one to power-saving accuracy: for every fixed $B\ge1$,
+\begin{equation}\label{rootdisc}
+\sum_{\substack{d\le x^\delta\\d\text{ squarefree}}} B^{\omega(d)}
+\sup_{0\le y\le x}\left|\sum_{\substack{1\le n\le y\\ d\mid F(n)}}w(n)-\frac{y\rho_F(d)}{d}\right|
+\ll_{F,\delta,B} x^{1-\sigma'}
+\end{equation}
+for some $\sigma'>0$. Thus the local main terms, including all local obstructions and the resulting singular series, are unchanged. This does not give a positive lower bound for simultaneous primes: their weighted count is exactly zero. It does not assert any failure of \eqref{target} for $w\equiv1$.
+
+\section{Local densities and a bounded polynomial selector}
+We record the standard analytic input explicitly. For a primitive irreducible polynomial $g$ of positive degree, put $\rho_g(p)=\#\{a\bmod p:g(a)=0\}$. Then
+\begin{equation}\label{mertens-root}
+\sum_{p\le z}\frac{\rho_g(p)}{p}=\log\log z+c_g+o(1).
+\end{equation}
+Indeed, if $a$ is the leading coefficient and $d=\deg g$, then $a^{d-1}g(t/a)$ is a monic integer polynomial. For primes not dividing $a$, the scaling of the variable preserves root counts. Dedekind's factorization theorem identifies the roots of this monic minimal polynomial, away from finitely many primes, with prime ideals of norm $p$ in its root field. Prime ideals of residue degree at least two contribute a convergent sum of reciprocals, bounded by $d\sum_p p^{-2}$. The number-field Mertens theorem \cite{Rosen,GL} now gives \eqref{mertens-root}; in degree one this is the rational-prime Mertens theorem. For $F$, the distinct factors have no common root modulo $p$ outside the finitely many primes dividing their pairwise resultants. Consequently $\sum_{p\le z}\rho_F(p)/p=k\log\log z+c_F+o(1)$. Expanding logarithms for $p>2R$, and treating the finite small-prime factors using admissibility, proves the positivity and convergence of \eqref{bh}. In particular
+\begin{equation}\label{V}
+V(z):=\prod_{p\le z}(1-\rho_F(p)/p)
+\sim \frac{e^{-k\gamma_E}\Sg_F}{(\log z)^k},
+\end{equation}
+where $\gamma_E$ is Euler's constant. In particular $\Sg_F>0$ strictly; the prime root counts may be zero, and the only exclusion is $\rho_F(p)=p$. Theorem 1(B1)--(B2) of \cite{GL} gives the needed number-field reciprocal-prime-ideal estimate without GRH. We use no prime-value theorem for $g$ here.
+
+The next lemma is the principal localization step. A conventional upper sieve weight need not be bounded by $1$ at nonsifted inputs, which would prevent the subsequent nonnegative interpolation. We need a bounded substitute.
+
+\begin{lemma}[Bounded selector]\label{selector}
+For every fixed $0<\gamma<1$, one can choose a fixed $\eta>0$, as small as desired, and for all sufficiently large integers $X$ a function $u_X$ on $X<n\le2X$ such that
+\begin{align}
+&0\le u_X(n)\le1,\qquad
+u_X(n)=1\quad\text{if }\gcd(F(n),\prod_{p\le X^\eta}p)=1;\label{sel1}\\
+&u_X(n)=\sum_{\substack{e\le X^\gamma\\e\text{ squarefree}}} c_e\,\one_{e\mid F(n)},
+\quad |c_e|\le2^{\omega(e)},\quad p\mid e\Rightarrow p\le X^\eta;\label{sel2}\\
+&\sum_{X<n\le2X} u_X(n)\ll_{F,\gamma,\eta}\frac{X}{(\log X)^k}.\label{sel3}
+\end{align}
+The coefficients in \eqref{sel2} may depend on $X$.
+\end{lemma}
+\begin{proof}
+For large $X$, every value $F(n)$ in the indicated interval is positive and $\log F(n)\le(R+1)\log X$. Let $z_j=X^{\eta2^{-j}}$ and take $J$ maximal with $z_J\ge2$. Partition the primes $p\le z_0$ into the disjoint blocks $\mathcal P_j=\{p:z_{j+1}<p\le z_j\}$ for $0\le j\le J$. Put
+\[
+s_j(n)=\sum_{p\in\mathcal P_j}\one_{p\mid F(n)},\qquad
+M_j=\left\lceil \frac{(R+1)2^{j+1}}{\eta}\right\rceil.
+\]
+The product of distinct prime divisors in a block divides $F(n)$, and each such prime has log greater than $\eta2^{-j-1}\log X$. Thus $s_j(n)\le M_j$, including the last block. Take $\epsilon_j=(j+2)^{-2}$, and let
+\[
+m_j=\left\lceil \frac{\sqrt{M_j}}4\log(4/\epsilon_j)\right\rceil,\qquad r_j=2m_j,
+\quad U_j(s)=\left(\frac{T_{m_j}((M_j+1-2s)/(M_j-1))}
+{T_{m_j}((M_j+1)/(M_j-1))}\right)^2,
+\]
+where $T_m(\cos t)=\cos(mt)$ is the Chebyshev polynomial. We choose $\eta$ small enough that $M_j\ge2$ and $r_j\le M_j$ for all $j\ge0$. This is possible since $M_j\ge(R+1)2^{j+1}/\eta$ and $\log(j+2)2^{-j/2}$ is bounded.
+For $1\le s\le M_j$, the numerator before squaring has modulus at most one. The denominator is at least $\tfrac12\exp(2m_j/\sqrt{M_j})$, since
+\[
+\operatorname{arcosh}\frac{M+1}{M-1}=2\operatorname{artanh}(1/\sqrt M)\ge2/\sqrt M.
+\]
+It follows that $U_j(0)=1$, $0\le U_j(s)\le\epsilon_j$ for integers $1\le s\le M_j$, and $U_j(s)\ge0$ for every real $s$. Define $u_X(n)=\prod_{j=0}^J U_j(s_j(n))$. The first property \eqref{sel1} follows.
+
+The Newton expansion of the degree-$r_j$ polynomial gives
+\begin{equation}\label{newton}
+U_j(s)=\sum_{\ell=0}^{r_j} b_{j,\ell}\binom{s}{\ell},\qquad
+b_{j,\ell}=\sum_{i=0}^{\ell}(-1)^{\ell-i}\binom{\ell}{i}U_j(i),
+\end{equation}
+where $|b_{j,\ell}|\le2^\ell$ by $r_j\le M_j$. The binomial of $s_j(n)$ is the sum of products of $\ell$ distinct prime-divisibility indicators from that block. After multiplication across blocks, every modulus $e$ is squarefree, its coefficient is a product of the $b_{j,\ell}$, and
+\[
+\frac{\log e}{\log X}\le\eta\sum_{j\ge0}2^{-j}r_j\ll_R\sqrt\eta.
+\]
+The last estimate follows from $r_j\le \tfrac12\sqrt{M_j}\log(4/\epsilon_j)+2$ and the convergence of $\sum_{j\ge0}2^{-j/2}\log(4(j+2)^2)$. Taking $\eta$ smaller if necessary makes this upper bound at most $\gamma$, proving \eqref{sel2}.
+
+To evaluate the selector, compare with a finite independent Bernoulli model in which each prime $p\le X^\eta$ divides with probability $\rho_F(p)/p$. Write $S_j$ for the number of successes in $\mathcal P_j$, $v_j=\Prob(S_j=0)$, and $\mu_j=\E S_j$. There is a constant $L_F$ with $\mu_j\le L_F$ for all $j,X$: the bound $\rho_F(p)\le R$ and rational Mertens give a uniform bound for the reciprocal-prime sum on $(z_{j+1},z_{j+1}^2]$. For the last block the upper endpoint is less than $4$. Also $v_j\ge c_F'>0$ uniformly: for $p>2R$ use $-\log(1-\rho_F(p)/p)\le2\rho_F(p)/p$; the finitely many smaller-prime factors are positive by admissibility.
+
+We must control the model tail $S_j>M_j$, because the size bound for actual integers does not hold in the independent model. Equation \eqref{newton} gives $|U_j(s)|\le3^s$ at every nonnegative integer $s$ (use $\binom{s}{\ell}=0$ for $\ell>s$). For $s\ge0$, $\Prob(S_j=s)\le\E\binom{S_j}{s}\le\mu_j^s/s!$. Thus, by taking $\eta$ sufficiently small, uniformly for all $j$,
+\[
+\E[U_j(S_j)\one_{S_j>M_j}]
+\le\sum_{s>M_j}\frac{(3L_F)^s}{s!}\le e^{-M_j}.
+\]
+For example, once $3eL_F/(M_j+1)\le e^{-2}$, each term with $s>M_j$ is at most $e^{-2s}$; the geometric tail is less than $e^{-M_j}$. This bound holds for every block, including the final block near the prime $2$. Hence
+\[
+v_j\le\E U_j(S_j)\le v_j+\epsilon_j+e^{-M_j}.
+\]
+Independence across the blocks and summability of $\epsilon_j+e^{-M_j}$ imply
+\[
+\prod_{j=0}^J\E U_j(S_j)\ll_F\prod_{j=0}^Jv_j=V(X^\eta).
+\]
+Finally, the Chinese remainder theorem (CRT) gives $\sum_{X<n\le2X}\one_{e\mid F(n)}=X\rho_F(e)/e+O(\rho_F(e))$ for squarefree $e$. In the Bernoulli model the expectation of the corresponding monomial is exactly $\rho_F(e)/e$. Summing \eqref{sel2}, the difference between the integer average (as a sum) and $X\prod_j\E U_j(S_j)$ is bounded by
+\[
+O\left(\sum_{e\le X^\gamma,\ e\ \mathrm{squarefree}}(2R)^{\omega(e)}\right)
+=O_R\left(X^\gamma(1+\log X)^{2R-1}\right).
+\]
+We used the elementary estimate $\sum_{n\le T}\tau_m(n)\le T(1+\log T)^{m-1}$ for integral $m\ge1$, where $\tau_m$ counts ordered factorizations into $m$ positive integers; it follows by summing over the first $m-1$ factors and bounding the last count by $T$ divided by their product. On squarefree integers $m^{\omega(e)}=\tau_m(e)$. Equation \eqref{V} and $\gamma<1$ now prove \eqref{sel3}.
+\end{proof}
+
+\section{Hidden divisor interpolation}
+\begin{proposition}[Dyadic perturbation]\label{block}
+Fix $0<\theta<1/2$. For every sufficiently large integer $X$ there is a weight $w_X$ on $(X,2X]\cap\N$ satisfying $0\le w_X\le K_0$, vanishing at every simultaneous prime value, and
+\[
+\sum_{X<n\le2X}|w_X(n)-1|\ll_{F,\theta}X/(\log X)^k.
+\]
+For some $\sigma_0>0$, for every fixed $B\ge1$ one has
+\begin{equation}\label{blockdis}
+\sum_{d\le X^\theta} B^{\omega(d)}\max_{a\bmod d}\sup_{I\subset (X,2X]}
+\left|\sum_{\substack{n\in I\cap\N\\n\equiv a\ (d)}}(w_X(n)-1)\right|
+\ll_{F,\theta,B}X^{1-\sigma_0},
+\end{equation}
+where $I$ ranges over intervals and $K_0,\sigma_0$ are independent of $X,B$.
+\end{proposition}
+\begin{proof}
+Choose fixed exponents $\theta<\alpha<\beta<1/2$ and $0<\gamma<\min(1-\theta-\beta,1-2\beta)$. These choices are possible for every $\theta<1/2$. The second restriction on $\gamma$ is only needed for the additional statistic below. Use Lemma \ref{selector} with this $\gamma$ and with $\eta<\alpha$. Define
+\begin{equation}\label{h}
+H_X=\sum_{X^\alpha<q\le X^\beta}\frac{\rho_{f_1}(q)}q,\qquad
+h_X(n)=\frac{1}{H_X}\sum_{X^\alpha<q\le X^\beta}\one_{q\mid f_1(n)},
+\end{equation}
+with $q$ prime in both sums. By \eqref{mertens-root}, $H_X=\log(\beta/\alpha)+o(1)>0$ for large $X$. The number of these prime divisors of $f_1(n)$ is at most $(\deg f_1+1)/\alpha$, since their product divides $f_1(n)$. Thus $0\le h_X(n)\le K_h$ uniformly. Further, $f_i(n)>X^\beta$ for all $i$ on this dyadic interval when $X$ is large. At simultaneous primes, therefore, $h_X=0$ and $u_X=1$. Put
+\begin{equation}\label{w}
+w_X(n)=1+u_X(n)(h_X(n)-1)=(1-u_X(n))+u_X(n)h_X(n).
+\end{equation}
+This is nonnegative, bounded by $\max(1,K_h)$, and zero at the desired prime tuples. It need not be positive at all other inputs: for instance, any input with $u_X=1$ and $h_X=0$ also receives weight zero. No characterization of the prime tuples by this zero set is asserted. The mass bound follows from $|w_X-1|\le (1+K_h)u_X$ and \eqref{sel3}.
+
+We now prove the congruence estimate. For any integer modulus $m\ge1$ with no prime factor in the range of \eqref{h}, any residue $b\bmod m$, and any interval $I\subset(X,2X]$, the CRT and interval counting give
+\[
+\sum_{\substack{n\in I\cap\N\\n\equiv b\ (m)}}\one_{q\mid f_1(n)}
+=\frac{|I|\rho_{f_1}(q)}{mq}+O(\rho_{f_1}(q)).
+\]
+Here $|I|$ denotes real interval length; endpoint conventions only change the $O(1)$ per class. This estimate is valid even when $mq>|I|$. The normalization in \eqref{h} therefore implies
+\begin{equation}\label{hdisc}
+\left|\sum_{\substack{n\in I\cap\N\\n\equiv b\ (m)}}(h_X(n)-1)\right|\ll_{F,\alpha,\beta}X^\beta.
+\end{equation}
+For $d\le X^\theta$ and a modulus $e$ in \eqref{sel2}, take $m=[d,e]$. Every prime factor of $m$ is at most $\max(X^\theta,X^\eta)<X^\alpha$, so \eqref{hdisc} applies. The conditions $n\equiv a\pmod d$ and $e\mid F(n)$ specify at most $\rho_F(e)$ residue classes modulo $m$, whether or not $d$ and $e$ are coprime. Expand $u_X$ by \eqref{sel2}. The discrepancy for a single $d,a,I$ is at most
+\[
+\ll X^\beta\sum_{e\le X^\gamma,\ e\ \mathrm{squarefree}}2^{\omega(e)}\rho_F(e)
+\ll_F X^{\beta+\gamma}(1+\log X)^{2R-1}.
+\]
+For all $d$ (including nonsquarefree ones), $B^{\omega(d)}\le\tau_{\lceil B\rceil}(d)$, since the number of ordered factorizations of any prime power of positive exponent into $m$ factors is at least $m$. Summing over $d$ yields the bound $\ll X^{\theta+\beta+\gamma}(1+\log X)^{2R+\lceil B\rceil-2}$. The strict exponent inequality absorbs every fixed log power, for instance with $\sigma_0=(1-\theta-\beta-\gamma)/2$. This proves \eqref{blockdis}. All estimates so far use only CRT, elementary bounds, and \eqref{mertens-root}.
+\end{proof}
+
+\begin{proposition}[A statistic outside the preserved local range]\label{witness}
+With the choices in Proposition \ref{block}, the following positive discrepancy holds for all sufficiently large $X$:
+\[
+\sum_{X<n\le2X}(w_X(n)-1)h_X(n)\asymp_{F,\theta} \frac{X}{(\log X)^k}.
+\]
+\end{proposition}
+\begin{proof}
+Extend the independent Bernoulli model used in Lemma \ref{selector} by independent variables $Y_q$ for the hidden primes $X^\alpha<q\le X^\beta$, with means $a_q=\rho_{f_1}(q)/q$. Their prime set is disjoint from that of the selector. Write $H=H_X$, $h=H^{-1}\sum_qY_q$, and $u=\prod_jU_j(S_j)$ for the model variables. Then $\E h=1$ and
+\[
+\E[(h-1)h]=\operatorname{Var}(h)=H^{-2}\sum_q a_q(1-a_q)=H^{-1}+o(1).
+\]
+Indeed $H\to\log(\beta/\alpha)>0$ and $\sum_q a_q^2\le R^2\sum_{m>X^\alpha}m^{-2}=o(1)$. The model expectation $\E u$ is between $V(X^\eta)$ and a constant times $V(X^\eta)$ by the bounds in Lemma \ref{selector}.
+
+To transfer the product $u(h-1)h$ to integers, expand the selector and both copies of the hidden divisor sum. If the two hidden primes are equal, collapse the repeated indicator before applying CRT, just as $Y_q^2=Y_q$. All other hidden primes are distinct and coprime to $e$. A term has at most $\rho_F(e)R^2$ residue classes; its count differs from its model expectation times $X$ by at most that number times an absolute constant. Including the one-copy terms, the sum of the absolute errors is
+\[
+\ll X^{2\beta}\sum_{e\le X^\gamma,\ e\ \mathrm{squarefree}}(2R)^{\omega(e)}
+\ll_R X^{2\beta+\gamma}(1+\log X)^{2R-1}.
+\]
+The normalization factors $H^{-1},H^{-2}$ are bounded. Since $2\beta+\gamma<1$, this error is $o(X/(\log X)^k)$. Independence now gives the claimed positive discrepancy, with the main term $X\E u\operatorname{Var}(h)$.
+\end{proof}
+This is an explicit test distinguishing the constructed weights from $1$ at the relevant scale. The primes in this test exceed the block modulus cutoff; it is not a contradiction of Proposition \ref{block}. Nor is it a sufficient prime-detecting estimate for the unit weight.
+
+\section{A single infinite weight and the local-data consequence}
+\begin{proof}[Proof of Theorem \ref{global}]
+Choose a fixed $\delta<\theta<1/2$. On each dyadic block $(2^j,2^{j+1}]$ with $2^j$ sufficiently large use the weight in Proposition \ref{block}, with the same choices of exponents and selector parameters. Set $w(n)=0$ at the finitely many earlier inputs. This gives a single bounded weight, annihilating every simultaneous prime value. The dyadic mass bounds sum to $O(x/(\log x)^k)$: blocks $2^j\ge\sqrt x$ give a geometric sum with $\log(2^j)\ge\tfrac12\log x$, and earlier inputs contribute $O(\sqrt x)$.
+
+For the discrepancy at cutoff $x$, set $T=x^{\delta/\theta}$. For blocks with $X=2^j\ge T$, every $d\le x^\delta$ is at most $X^\theta$. Even a partial block is covered by \eqref{blockdis}, so the contribution of these blocks after summing over moduli and taking maxima is $\ll x^{1-\sigma_0}$. All smaller blocks lie in $[1,2T]$; boundedness of $w-1$ bounds their combined discrepancy for one residue class and every prefix by $O(T/d+1)$. The contribution of these blocks is consequently
+\[
+\ll_B\sum_{d\le x^\delta} B^{\omega(d)}(T/d+1)
+\ll_B (T+x^\delta)(1+\log x)^{\lceil B\rceil}.
+\]
+The last estimate follows from the same factorization bound and $\sum_{d\le L}\tau_m(d)/d\le(1+\log L)^m$. Since $\delta/\theta<1$, these errors are power-saving; take for example $\sigma=\tfrac12\min(\sigma_0,1-\delta/\theta,1-\delta)$. This proves \eqref{disc-global}.
+\end{proof}
+
+For squarefree $d$, the number of residue classes with $d\mid F(n)$ is $\rho_F(d)\le R^{\omega(d)}$ by CRT. Their total discrepancy is bounded by \eqref{disc-global} with $B$ replaced by $BR$. The unweighted count differs from $y\rho_F(d)/d$ by $O(\rho_F(d))$, summable to $O(x^\delta(1+\log x)^{\lceil BR\rceil-1})$. This proves \eqref{rootdisc}. More generally the same comparison holds for any tests given by at most $C^{\omega(d)}$ residue classes at modulus $d$ (fixed $C$). The discrepancy theorem itself includes every modulus, not just squarefree ones. This does not assert a root-count bound of that form for arbitrary prime powers; those tests are covered individually as residue classes.
+
+\begin{corollary}[Opposite change at genuine prime tuples]\label{opposite}
+For a sufficiently small fixed $c>0$, the nonnegative bounded weight $w^+(n)=1+c(1-w(n))$ satisfies the same mass and congruence estimates, and has weighted prime-tuple count $(1+c)Q_F(x)$ exactly.
+\end{corollary}
+\begin{proof}
+Choose $0<c\le 1/(1+K)$, so $1+c(1-w)\ge 1/(1+K)>0$ (indeed the minimum over $0\le w\le K$ is positive). The discrepancy and absolute perturbation are exactly scaled versions of those for $w$. At every genuine simultaneous prime value $w=0$, so $w^+=1+c$.
+\end{proof}
+
+For every fixed $0<\varepsilon<1$, the weight $w_\varepsilon=\varepsilon+(1-\varepsilon)w$ is uniformly strictly positive, satisfies the same estimates, and has weighted count $\varepsilon Q_F(x)$ exactly. In particular a theorem predicting the same positive main term \eqref{target} for every strictly positive bounded weight satisfying these estimates would contradict the pair $1,w_\varepsilon$: if both predictions held, their ratio would tend to $1$, but it is identically $\varepsilon$ whenever $Q_F(x)>0$. This argument is unconditional and does not assume Bateman--Horn. It does not claim that a strictly positive weight annihilates primes or that it can contradict every lower bound whose constant is allowed to depend on the minimum weight.
+
+The point of the absolute mass bound is that the two alternatives can be indistinguishable in the stated local estimates, yet are changed only at the scale $x/(\log x)^k$ of the predicted count. If \eqref{target} holds, the lower-order-of-magnitude bound on the total variation $\sum|w-1|$ is forced already by the prime inputs; our upper bound has that order. If a weighted lower-bound theorem assumed only the local estimates in Theorem \ref{global}, bounded nonnegativity, and this mass bound, with a conclusion of positive weighted prime-tuple count, $w$ would contradict it. In particular it is not legitimate to replace a parity-sensitive estimate by an argument using only these hypotheses.
+
+\paragraph{Example with a fixed nonlinear shift.}
+Take $f_1(t)=t^2+1$, $f_2(t)=(t+2)^2+1$. Both are irreducible and for odd $p$ the root sets are disjoint: a common root would give $4t+4=0\pmod p$, hence $t=-1$ and $2=0\pmod p$. At $p=2$ the union has one root; at odd primes $p\equiv1\pmod4$ it has four; at $p\equiv3\pmod4$ it has none. The tuple is admissible, with exact local constant
+\[
+\Sg_F=2\prod_{p\equiv1\ (4)}\frac{1-4/p}{(1-1/p)^2}
+\prod_{p\equiv3\ (4)}(1-1/p)^{-2},
+\]
+where the notation means a single product in increasing prime order, not separately evaluated divergent or vanishing subproducts. The conjectural leading coefficient is $\Sg_F/4$. Our weights give exactly zero weighted simultaneous primes despite preserving these local data as specified. No primality of either quadratic at infinitely many fixed inputs is assumed or deduced.
+
+\paragraph{Boundary of the obstruction.}
+This result is at moduli $x^\delta$ with $\delta<1/2$, measured in the input size, not the output size $x^{\deg f_i}$. Unweighted polynomial divisibility counts by elementary CRT can have stronger levels, up to $x^{1-\varepsilon}$ with fixed divisor multiplicities. We do not reproduce that entire range. In the hidden-divisor proof the requirements $q>x^\theta$ and $\theta+\beta+\gamma<1$ force $\theta<1/2$. The theorem gives no impossibility result for methods using more extensive information, bilinear estimates, identities specific to the unit weight, or parity-sensitive statistics. In particular it is not a general limitation of all approaches to Bateman--Horn. Our bounded selector uses elementary polynomial approximation in the spirit of approximate Boolean degree (e.g. \cite{Paturi}); the proof above is independent of that theory. The classical parity example and the parity-sensitive sieve literature \cite{Tao,FI} provide the context. Friedlander--Iwaniec \cite[p.~1045]{FI} explicitly discuss Selberg's sequence $a_n=(1+\lambda(n))/2$, satisfying their remainder condition (R) up to $D=x^{1-\varepsilon}$ but not the bilinear condition (B). Their scale is the output variable and their divisibility tests are not maximal input residue-class tests for arbitrary fixed nonlinear families. Selberg's example is a stronger classical obstruction in its own setting; its normalized difference from $1$ has order-$x$ absolute mass, not the prime-scale mass here. We make no claim of disproving the asymptotic-sieve theorem or of supplying its missing bilinear hypothesis. The comparison concerns the specific simultaneous properties of Theorem \ref{global}, not novelty of the parity principle or the polynomial approximation method. We have not found the precise combination of a bounded, single actual-input annihilator, the prime-scale absolute perturbation, and the stated maximal congruence estimates in the consulted sources; we do not assert priority or exhaustiveness of that search.
+
+\section{An Abel-limit obstruction in a recent claimed proof}
+We record a separate direct check of the December 31, 2025 version of Xiao's \emph{From Golomb to Bateman-Horn} \cite{Xiao}. The Golomb divisor identity and the coprime-value reduction are classical (see Hindry--Rivoal \cite{HR}); we do not dispute them. Theorem 1.2 of \cite{Xiao}, in particular its equation (25), asserts convergence to zero of the sum of absolute normalized Abel discrepancies. For $0<z<1$ and $\rho_F(d)>0$, write
+\[
+A_d(z)=\frac{d(1-z)}{\rho_F(d)(1-z^d)}
+\sum_{\substack{1\le a\le d\\d\mid F(a)}} z^a.
+\]
+For each fixed $d$, $A_d(z)\to1$ as $z\to1^-$; the asserted stronger conclusion $\sum_d |A_d(z)-1|\to0$ is false.
+
+\begin{proposition}\label{abel}
+For every family in Section 1 and every fixed $0<z<1$,
+\[
+\sum_{\substack{d\ge1\\\rho_F(d)>0}}|A_d(z)-1|=\infty.
+\]
+The divergence already holds over prime moduli with roots.
+\end{proposition}
+\begin{proof}
+There are arbitrarily large primes with roots by \eqref{mertens-root}. If $F$ has no positive integer zero, every $1\le a\le p$ with $p\mid F(a)$ has $p\le |F(a)|\le C(1+a)^R$ for a fixed $C$, so $a\ge c_0p^{1/R}$ for large $p$. Consequently $0\le A_p(z)\le p(1-z)z^{c_0p^{1/R}}/(1-z^p)\to0$ on these primes. If $F$ has a positive integer zero $a_0$, then for all primes $p>a_0$ the sum includes $z^{a_0}$ and $1\le\rho_F(p)\le R$. Thus $A_p(z)\ge p(1-z)z^{a_0}/R\to\infty$. Either way the summands over those primes do not tend to zero. In the special case $F(t)=t$ one has $A_d(z)=d(1-z)z^d/(1-z^d)\to0$ for every modulus tending to infinity. This case satisfies the coprime-value hypothesis vacuously and has no zero-count moduli.
+\end{proof}
+
+The error in the proof of Theorem 3.1 of \cite{Xiao} is the use of monotone convergence based on neighborhoods $(1-\epsilon(d),1]$ that depend on $d$. Nonnegativity and monotonicity for each fixed $d$ on its own neighborhood do not give those properties simultaneously on a common neighborhood, and Proposition \ref{abel} rules out the claimed conclusion. This remains false if moduli with no roots are omitted or only squarefree moduli are included. The necessary signed cancellation in the Golomb transform is not furnished by this argument. This counterexample concerns that proof, not the truth of the conjecture. In fact, even after retaining the absolute Golomb coefficients, one has for each fixed $0<z<1$
+\begin{equation}\label{weighted-abel}
+\sum_{\rho_F(d)>0}|A_d(z)-1|\,|\mu(d)| (\log d)^k\frac{\rho_F(d)}d=\infty.
+\end{equation}
+By the preceding proof $|A_p(z)-1|\ge1/2$ for all sufficiently large primes with roots, in either case. On such primes the summand is at least $\tfrac12(\log p)^k\rho_F(p)/p$, whose sum diverges by \eqref{mertens-root}. Thus the failure is not repaired by placing the Golomb coefficients inside an absolute majorant. Conditional cancellation remains essential. Hindry--Rivoal \cite[Sections 4--5, 8]{HR} already identify the signed interchange as the unsolved step; the specific divergence above refutes the absolute argument and does not establish that the signed interchange itself is false.
+
+\section{Exact parity-sensitive target and unresolved step}
+A direct next target can be stated without prime powers. Let $P^-(m)$ be the least prime divisor of an integer $m>1$ and $\lambda(m)=(-1)^{\Omega(m)}$, where $\Omega$ counts prime factors with multiplicity. On $X<n\le2X$, for sufficiently large $X$ let
+\[
+z_i=\left(\max_{X<n\le2X} f_i(n)\right)^{1/3},\qquad
+R_X(n)=\prod_i\one_{P^-(f_i(n))>z_i}.
+\]
+All $f_i(n)>z_i$ when $X$ is sufficiently large. Under this roughness condition each has at most two prime factors counted with multiplicity: three factors greater than $z_i$ would exceed the maximum. Therefore the exact identity is
+\begin{equation}\label{parity}
+Q_F(2X)-Q_F(X)=\frac1{2^k}\sum_{S\subseteq\{1,\ldots,k\}}(-1)^{|S|}
+\sum_{X<n\le2X}R_X(n)\prod_{i\in S}\lambda(f_i(n)).
+\end{equation}
+The empty product is $1$. Prime powers with exponent two have sign $+1$ and are rejected; larger powers cannot survive the cutoff. Thus the signed combination on the right, before the factor $2^{-k}$, must have leading term $2^k\Sg_F X/((\prod_i\deg f_i)(\log X)^k)$ to prove the dyadic form of \eqref{target}. Dyadic asymptotics with this main term imply the cumulative one by summation over dyadic blocks (or summation of successive intervals), using the usual geometric-tail bound: for every fixed tolerance the asymptotic holds on all sufficiently large dyadic intervals, while finitely small initial intervals contribute negligibly.
+
+One must not assume that Liouville has zero mean after imposing this roughness. Even $f(t)=t$ disproves that assumption. On $X<n\le2X$ with $P^-(n)>(2X)^{1/3}$, the prime count is asymptotic to $X/\log X$ and the semiprime count to $(\log 2)X/\log X$. To see the latter, count each semiprime by its smaller prime $p$. For $(2X)^{1/3}<p\le\sqrt X$, the prime number theorem uniformly gives $\pi(2X/p)-\pi(X/p)\sim X/(p\log(X/p))$. The remaining range $\sqrt X<p\le\sqrt{2X}$ contributes $O(X/(\log X)^2)$ by the prime number theorem, including any square endpoints. Partial summation over $p$ gives
+\[
+\sum_{(2X)^{1/3}<p\le\sqrt X}\frac{X}{p\log(X/p)}
+\sim \frac{X}{\log X}\int_{1/3}^{1/2}\frac{ds}{s(1-s)}
+=\frac{X\log 2}{\log X}.
+\]
+Hence the rough Liouville sum has nonzero main term $(\log 2-1)X/\log X$. This elementary check prevents a false replacement of \eqref{parity} by equal sign frequencies. In particular even an ordinary two-point Chowla theorem for fixed affine forms would not, by itself, control the growing rough cutoffs or the required signed combination at the much smaller prime-tuple scale. The September 2026 preprint claiming ordinary two-point Chowla \cite{OAI} has that scope, not a fixed nonlinear prime-value theorem; its proof is not an input here.
+
+A promising next analytic attack is to work first with $t^2+1$ on $(X,2X]$ and $z\asymp X^{2/3}$ as above. Buchstab decompositions for the rough term and its parity counterpart require divisor-conditioned sums with complementary factors of $n^2+1$. The missing estimates must retain correlations of those factors (including their primality or parity) while controlling the roots of quadratic congruences, rather than only their mean density. The root equidistribution results of Duke--Friedlander--Iwaniec \cite{DFI} are relevant inputs but do not establish these coupled estimates. For general fixed shifts one would need the corresponding joint estimates with the actual local obstructions; a coefficient average or a fixed-shift unconditioned Liouville estimate cannot simply be substituted. No such cancellation at the necessary scale is proved here.
+
+\section{A critical small-root test for the quadratic case}
+A second attempt uses distribution of roots to prime moduli rather than cancellation of Liouville values. Its critical scale already has an exact discrete structure. For fixed $C>0$ put
+\[
+N_C(Y)=\#\{(p,a):p\le Y\text{ prime},\ 1\le a<p,\ a^2+1\equiv0\pmod p,\ a\le C\sqrt p\}.
+\]
+Write $g(t)=t^2+1$, $S=\Sg_g$, and $\rho(m)=\rho_g(m)$. For $m\ge1$ set
+\[
+c(m)=2^{\one_{2\mid m}}\prod_{\substack{\ell\mid m,\ \ell\equiv1\ (4)\\\ell\ \mathrm{prime}}}\frac{\ell-1}{\ell-2}.
+\]
+\begin{proposition}[Exact small-root reduction]\label{smallroot}
+For fixed $0<C<1$, $N_C(Y)=O_C(1)$. For fixed $1\le C<\sqrt2$ one has
+\[
+N_C(Y)=Q_g(\sqrt{Y-1})+O_C(1).
+\]
+More generally, conditional on Bateman--Horn for the finite family of individual quadratics $g_{m,b}(t)=mt^2+2bt+(b^2+1)/m$ with $1\le m\le C^2$ and $0\le b<m$, $b^2+1\equiv0\pmod m$, one has
+\begin{equation}\label{edge-law}
+N_C(Y)=\frac{\sqrt Y}{\log Y}\bigg(S\sum_{1\le m\le C^2}\frac{\rho(m)c(m)}{\sqrt m}+o_C(1)\bigg).
+\end{equation}
+The exact reduction and all local factors in this conditional formula are unconditional.
+\end{proposition}
+\begin{proof}
+For each counted pair set $m=(a^2+1)/p$. This is a positive integer and $m\le C^2+1/p$. For all sufficiently large $p$ (depending on fixed $C$), this is equivalent to $m\le C^2$, including when $C^2$ is integral. Conversely such an $m$ gives $a\le C\sqrt p$, and $a<p$ is automatic for sufficiently large $p$ since $a^2=mp-1$. For $m=1$ this is exactly the prime-value problem for $g$. For each fixed $m$ write $a=b+mt$ with $0\le b<m$ and $m\mid b^2+1$. The resulting prime is $g_{m,b}(t)$, and the condition $p\le Y$ is $a\le\sqrt{mY-1}$. The finitely many small primes, or the endpoint $a=0$, contribute only $O_C(1)$ to this switching identity.
+
+Each $g_{m,b}$ is irreducible over $\mathbb Q$ because its discriminant is $-4$. If a prime $\ell\nmid m$, the map $t\mapsto b+mt$ is a bijection modulo $\ell$, so the root count is unchanged. For odd $\ell\mid m$, one necessarily has $\ell\equiv1\pmod4$, and $2b$ is nonzero modulo $\ell$; thus the new polynomial has exactly one root modulo $\ell$ instead of two. If $2\mid m$ then $v_2(m)=1$ and $b$ is odd, so $(b^2+1)/m$ is odd and the polynomial has no root modulo 2 instead of one. These checks also prove primitivity and admissibility. The singular series is therefore exactly $S c(m)$, independent of $b$. Bateman--Horn for each single quadratic with $t\le\sqrt{Y/m}+O(1)$ gives $S c(m)\sqrt{Y/m}/\log Y$ as its main term. Summing the $\rho(m)$ residue classes gives \eqref{edge-law}; for $C<1$ the sum is empty and the unconditional bound suffices.
+\end{proof}
+For completeness the arithmetic coefficients of the predicted profile have the correct averaged normalization:
+\begin{equation}\label{profile}
+S\sum_{m\le C^2}\frac{\rho(m)c(m)}{\sqrt m}=2C+o(C)\qquad(C\to\infty).
+\end{equation}
+Indeed let $A(m)=\rho(m)c(m)$ and let $\chi$ be the nonprincipal character modulo $4$. By CRT and the elementary lifting of simple roots, $A$ is multiplicative with local Dirichlet factors, for $u=p^{-s}$,
+\[
+D_2(s)=1+2u,\qquad D_p(s)=
+\begin{cases}1+\dfrac{2(p-1)u}{(p-2)(1-u)},&p\equiv1\pmod4,\\1,&p\equiv3\pmod4.\end{cases}
+\]
+Here the roots modulo odd split prime powers lift uniquely, and there is no root modulo $4$. Hence $\sum A(m)m^{-s}=\zeta(s)L(s,\chi)E(s)$ for $\Re s>1$. The Dirichlet series of $E$ is absolutely convergent in $\Re s>1/2$: the split-prime factor is $(1-u)(1+pu/(p-2))=1+O(p^{-1}|u|+|u|^2)$, the inert-prime factor is $1-u^2$, and the factor at $2$ is a polynomial. Write $E(s)=\sum e(d)d^{-s}$. The Dirichlet hyperbola method and bounded partial sums of $\chi$ give
+\[
+\sum_{n\le T}(1*\chi)(n)=L(1,\chi)T+O(\sqrt T),
+\]
+where $1*\chi$ denotes Dirichlet convolution of the constant function $1$ with $\chi$. For example, split the pairs $ab\le T$ at $a,b\le\sqrt T$, sum the short $\chi$ intervals using bounded partial sums, and complete $\sum_{b\le\sqrt T}\chi(b)/b$ with an $O(T^{-1/2})$ tail. Convolution with $e$ then yields $\sum_{m\le T}A(m)=L(1,\chi)E(1)T+O_\varepsilon(T^{1/2+\varepsilon})$ for $0<\varepsilon<1/2$. The error follows by absolute convergence at $1/2+\varepsilon$, both for the finite convolution error and the completed tail of $\sum e(d)/d$.
+
+In increasing prime order, the local factors of $L(1,\chi)E(1)$ equal $(1-1/p)D_p(1)$. They are $1$ at $2$, $(p-1)/(p-2)$ at split primes and $(p-1)/p$ at inert primes. These are exactly the inverse singular-series factors of $g$; the Euler product for $L(1,\chi)$ in this order follows from the prime number theorem in fixed progressions, or the usual Mertens theorem for progressions. Therefore the mean constant is $S^{-1}$. Partial summation gives \eqref{profile}.
+
+In contrast, applying a uniform-root heuristic at interval length $C/\sqrt p$ without checking the scale would predict $\sum_{p\le Y,\ p\equiv1\ (4)}2C/\sqrt p\sim 2C\sqrt Y/\log Y$, even for $0<C<1$ where the count is bounded. This is a concrete obstruction to extrapolating the fixed-interval theorem of Duke--Friedlander--Iwaniec \cite{DFI}. The improvements of Grimmelt--Merikoski \cite{GM}, Theorems 1.1--1.2, in particular the greatest-prime-factor exponent $1.312$ for $h=1$ and uniformity in the polynomial parameter, do not assert this boundary-scale law. Their equidistribution error $o(\pi(Y))$ is not $o(\sqrt Y/\log Y)$. In their Type II theorem (Theorem 1.5), taking the input length to be $X$ and the product modulus $MN\asymp X^2$ forces $M,N\asymp X$ under $N\le M\le X$. Even the first term $M^{1/2}X^{1/2}$ of their bound is then of order $X$, and the other term is larger. This is not the required prime-scale error $o(X/\log X)$. Nor can one take $M>X$ in that theorem. Equation \eqref{profile} is a statement about arithmetic coefficients only; it does not permit interchanging the limits in $C$ and $Y$ or prove \eqref{edge-law}. To reach even $g=t^2+1$ one needs an asymptotic at $1\le C<\sqrt2$ with main term $S\sqrt Y/\log Y$, not a fixed-interval equidistribution result. No such estimate is obtained here.
+
+\paragraph{AI assistance and verification.} This private draft, including the proof construction, attempted challenges, literature comparison and writing, was produced with substantial assistance from OpenAI ChatGPT (GPT-6.2) in normal Chat. The contact addresses on the title page are the only byline. A second in-chat referee pass rederived the positivity, tail, CRT, cutoff, and summability estimates and added the strictly positive variant, distinguishing statistic, weighted Abel divergence, and critical-scale quadratic calculation; they have not been independently peer reviewed or formally verified. No external submission or posting was made. The paper claims a limited obstruction and a proof-specific counterexample, not a solution or a priority claim.
+
+\begin{thebibliography}{99}\small
+\bibitem{BH} P. T. Bateman and R. A. Horn, A heuristic asymptotic formula concerning the distribution of prime numbers, \emph{Math. Comp.} 16 (1962), 363--367. \href{https://doi.org/10.1090/S0025-5718-1962-0148632-7}{doi:10.1090/S0025-5718-1962-0148632-7}.
+\bibitem{AFG} S. L. Aletheia-Zomlefer, L. Fukshansky and S. R. Garcia, The Bateman--Horn conjecture: heuristic, history, and applications, \emph{Expo. Math.} 38 (2020), 430--479. \href{https://arxiv.org/abs/1807.08899}{arXiv:1807.08899}.
+\bibitem{SS} A. N. Skorobogatov and E. Sofos, Schinzel hypothesis on average and rational points, \emph{Invent. Math.} 231 (2023), 673--739. \href{https://arxiv.org/abs/2005.02998}{arXiv:2005.02998}.
+\bibitem{BST} T. Browning, E. Sofos and J. Ter\"av\"ainen, Bateman--Horn, polynomial Chowla and the Hasse principle with probability 1, \emph{J. Reine Angew. Math.} 840 (2026), 237--301. \href{https://arxiv.org/html/2212.10373}{arXiv:2212.10373v2}.
+\bibitem{KWX} N. Kravitz, K. Woo and M. W. Xu, The distribution of prime values of random polynomials, preprint, 2 December 2025. \href{https://arxiv.org/html/2512.03292v1}{arXiv:2512.03292v1}.
+\bibitem{BF} W. Banks and K. Ford, Sets of integers satisfying Bateman--Horn statistics, preprint, May 2026. \href{https://arxiv.org/abs/2605.01155}{arXiv:2605.01155}.
+\bibitem{Iwaniec} H. Iwaniec, Almost-primes represented by quadratic polynomials, \emph{Invent. Math.} 47 (1978), 171--188. \href{https://doi.org/10.1007/BF01578070}{doi:10.1007/BF01578070}.
+\bibitem{FI} J. Friedlander and H. Iwaniec, Asymptotic sieve for primes, \emph{Ann. of Math.} 148 (1998), 1041--1065. \href{https://arxiv.org/abs/math/9811186}{arXiv:math/9811186}.
+\bibitem{Rosen} M. Rosen, A generalization of Mertens' theorem, \emph{J. Ramanujan Math. Soc.} 14 (1999), 1--19.
+\bibitem{GL} S. R. Garcia and E. S. Lee, Unconditional explicit Mertens' theorems for number fields and Dedekind zeta residue bounds, \emph{Ramanujan J.} 57 (2022), 1169--1191, Theorem 1. \href{https://arxiv.org/abs/2007.10313}{arXiv:2007.10313}.
+\bibitem{Paturi} R. Paturi, On the degree of polynomials that approximate symmetric Boolean functions, Proc. 24th ACM STOC (1992), 468--474. \href{https://doi.org/10.1145/129712.129758}{doi:10.1145/129712.129758}.
+\bibitem{Tao} T. Tao, Open question: the parity problem in sieve theory, 5 June 2007. \href{https://terrytao.wordpress.com/2007/06/05/open-question-the-parity-problem-in-sieve-theory/}{Expository note} (classical Selberg examples and scope).
+\bibitem{Xiao} H. Xiao, From Golomb to Bateman-Horn, unrefereed preprint, version 1, 31 December 2025, Theorems 1.2 and 3.1. \href{https://www.preprints.org/manuscript/202512.2666/v1}{Preprints.org 202512.2666/v1}.
+\bibitem{HR} M. Hindry and T. Rivoal, Le $\Lambda$-calcul de Golomb et la conjecture de Bateman--Horn, \emph{Enseign. Math.} 51 (2005), 265--318. \href{https://rivoal.perso.math.cnrs.fr/articles/golombrev.pdf}{Author's copy}.
+\bibitem{OAI} OpenAI, Ordinary two-point correlations of multiplicative functions, preprint, 24 September 2026. \href{https://github.com/openai/math/tree/main/preprints/Ordinary-two-point-correlations-of-multiplicative-functions-September-24-2026}{Source repository} (claim and scope cited, not used as a theorem).
+\bibitem{DFI} W. Duke, J. B. Friedlander and H. Iwaniec, Equidistribution of roots of a quadratic congruence to prime moduli, \emph{Ann. of Math.} 141 (1995), 423--441. \href{https://doi.org/10.2307/2118527}{doi:10.2307/2118527}.
+\bibitem{GM} L. Grimmelt and J. Merikoski, On the greatest prime factor and uniform equidistribution of quadratic polynomials, preprint, version 2, May 2025. \href{https://arxiv.org/abs/2505.00493}{arXiv:2505.00493}.
+\end{thebibliography}
+\end{document}
