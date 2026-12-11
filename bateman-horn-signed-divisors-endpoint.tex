@@ -1,0 +1,278 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Sg}{\mathfrak S_F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ee}{\mathrm e}
+\title{A signed divisor truncation for fixed polynomial prime tuples\thanks{Private research draft for MathDB problem 406223. No solution of Bateman--Horn or priority claim is made.}\\[3pt]\large and a prime-supported obstruction at balanced moduli}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed admissible family of distinct irreducible integral polynomials we evaluate the finite signed divisor expansion of the product of von Mangoldt functions, restricted to divisor tuples of least common multiple at most $X/(\log X)^{2k+2}$. It equals the Bateman--Horn singular series times the input length, with error $O_F(X/(\log X)^3)$. The remaining signed large-LCM sum, expressed using exact complementary factors, is equivalent to the missing weighted prime-value asymptotic. Independently, for a fixed irreducible quadratic, and more generally for polynomial products of total degree at least three, we exhibit a signed discrepancy of main-term size in a balanced-modulus bilinear congruence sum even when the inner coefficient is the genuine prime indicator. The outer coefficient is a bounded support indicator. The latter result excludes an unrestricted coefficient extension of a local-density estimate at that endpoint; it does not exclude a structured M\"obius-specific estimate. Neither result proves prime infinitude for $n^2+1$.
+\end{abstract}
+
+\section{Statements and scope}
+Let $f_1,\ldots,f_k\in\mathbb Z[t]$ be distinct irreducible polynomials of positive degrees $d_i$, with positive leading coefficients. Assume they are admissible: for $F=\prod_i f_i$, the function
+\[
+ \rho(q)=\#\{a\bmod q:F(a)\equiv0\pmod q\}
+\]
+satisfies $\rho(p)<p$ for every prime. In particular the polynomials are primitive, and distinct ones are not associates over $\mathbb Q$. All constants may depend on the fixed family (and, for the balanced-modulus result, on the fixed smooth weight). Write $D=\sum_i d_i$ and
+\[
+ \Sg=\prod_p\frac{1-\rho(p)/p}{(1-1/p)^k}.
+\]
+We prove its convergence and strict positivity below, using classical fixed-number-field estimates. All polynomial values on $X<n\le 2X$ are positive for sufficiently large $X$. The Bateman--Horn prediction \cite{BH} is $\Sg X/((\prod_i d_i)(\log X)^k)$ simultaneous prime inputs on this dyadic interval. No coefficient or shift varies with $X$ in our results.
+
+\begin{theorem}[Signed small-LCM main term]\label{thm:main}
+Set $Z=X/(\log X)^{2k+2}$ and
+\begin{equation}\label{eq:L}
+ L_F(X;Z)=\sum_{X<n\le2X}\ \sum_{\substack{d_i'\mid f_i(n)\ (1\le i\le k)\\ \lcm(d_1',\ldots,d_k')\le Z}}
+ \prod_{i=1}^k\mu(d_i')\log\big(f_i(n)/d_i'\big).
+\end{equation}
+Here the primed variables are divisors, not polynomial degrees. Unconditionally,
+\begin{equation}\label{eq:Lresult}
+ L_F(X;Z)=\Sg X+O_F\big(X/(\log X)^3\big).
+\end{equation}
+\end{theorem}
+\begin{corollary}[Exact missing remainder]\label{cor:remainder}
+Define
+\begin{equation}\label{eq:R}
+ R_F(X;Z)=\sum_{X<n\le2X}\ \sum_{\substack{m_i\mid f_i(n)\\ \lcm(f_1(n)/m_1,\ldots,f_k(n)/m_k)>Z}}
+ \prod_i\mu\big(f_i(n)/m_i\big)\log m_i.
+\end{equation}
+Then
+\begin{equation}\label{eq:lambda}
+ \sum_{X<n\le2X}\prod_i\Lambda(f_i(n))
+ =\Sg X+R_F(X;Z)+O_F\big(X/(\log X)^3\big).
+\end{equation}
+The fixed-family Bateman--Horn asymptotic is equivalent to $R_F(X;Z)=o_F(X)$. The weaker strict inequality $\limsup_{X\to\infty}R_F(X;Z)/X>-\Sg$ suffices for infinitely many simultaneous prime inputs, with correct-order lower bounds along a sequence of dyadic intervals. The latter is not asserted to be necessary for mere infinitude.
+\end{corollary}
+
+A second result concerns the balanced scale of a bilinear congruence sum. Let $\psi\ge0$ be a nonzero smooth function compactly supported in $(1/4,3/4)$, put $I=\int_{\mathbb R}\psi(t)\,dt$, and $Y=X^{D/2}/2$. For integers $Y<m\le2Y$ define
+\begin{align}
+ A_X(m)&=\sum_{\substack{Y<p\le2Y\\p\ \mathrm{prime}}}\sum_{\substack{\ell\in\mathbb Z\\mp\mid F(\ell)}}\psi(\ell/X),\label{eq:A}\\
+ B_X(m)&=XI\sum_{\substack{Y<p\le2Y\\p\ \mathrm{prime}}}\frac{\rho(mp)}{mp}.\label{eq:B}
+\end{align}
+The model $B_X$ is only the usual congruence-density main term; $A_X$ uses actual polynomial values and actual primes. Let $c_F>0$ be the root-count mean constant in Lemma \ref{lem:roots}.
+\begin{theorem}[Balanced-modulus signed discrepancy]\label{thm:endpoint}
+Suppose $D\ge3$, or $k=1$ and $D=2$. Set $E_X=\{m\in(Y,2Y]:A_X(m)>0\}$ and $\alpha_X(m)=\one_{m\notin E_X}$ on that interval. Then
+\begin{equation}\label{eq:discrepancy}
+ \sum_{Y<m\le2Y}\alpha_X(m)(A_X(m)-B_X(m))
+ =-\big(kc_F I(\log 2)^2+o(1)\big)X(\log Y)^{k-2}.
+\end{equation}
+For $D=2,k=1$, the $o(1)$ can be taken to be $O_F((\log X)^{-\eta})$ with $\eta=(3-2\sqrt2)/3>0$. For $F(t)=t^2+1$, $c_F=3/(2\pi)$. In particular a bound $o(X/\log X)$ at that balanced quadratic endpoint cannot hold uniformly for all outer coefficients bounded by one even with the inner coefficient restricted to the prime indicator.
+\end{theorem}
+The outer coefficient here is allowed to depend on $X$ and the support of the actual sum. This is precisely within the quantifiers of a hypothetical uniform arbitrary-coefficient estimate. It is not a claim about a fixed M\"obius coefficient, or an artificial change of the primes or of the input weights. The result does not treat the product of two linears of total degree two (Theorem \ref{thm:main} does).
+
+\section{Fixed-field inputs and local counts}
+For each $i$, let $K_i$ be the number field generated by a root of $f_i$, with $\kappa_i=\operatorname{Res}_{s=1}\zeta_{K_i}(s)>0$. We use the standard ideal-counting theorem, prime ideal theorem, zero-free region for fixed Dedekind zeta functions, and number-field Mertens theorem; see \cite{IK,GL,Lee,HR}. Write $b_i(n)$ for the number of integral ideals of norm $n$ in $K_i$, and $a_i(n)$ for the sum of their ideal M\"obius values. Thus $|a_i(n)|\le b_i(n)$, and for $\Re s>1$ their series are $\zeta_{K_i}(s)$ and its reciprocal respectively. Ideal counting gives $\sum_{n\le T}b_i(n)=\kappa_i T+O_i(T^{1-\delta_i})$ for some $\delta_i>0$ (also valid in $\mathbb Q$). All uses concern fixed fields.
+
+Choose a finite set $\mathcal B$ of bad primes containing the leading-coefficient primes, discriminant primes and pairwise resultant primes, and those dividing the index of the order generated by the integral root obtained by multiplying a root by its leading coefficient. At other primes reduction of $f_i$ is separable, its roots correspond to the degree-one prime ideals of $K_i$, and roots of different $f_i$ do not overlap. Hensel lifting gives $\rho(p^e)=\rho(p)$ for all $e\ge1$ at good primes.
+
+At every fixed bad prime $p$, the counts $\rho(p^e)$ are bounded independently of $e$. Indeed separability over $\mathbb Q$ gives $UF+VF'=C$ with $U,V\in\mathbb Z[t]$ and a nonzero integer $C$. Put $r=v_p(C)$. For a root modulo $p^e$ with $e>r$, the derivative at that root has valuation at most $r$. If two roots in the same class modulo $p^{r+1}$ differ by an integer of valuation $j\ge r+1$, Taylor expansion shows that the difference of their polynomial values has valuation $j+v_p(F')$ whenever their representatives differ nontrivially. As it is divisible by $p^e$, $j\ge e-r$. Thus each class modulo $p^{r+1}$ contains at most $p^r$ distinct root classes modulo $p^e$ if $e>2r+1$; the smaller $e$ are bounded trivially by $p^{2r+1}$. This proves the assertion. In conjunction with the Chinese remainder theorem (CRT), it gives $\rho(q)\ll_{F,\epsilon}q^\epsilon$ for every $\epsilon>0$.
+
+\begin{lemma}[Root-count mean]\label{lem:roots}
+There is $c_F>0$ such that
+\begin{align}
+ \sum_{q\le T}\rho(q)&\sim c_F T(\log T)^{k-1},\label{eq:rootmean}\\
+ \sum_{Y<p\le2Y}\frac{\rho(p)}p&\sim\frac{k\log 2}{\log Y}.\label{eq:rootprime}
+\end{align}
+For one irreducible quadratic, the first estimate holds with an error $O_F(T^{1-\epsilon_F})$ for some $\epsilon_F>0$. For $F(t)=t^2+1$ its constant is $3/(2\pi)$.
+\end{lemma}
+\begin{proof}
+For $\Re s>1$ factor
+\[
+ \sum_{q\ge1}\frac{\rho(q)}{q^s}=H_+(s)\prod_i\zeta_{K_i}(s).
+\]
+At a good prime the linear terms cancel in $H_+$, and the local absolute series of its nonconstant coefficients is $O_F(p^{-2\sigma})$ at any fixed $\sigma=\Re s>1/2$. At bad primes the bounded local root counts and the finite polynomial factors of reciprocal zeta functions ensure absolute convergence for $\sigma>0$. Hence the coefficients $h_+(q)$ satisfy $\sum_q|h_+(q)|q^{-\sigma}<\infty$ for every $\sigma>1/2$. Also $H_+(1)>0$ by positivity of each factor and absolute convergence. Convolution of the $k$ ideal-count functions has mean $(\prod_i\kappa_i)T(\log T)^{k-1}/(k-1)!$. To see this, induct on $k$ using ideal counting and partial summation: for integer $j\ge0$, $\sum_{n\le T}b_i(n)(\log(T/n))^j/n\sim\kappa_i(\log T)^{j+1}/(j+1)$. In the convolution step use the induction asymptotic for $n\le T/L$ with $L$ large fixed, uniformly up to a prescribed relative error, and the bound $O(T(1+\log T)^{k-1})$ from the same partial summation on the whole sum; $n>T/L$ contributes $O_L(T)$ and is negligible in a step increasing the log degree. Convolution with $h_+$ now gives \eqref{eq:rootmean} by dominated convergence (normalize by $T(\log T)^{k-1}$, for $T\ge 3$). Thus $c_F=H_+(1)\prod_i\kappa_i/(k-1)!$. For $k=1$ the ideal counting error convolves with $h_+$ with power saving, reducing the power exponent if necessary. For $t^2+1$, the local factors give $\sum\rho(q)q^{-s}=\zeta(s)L(s,\chi_4)/\zeta(2s)$, where $\chi_4$ is the nonprincipal character modulo 4, and $L(1,\chi_4)=\pi/4$. The prime ideal theorem in each fixed field, omitting the $O_F(\sqrt T)$ prime ideals of norm at most $T$ with residue degree at least two (or the weaker $O_F(\sqrt T\log T)$ bound), yields $\sum_{p\le T}\rho(p)\sim kT/\log T$. Partial summation on $(Y,2Y]$ proves \eqref{eq:rootprime}. For a fixed quadratic the classical fixed-field prime ideal theorem with its zero-free-region error gives a relative error $O_F(1/\log Y)$ in \eqref{eq:rootprime}.
+\end{proof}
+
+\begin{lemma}[Signed ideal series]\label{lem:mobius}
+For every fixed $A>0$,
+\begin{align}
+ \sum_{n\le T}a_i(n)&\ll_{i,A}T(\log(2T))^{-A},\label{eq:M}\\
+ \sum_{n\le T}\frac{a_i(n)}n&=O_{i,A}((\log(2T))^{-A}),\label{eq:S0}\\
+ \sum_{n\le T}\frac{a_i(n)\log n}n&=-\kappa_i^{-1}+O_{i,A}((\log(2T))^{-A}).\label{eq:S1}
+\end{align}
+Moreover the absolute sums with $1/n$ and $\log n/n$ are $O_i(1+\log T)$ and $O_i((1+\log T)^2)$, respectively.
+\end{lemma}
+\begin{proof}
+For clarity, \eqref{eq:M} uses only a fixed-field classical zero-free region, not polynomial M\"obius cancellation. The reciprocal $1/\zeta_{K_i}$ is holomorphic in $\sigma\ge1-c_i/\log(3+|t|)$ (including its zero at 1); shrink the positive constant to exclude any fixed exceptional real zero. In a narrower such strip the reciprocal is bounded by $(3+|t|)^{C_i}$: apply the usual Borel--Carath\'eodory argument to a logarithm of zeta on disks within the zero-free strip for large $|t|$, using the polynomial growth of zeta and its Euler product just to the right of 1. Bounded heights follow by compactness and the zero at 1 of the reciprocal. These are the classical fixed-field estimates in the prime ideal theorem \cite{IK,HR}.
+
+One may obtain \eqref{eq:M} by smoothing the cutoff at $T$ over a relative interval of length $u=(\log T)^{-B}$, using a smooth cutoff equal to 1 on $[0,1]$ and 0 on $[1+u,\infty)$. Its Mellin transform at $1/2\le\sigma\le2$ is $O_j(u^{-j}(1+|t|)^{-j})$, by integration by parts. Start Mellin inversion at $1+1/\log T$ and shift, up to height $V=\exp((\log T)^{1/3})$, to $1-c_i'/\log(3+V)$. The vertical integral is bounded by $T\exp(-c_i''(\log T)^{2/3}+O_i((\log T)^{1/3}))$ times a fixed power of $\log T$. The horizontal integrals and original tails are smaller than $T(\log T)^{-A}$, taking $j>C_i+3$ (on the starting line the absolute series is $O_i(\log T)$). The unsmoothing cost is at most the ideal count on $(T,(1+u)T]$, namely $O_i(uT+T^{1-\delta_i})$. Choose $B>A$. This proves \eqref{eq:M} for every $A$. Partial summation gives convergence and arbitrarily strong logarithmic tail bounds for both signed sums in \eqref{eq:S0}--\eqref{eq:S1}. Their values are the value and negative derivative of $1/\zeta_{K_i}(s)$ at $s=1$, namely 0 and $-1/\kappa_i$. This follows by taking $s\downarrow1$ from the convergent half-plane, with the same uniform tail estimates. The absolute estimates follow by partial summation from $|a_i(n)|\le b_i(n)$ and ideal counting.
+\end{proof}
+
+\section{Proof of the small-LCM theorem}
+In \eqref{eq:L} the M\"obius factors restrict all divisors to be squarefree. For a tuple $\mathbf d'$, let $M=\lcm(d_i')$ and let $R(\mathbf d')$ denote the number of residue classes modulo $M$ satisfying every condition $d_i'\mid f_i(n)$. At $p\mid M$ let $J_p=\{i:p\mid d_i'\}$ and $\rho_{J_p}(p)$ count the common roots of the polynomials with indices in $J_p$. CRT gives $R(\mathbf d')=\prod_{p\mid M}\rho_{J_p}(p)$.
+For $X\le t\le2X$ let $w_{\mathbf d'}(t)=\prod_i(\log f_i(t)-\log d_i')$. Its supremum and total variation on this interval are $O_F((\log X)^k)$, since $d_i'\le Z\le X$ and $f_i'(t)/f_i(t)=O_F(1/X)$. Summation in each residue class and partial summation yield
+\[
+ \sum_{\substack{X<n\le2X\\d_i'\mid f_i(n)\ \forall i}} w_{\mathbf d'}(n)
+ =\frac{R(\mathbf d')}{M}\int_X^{2X}w_{\mathbf d'}(t)\,dt
+ +O_F(R(\mathbf d')(\log X)^k).
+\]
+The total of $R(\mathbf d')$ over tuples with a fixed squarefree $M$ is at most $C_F\rho(M)$: at good primes only singleton $J_p$ contribute, with sum $\rho(p)$; at the finitely many bad primes the sum over nonempty $J_p$ is bounded by $(2^k-1)\rho(p)$. By \eqref{eq:rootmean} the total progression error is
+\begin{equation}\label{eq:aperr}
+ O_F(Z(\log X)^{2k-1})=O_F(X/(\log X)^3).
+\end{equation}
+
+It remains to evaluate the resulting main integrand, uniformly for $t\in[X,2X]$:
+\begin{equation}\label{eq:integrand}
+ U_Z(t)=\sum_{M\le Z}\frac{R(\mathbf d')}{M}\prod_i\mu(d_i')\big(\log f_i(t)-\log d_i'\big),
+\end{equation}
+where the sum is over divisor tuples of LCM $M$ (without any polynomial-value restrictions except through $R$). We prove $U_Z(t)=\Sg+O_{F,A}((\log X)^{-A})$ for every fixed $A$.
+
+Separate each $d_i'=b_i'e_i$ with $b_i'$ a squarefree product of bad primes and $e_i$ supported on good primes. For nonzero $R$, the $e_i$ are pairwise coprime. For each of the finitely many tuples $\mathbf b'$, let $B_0=\lcm(b_i')$ and
+\[
+ C(\mathbf b')=\prod_{p\mid B_0}\frac{(-1)^{|J_p|}\rho_{J_p}(p)}p.
+\]
+The good-prime series in variables $\mathbf u=(u_1,\ldots,u_k)$ is
+\begin{equation}\label{eq:multivar}
+ \prod_{p\notin\mathcal B}\left(1-\sum_i\frac{\rho_{f_i}(p)}{p^{1+u_i}}\right)
+ =H_g(\mathbf u)\prod_i\zeta_{K_i}(1+u_i)^{-1},
+\end{equation}
+initially for all $\Re u_i>0$. Here $\rho_{f_i}$ counts roots of $f_i$. The series $H_g(\mathbf u)=\sum_{\mathbf v}h(\mathbf v)\prod_i v_i^{-u_i}$ satisfies
+\begin{equation}\label{eq:Habs}
+ \sum_{\mathbf v}|h(\mathbf v)|(v_1\cdots v_k)^\tau<\infty\qquad(0<\tau<1/2).
+\end{equation}
+Indeed multiply the left side of \eqref{eq:multivar} by the zeta Euler factors. The degree-one terms cancel at good primes, and the local absolute series of the remaining terms with $\Re u_i=-\tau$ is $O_F(p^{-2+2\tau})$. The factors at the finitely many bad primes are just zeta Euler factors with absolutely convergent geometric series at those arguments. This proves \eqref{eq:Habs} without a multivariate zero-free assumption.
+
+Expanding coefficients by convolution, the contribution of the fixed $\mathbf b'$ in \eqref{eq:integrand} is $C(\mathbf b')$ times
+\begin{equation}\label{eq:hyperbola}
+ \sum_{\mathbf v}h(\mathbf v)\!
+ \sum_{\prod_i n_i\le Z/(B_0\prod_i v_i)}
+ \prod_i\frac{a_i(n_i)}{n_i}(L_i-\log n_i),
+ \qquad L_i=\log f_i(t)-\log b_i'-\log v_i.
+\end{equation}
+The finite constraint ensures every $v_i,n_i\le Z$, so $|L_i|\ll_F\log X$. The terms $\prod v_i>\sqrt Z$ are $O_F(Z^{-\tau/2}(\log X)^{2k})$ by \eqref{eq:Habs} and the absolute estimates in Lemma \ref{lem:mobius}. For the rest put $W=Z/(B_0\prod v_i)$; then $\log W\asymp_F\log X$.
+
+The key cancellation is a signed hyperbolic truncation, not an interchange of absolutely divergent divisor sums. Compare the inner sum with the rectangle $1\le n_i\le W$ for every $i$. Every point of the rectangle outside $\prod n_i\le W$ has at least one $n_i>W^{1/k}$. Partition those points according to the first such index $i$. With the other $n_j$ fixed, the excluded $n_i$ run over a single interval with lower endpoint
+\[
+ \max\left(W^{1/k},\frac{W}{\prod_{j\ne i}n_j}\right)
+\]
+(open at the endpoint), and upper endpoint $W$. Earlier indices are restricted to $n_j\le W^{1/k}$. By \eqref{eq:S0}--\eqref{eq:S1}, the signed sum of $a_i(n_i)(L_i-\log n_i)/n_i$ over that interval is $O_{F,A}((\log X)^{-A})$ for any fixed $A$, uniformly in the other indices and $L_i$. The other factors have absolute sums $O_F((\log X)^2)$ each. Increasing $A$ to absorb these factors shows that the difference from the rectangle is smaller than any fixed negative log power. In the rectangle the sum factors into $k$ one-dimensional sums; each is $1/\kappa_i+O_{F,A}((\log X)^{-A})$ by the same lemma. Thus the inner sum in \eqref{eq:hyperbola} is $\prod_i\kappa_i^{-1}+O_{F,A}((\log X)^{-A})$ uniformly in the small $\mathbf v$. The full $\mathbf v$ sum equals $H_g(\mathbf 0)\prod_i\kappa_i^{-1}$ with arbitrary logarithmic saving. This argument includes $k=1$ (the excluded rectangle is then empty).
+
+Summing the bad-prime coefficients by inclusion-exclusion gives $\sum_{\mathbf b'}C(\mathbf b')=\prod_{p\in\mathcal B}(1-\rho(p)/p)$. Consequently
+\[
+ U_Z(t)=\frac{H(\mathbf 0)}{\prod_i\kappa_i}+O_{F,A}((\log X)^{-A}),\qquad
+ H(\mathbf 0)=H_g(\mathbf 0)\prod_{p\in\mathcal B}(1-\rho(p)/p).
+\]
+The Euler factors of $H(\mathbf 0)$ are
+\[
+ (1-\rho(p)/p)\prod_i\prod_{\mathfrak p\mid p\text{ in }K_i}(1-(N\mathfrak p)^{-1})^{-1}.
+\]
+Their product converges absolutely and is positive by admissibility and \eqref{eq:Habs}. Number-field Mertens \cite[Theorem 1]{GL} gives
+\[
+ \prod_{N\mathfrak p\le T}(1-(N\mathfrak p)^{-1})^{-1}\sim e^{\gamma}\kappa_i\log T.
+\]
+Ordering instead by rational primes $p\le T$ changes this by a factor $1+o(1)$: the additional prime ideals have residue degree $f\ge2$ and $p>T^{1/f}$, with bounded $f\le[K_i:\mathbb Q]$; the sum of their inverse norms tends to zero. Comparing with rational Mertens proves $H(\mathbf 0)/\prod\kappa_i=\Sg>0$. This also verifies the singular series in increasing prime order. Integrate \eqref{eq:integrand} and use \eqref{eq:aperr} to finish Theorem \ref{thm:main}.
+
+\section{The actual prime-value remainder}
+For each positive integer $N$, $\Lambda(N)=\sum_{d\mid N}\mu(d)\log(N/d)$. Apply this identity separately to every polynomial value. Splitting the finite sum by the LCM cutoff and substituting $m_i=f_i(n)/d_i'$ in its complementary part proves \eqref{eq:lambda} exactly up to the evaluated small-LCM error. It is important that this uses a product of the individual von Mangoldt functions; no assertion of coprimality of polynomial values is needed. Terms with any $m_i=1$ vanish.
+
+We verify that proper prime powers do not contribute at the scale $X$ in \eqref{eq:lambda}. For one fixed irreducible polynomial of degree $d$, the values are $O_F(X^d)$ and strictly increasing for large $X$. Powers $p^e$ with $e\ge d+1$ give at most $O_F(X^{d/(d+1)}\log X)$ inputs, since $e=O_F(\log X)$ and the bases are $O_F(X^{d/(d+1)})$. For each fixed $2\le e\le d$ let $S_e$ be the inputs with $f(n)$ an integer $e$-th power. For sufficiently large primes $p\equiv1\pmod e$ outside the finite bad set, the Weil multiplicative character bound \cite[Ch.~11]{IK} gives at most $p/e+O_{F,e}(\sqrt p)$ possible residues of $n$ for which $f(n)$ is an $e$-th power modulo $p$ (including zero). The good reduction has simple roots, so it is not a nontrivial power in the algebraic closure; each nontrivial character appearing in the power indicator satisfies the bound. In particular the number $\nu_p$ of residues occupied by $S_e$ is at most $(1-c_e)p$ for fixed $c_e>0$. Orthogonality of additive characters and Cauchy--Schwarz give, if $S_e\ne\varnothing$,
+\[
+ \sum_{a=1}^{p-1}\left|\sum_{n\in S_e}\ee^{2\pi i an/p}\right|^2
+ \ge (p/\nu_p-1)|S_e|^2\gg_e |S_e|^2.
+\]
+The additive large sieve \cite{MV} for distinct reduced fractions $a/p$ with $p\le\sqrt X$ gives an upper bound $O(X|S_e|)$ on their total. There are $\gg_e\sqrt X/\log X$ eligible primes by the fixed-progression prime number theorem. Hence $|S_e|\ll_{F,e}\sqrt X\log X$. If $d=1$ there are no such small exponents. Summing over the fixed family, and bounding each nonzero product of von Mangoldt factors by $O_F((\log X)^k)$, proves that all proper-prime-power contributions total $o_F(X)$, in fact with a power saving after absorbing log factors.
+
+On simultaneous prime inputs the weight is $\prod_i\log f_i(n)=(\prod_i d_i)(\log X)^k(1+O_F(1/\log X))$ uniformly. Thus the dyadic prime asymptotic is equivalent to the weighted sum being $\Sg X+o_F(X)$. Dyadic summation is equivalent to the usual asymptotic up to $x$ (sum the fixed number of leading dyadic intervals and use the asymptotic upper bound on the smaller intervals; finitely many small inputs are negligible). Nonnegativity and the prime-power estimate also prove the sufficient limsup criterion of Corollary \ref{cor:remainder}.
+
+For $g(t)=t^2+1$ the unknown quantity is specifically
+\begin{equation}\label{eq:Rquad}
+ \begin{split}
+ R_g(X;Z)=\sum_{2\le m\le(4X^2+1)/Z}\log m
+ \sum_{\substack{X<n\le2X\\m\mid n^2+1\\(n^2+1)/m>Z}}
+ \mu\big((n^2+1)/m\big),\qquad Z=X/(\log X)^4.
+ \end{split}
+\end{equation}
+For every fixed $m$ and $b\bmod m$ with $m\mid b^2+1$, substituting $n=b+mt$ produces the actual fixed quadratic $mt^2+2bt+(b^2+1)/m$ of discriminant $-4$. The unit quotient is absent from this signed remainder: its logarithm is zero. Nevertheless even the $m=2$ summand concerns the M\"obius function on a fixed irreducible quadratic. None of the fixed-field M\"obius estimates above applies to that sequence. Cancellation in each fixed stratum is neither proved nor required separately by the aggregate criterion. The large-$m$ part includes balanced complementary factors, not just a uniformly negligible tail. Equation \eqref{eq:Rquad} must be evaluated as a signed arithmetic sum, not bounded by discarding its signs. The first missing assertion is $R_g=o(X)$, or the weaker strict limsup bound for infinitude. If primes were finite, \eqref{eq:lambda} and the prime-power estimate would instead force $R_g=-\mathfrak S_g X+o(X)$; this possibility has not been excluded.
+
+\section{Proof of the balanced-modulus obstruction}
+For sufficiently large $X$ all primes $Y<p\le2Y$ are good. If $p$ divides $m\in(Y,2Y]$, then $m=p$, since $2p>2Y$. Otherwise $\rho(mp)=\rho(m)\rho(p)$ by CRT. On the diagonal $\rho(p^2)=\rho(p)\le\rho(p)^2$ when $\rho(p)>0$, and both vanish otherwise. Thus
+\begin{equation}\label{eq:Btotal}
+ \sum_{Y<m\le2Y}B_X(m)
+ =XI\left(\sum_{Y<m\le2Y}\frac{\rho(m)}m\right)
+       \left(\sum_{Y<p\le2Y}\frac{\rho(p)}p\right)+O_F(X/Y).
+\end{equation}
+Here the error bound uses at most $O(Y)$ diagonal pairs and bounded good-prime root counts. Lemma \ref{lem:roots} and partial summation give the main term $kc_F I(\log 2)^2 X(\log Y)^{k-2}$. In the quadratic case the error relative to this main term is $O_F(1/\log Y)$ by the strengthened estimates in that lemma. Also for every $m\in(Y,2Y]$,
+\begin{equation}\label{eq:pointB}
+ 0\le B_X(m)\ll_F X\rho(m)/(Y\log Y).
+\end{equation}
+We prove that the model mass on the support $E_X$ is negligible.
+
+If $D\ge3$, any $m\in E_X$ divides $F(\ell)$ for some $\ell\in(X/4,3X/4)$, where $0<F(\ell)\ll_F X^D$ for all sufficiently large $X$. By the elementary divisor bound the number of distinct possible $m$ is $O_{F,\epsilon}(X^{1+\epsilon})$ for every $\epsilon>0$. Since $\rho(m)\ll_{F,\epsilon}m^\epsilon$ and $Y=X^{D/2}/2$, $\sum_{m\in E_X}\rho(m)\ll_{F,\epsilon}X^{1+\epsilon}$ after rescaling $\epsilon$. This is $o(Y)$ with a power saving, using $D/2>1$. Equation \eqref{eq:pointB} then gives $\sum_{m\in E_X}B_X(m)=o(X(\log Y)^{k-2})$.
+
+For one quadratic, $Y=X/2$. A prime $p\in(Y,2Y]$ has at most two roots modulo $p$, and only $O(1)$ representatives of those roots lie in the input support of length $O(X)$. For every resulting pair $(p,\ell)$ with $mp\mid F(\ell)$ and $m\in(Y,2Y]$, the integer $j=F(\ell)/(mp)$ lies in a fixed bounded set of positive integers, because $F(\ell)=O_F(X^2)$ and $mp>X^2/4$. Each $j$ determines at most one $m$. Therefore $|E_X|\ll_F X/\log X$. We need a weighted sparse-set estimate because $\rho$ is not bounded on composite moduli.
+
+\begin{lemma}[Quadratic root moment]\label{lem:moment}
+For a fixed irreducible quadratic,
+\[
+ \sum_{n\le T}\rho(n)^{3/2}\ll_F T(\log(2T))^{\sqrt2-1}.
+\]
+\end{lemma}
+\begin{proof}
+First restrict to integers supported on good primes, by setting both multiplicative functions $r(n)=\rho(n)$ and $r(n)^{3/2}$ to zero on other integers. For a good split prime, $r(p^a)=2$ for every $a\ge1$, so the ratio of the local formal power series of $r^{3/2}$ and $r$ is
+\[
+ \frac{1+(2^{3/2}-1)t}{1+t}=1+\frac{(2^{3/2}-2)t}{1+t}.
+\]
+At good nonsplit primes and at excluded primes the ratio is 1. Hence $r^{3/2}=r*h$ with $|h(p^a)|=2^{3/2}-2$ on good split primes for $a\ge1$, zero elsewhere. Since $\sum_{n\le T}r(n)\ll_F T$ by Lemma \ref{lem:roots}, convolution and absolute values bound the desired mean by
+\[
+ O_F\left(T\prod_{\substack{p\le T\\p\ \mathrm{good\ split}}}\left(1+\frac{2^{3/2}-2}{p-1}\right)\right).
+\]
+Number-field Mertens (or the fixed quadratic character prime number theorem) gives
+\[\sum_{\substack{p\le T\\p\ \mathrm{good\ split}}}1/p=\tfrac12\log\log T+O_F(1).\] Thus the product is $O_F((\log(2T))^{\sqrt2-1})$. Restore the finitely many bad primes by writing $n=uv$ with $v$ supported on those primes. Their local counts were proved bounded on every power, so $\sum_v\rho(v)^{3/2}/v$ converges, and the bound for $u$ proves the full claim.
+\end{proof}
+H\"older's inequality and this lemma now give
+\begin{align*}
+ \sum_{m\in E_X}\rho(m)&\le |E_X|^{1/3}\left(\sum_{m\le X}\rho(m)^{3/2}\right)^{2/3}\\
+ &\ll_F (X/\log X)^{1/3}\big(X(\log X)^{\sqrt2-1}\big)^{2/3}
+ =X/(\log X)^\eta,
+\end{align*}
+with $\eta=(3-2\sqrt2)/3>0$. Hence the model mass on $E_X$ is $O_F(X/(\log X)^{1+\eta})$ by \eqref{eq:pointB}. In both degree ranges the signed sum on the support complement is exactly
+\[
+ \sum_m\alpha_X(m)(A_X(m)-B_X(m))=-\sum_m B_X(m)+\sum_{m\in E_X}B_X(m).
+\]
+The total model mass from \eqref{eq:Btotal} and the negligible-overlap estimates prove Theorem \ref{thm:endpoint}. For $t^2+1$ it yields, with an explicit saving,
+\begin{equation}\label{eq:quadraticdiscrep}
+ -\frac{3I(\log 2)^2}{2\pi}\frac{X}{\log X}
+ +O\big(X/(\log X)^{1+\eta}\big).
+\end{equation}
+All inputs and the inner coefficient remain those of the fixed arithmetic congruence sum.
+
+\section{Relationship to prior work and adversarial checks}
+The Golomb-calculus approach of Hindry--Rivoal \cite{HR} derives signed series and the singular-series constant, and identifies an unproved interchange needed for the prime-value asymptotic. We use classical reciprocal-zeta cancellation as in their treatment, not a new proof of that cancellation. The finite result here is a common-LCM truncation of the product of the individual von Mangoldt divisor expansions, with explicit progression error and a multivariate signed hyperbolic cutoff. Bad-prime shared divisors are included by inclusion-exclusion. The unknown large-LCM sum is not evaluated by the signed-series calculation. For a single polynomial the underlying one-variable evaluation is classical in spirit; no assertion of historical novelty for it is made. We have not found an exact matching general common-LCM formulation in the sources examined, but the literature check is not exhaustive.
+
+For quadratic congruences the interior published sieve of Merikoski \cite[Proposition 1 and Lemma 2]{Mer} and the Type II bounds of Grimmelt--Merikoski \cite[Theorem 1.5, v2]{GM} operate with explicit range and error restrictions. At $M,N\asymp X$ the first term $M^{1/2}X^{1/2}$ of the latter bound already has order $X$. Theorem \ref{thm:endpoint} does not contradict it. It proves that an error $o(X/\log X)$ with the same elementary density main term cannot be obtained uniformly over arbitrary bounded outer coefficients at the balanced scale even when the other coefficient is a genuine prime indicator. The support-complement argument is not a mere zero-input example: it bounds the model overlap on the actual support, allowing actual congruence solutions on that support. For $n^2+1$, the balanced scale $mp\asymp X^2$ is essential. The proof does not assert a lower bound on the size of the actual support. This result does not claim to exclude a M\"obius-specific main term, a model which uses additional complementary-factor structure, or an argument that evaluates the entire signed remainder without estimating every balanced bilinear form separately.
+
+The shift-averaged asymptotic and M\"obius cancellation of Grimmelt, Merikoski, Pandey and Pascadi \cite{GMPP} do not authorize fixing $h=1$; their shift-average estimates require a growing range of shifts. Likewise equidistribution of quadratic roots to prime moduli \cite{DFI} at fixed root-fraction scales cannot itself give the signed term at the critical scale. On $Y<p\le2Y$ the relation $a^2+1=mp$ has $a\asymp\sqrt Y$ for bounded $m$. In the subcritical inverse-quotient moment normalization $(\log Y)/Y^{1-s}$, $0\le s<1/2$, such a stratum has weight at most $O_H(Y^{s-1/2})$ by the elementary upper-bound sieve for the finitely many fixed quotient quadratics (each is admissible or has a fixed divisor). Its main term is lost. The supercritical normalization requires new prime-sensitive estimates. The present signed remainder \eqref{eq:Rquad} instead eliminates the unit quotient algebraically but retains all other complementary factors and the correct constant. The small-LCM theorem supplies no cancellation for M\"obius values on these actual quadratic sequences. Both approaches therefore stop before the parity-sensitive step.
+
+\paragraph{Checks of the weak steps.}
+The support bound for a quadratic uses the primality of the inner variable only to count its available values and the bound on roots modulo that prime; a divisor bound alone at $D=2$ is insufficient, and the separate moment argument is necessary. The model sum counts roots modulo $mp$ even on the diagonal $m=p$; the diagonal has been explicitly corrected. For the signed truncation, absolute convergence is used only for the auxiliary convolution coefficients, never for the full signed hyperbolic series. The rectangle complement is partitioned into disjoint intervals in the first large coordinate, so the one-dimensional signed cancellation applies with a genuinely large lower endpoint. No growing polynomial coefficient or moving field occurs in those estimates. The prime-power step is checked separately rather than inferring the desired count directly from the von Mangoldt product. These restrictions distinguish the two proved statements from a solution of the prime-value problem.
+
+\paragraph{Checkpoint.}
+The shortest established chain is Theorem \ref{thm:main} plus $R_F=o(X)$, then the prime-power removal and dyadic summation. The first unknown step is the aggregate signed large-LCM estimate, already for the exact expression \eqref{eq:Rquad}. For infinitude it would suffice to prove the strict limsup bound in Corollary \ref{cor:remainder} for $g$. An unrestricted extension of a bilinear local-density estimate at the balanced endpoint cannot supply it; Theorem \ref{thm:endpoint} gives a quantitative obstruction. The next mathematical target is a bound using the actual signed M\"obius structure and the complement relation $d_im_i=f_i(n)$, including both bounded and balanced complements, or an alternative arithmetic identity that controls their aggregate. Merely reducing the error in the subcritical moment, enlarging a quotient-tail cutoff, or choosing a favorable shift anew at each scale does not accomplish this. The full fixed-family conjecture remains unresolved.
+
+\paragraph{AI disclosure.}
+The proof development, adversarial checks, literature comparison and manuscript writing used substantial assistance from OpenAI ChatGPT (GPT-6.2) in regular Chat. The title-page email addresses are the only contact byline. The results were internally checked, not independently peer reviewed or formally verified. Classical analytic number theory theorems are cited rather than claimed as new. This private draft makes no priority claim and has not been submitted or posted externally.
+
+\begin{thebibliography}{99}\small
+\bibitem{BH} P. T. Bateman and R. A. Horn, A heuristic asymptotic formula concerning the distribution of prime numbers, \emph{Math. Comp.} 16 (1962), 363--367. \href{https://doi.org/10.1090/S0025-5718-1962-0148632-7}{DOI:10.1090/S0025-5718-1962-0148632-7}.
+\bibitem{HR} M. Hindry and T. Rivoal, Le $\Lambda$-calcul de Golomb et la conjecture de Bateman--Horn, \emph{Enseign. Math.} 51 (2005), 265--318. \href{https://rivoal.perso.math.cnrs.fr/articles/golombrev.pdf}{Author's copy}, in particular the signed Dirichlet series analysis and discussion of the missing limit interchange.
+\bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, AMS Colloquium Publications 53, 2004; classical zero-free regions (Theorem 5.33), prime number theorems and character sums (Chapter 11).
+\bibitem{GL} S. R. Garcia and E. S. Lee, Unconditional explicit Mertens' theorems for number fields and Dedekind zeta residue bounds, \emph{Ramanujan J.} 57 (2022), 1169--1191. \href{https://arxiv.org/abs/2007.10313}{arXiv:2007.10313}, Theorem 1.
+\bibitem{Lee} E. S. Lee, Explicit Mertens' theorems for number fields, \emph{Bull. Aust. Math. Soc.} 108 (2023), 169--172. \href{https://doi.org/10.1017/S0004972723000308}{DOI:10.1017/S0004972723000308}, Theorem 2 (ideal counting).
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan, The large sieve, \emph{Mathematika} 20 (1973), 119--134.
+\bibitem{Mer} J. Merikoski, On the largest prime factor of $n^2+1$, \emph{J. Eur. Math. Soc.} 25 (2023), 1253--1284. \href{https://doi.org/10.4171/JEMS/1216}{DOI:10.4171/JEMS/1216}.
+\bibitem{GM} L. Grimmelt and J. Merikoski, On the greatest prime factor and uniform equidistribution of quadratic polynomials, preprint, v2 (2025), \href{https://arxiv.org/abs/2505.00493v2}{arXiv:2505.00493v2}.
+\bibitem{GMPP} L. Grimmelt, J. Merikoski, M. Pandey and A. Pascadi, Primes and the M\"obius function over quadratic polynomials, preprint (30 October 2026), \href{https://arxiv.org/abs/2610.41356}{arXiv:2610.41356}, in particular the shift-averaged bilinear estimates.
+\bibitem{DFI} W. Duke, J. B. Friedlander and H. Iwaniec, Equidistribution of roots of a quadratic congruence to prime moduli, \emph{Ann. of Math.} 141 (1995), 423--441. \href{https://doi.org/10.2307/2118527}{DOI:10.2307/2118527}.
+\end{thebibliography}
+\end{document}

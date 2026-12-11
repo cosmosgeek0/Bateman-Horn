@@ -1,5 +1,11 @@
 # Bateman–Horn
 
+## A signed divisor expansion for fixed families
+
+[Read the paper (PDF, 11 pages)](bateman-horn-signed-divisors-endpoint.pdf) · [LaTeX source](bateman-horn-signed-divisors-endpoint.tex)
+
+The calculation recovers the main term for divisor tuples below a least-common-multiple threshold. The large-divisor contribution still requires an estimate that respects the Möbius signs.
+
 ## Quotient transforms of fixed polynomial values
 
 [Read the paper (PDF, 11 pages)](bateman-horn-quotient-transforms.pdf) · [LaTeX source](bateman-horn-quotient-transforms.tex)
