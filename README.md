@@ -2,9 +2,9 @@
 
 ## A signed divisor expansion for fixed families
 
-[Read the paper (PDF, 53 pages)](bateman-horn-signed-divisors-endpoint.pdf) · [LaTeX source](bateman-horn-signed-divisors-endpoint.tex)
+[Read the paper (PDF, 60 pages)](bateman-horn-signed-divisors-endpoint.pdf) · [LaTeX source](bateman-horn-signed-divisors-endpoint.tex)
 
-For rough squarefree values of the quadratic polynomial, one signed half-divisor mean cancels contributions with an odd number of prime factors greater than one. Semiprimes and some higher even-factor terms can still contribute. Controlling them is necessary for this route to a prime lower bound.
+For rough squarefree quadratic values, one signed divisor mean cancels the odd composite terms. The paper computes one sector of the mixed moment and its permutation orbits. The complementary sector could still cancel the gain. A prime lower bound remains open.
 
 ## Quotient transforms of fixed polynomial values
 
