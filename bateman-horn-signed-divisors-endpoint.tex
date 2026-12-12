@@ -10,13 +10,13 @@
 \newcommand{\one}{\mathbf 1}
 \newcommand{\lcm}{\operatorname{lcm}}
 \newcommand{\ee}{\mathrm e}
-\title{A signed divisor truncation for fixed polynomial prime tuples\thanks{Private research draft for MathDB problem 406223. No solution of Bateman--Horn or priority claim is made.}\\[3pt]\large and a prime-supported obstruction at balanced moduli}
+\title{A signed divisor truncation for fixed polynomial prime tuples\thanks{Private research draft for MathDB problem 406223. No solution of Bateman--Horn or priority claim is made.}\\[3pt]\large with complementary-factor estimates and obstructions}
 \author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
 \date{12 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-For every fixed admissible family of distinct irreducible integral polynomials we evaluate the finite signed divisor expansion of the product of von Mangoldt functions, restricted to divisor tuples of least common multiple at most $X/(\log X)^{2k+2}$. It equals the Bateman--Horn singular series times the input length, with error $O_F(X/(\log X)^3)$. The remaining signed large-LCM sum, expressed using exact complementary factors, is equivalent to the missing weighted prime-value asymptotic. Independently, for a fixed irreducible quadratic, and more generally for polynomial products of total degree at least three, we exhibit a signed discrepancy of main-term size in a balanced-modulus bilinear congruence sum even when the inner coefficient is the genuine prime indicator. The outer coefficient is a bounded support indicator. The latter result excludes an unrestricted coefficient extension of a local-density estimate at that endpoint; it does not exclude a structured M\"obius-specific estimate. Neither result proves prime infinitude for $n^2+1$.
+For every fixed admissible family of distinct irreducible integral polynomials we evaluate the finite signed divisor expansion of the product of von Mangoldt functions, restricted to divisor tuples of least common multiple at most $X/(\log X)^{2k+2}$. It equals the Bateman--Horn singular series times the input length, with error $O_F(X/(\log X)^3)$. The remaining signed large-LCM sum, expressed using exact complementary factors, is equivalent to the missing weighted prime-value asymptotic. Independently, for a fixed irreducible quadratic, and more generally for polynomial products of total degree at least three, we exhibit a signed discrepancy of main-term size in a balanced-modulus bilinear congruence sum even when the inner coefficient is the genuine prime indicator. The outer coefficient is a bounded support indicator. The latter result excludes an unrestricted coefficient extension of a local-density estimate at that endpoint; it does not exclude a structured M\"obius-specific estimate. In the integrated revision we also prune the extreme prime-factor region of the actual signed remainder with a uniform $O_F(X(\varepsilon+1/\log X))$ bound (and identify the full unbalanced quadratic contribution with a weighted semiprime count), prove divisor--cofactor $\ell^1$ and $\ell^2$ almost-isometries including a genuine M\"obius coefficient, and give small separators in the fixed-height balanced Gaussian determinant graph. The latter are precise limitations on unrestricted bilinear and raw graph expansion routes. None of the results proves prime infinitude for $n^2+1$.
 \end{abstract}
 
 \section{Statements and scope}
@@ -247,6 +247,172 @@ The total model mass from \eqref{eq:Btotal} and the negligible-overlap estimates
 \end{equation}
 All inputs and the inner coefficient remain those of the fixed arithmetic congruence sum.
 
+\section{Pruning an extreme prime-factor range in the signed remainder}\label{sec:extreme}
+The proof of Theorem \ref{thm:main} also gives its conclusion, with the same $O_F(X/\log^3X)$ error, at every cutoff
+\begin{equation}\label{eq:cutoffrange}
+ X^\theta\le Z\le X/(\log X)^{2k+2},\qquad 0<\theta<1\text{ fixed}.
+\end{equation}
+Indeed the progression error only decreases, and the signed hyperbolic argument uses only $\log W\gg_{F,\theta}\log X$ after removing the convolution tail. In this section we take $Z=X^{1/2}$, except where explicitly stated otherwise. Write $L_{F,n}$ and $R_{F,n}$ for the summands at a single input of \eqref{eq:L} and \eqref{eq:R}; their sum is exactly $\prod_i\Lambda(f_i(n))$.
+
+\begin{theorem}[Extreme complementary factors]\label{thm:extreme}
+For $0<\varepsilon\le1/(4k)$, let $\mathcal E_\varepsilon$ consist of the inputs $X<n\le2X$ for which, for every $i$, there exists a prime $p_i$ with $f_i(n)=p_i r_i$, $1\le r_i\le X^\varepsilon$. For sufficiently large $X$ these primes are uniquely determined. Uniformly in this range of $\varepsilon$,
+\begin{equation}\label{eq:extreme}
+ -C_F X(\varepsilon+1/\log X)\le
+ \sum_{n\in\mathcal E_\varepsilon}R_{F,n}(X;X^{1/2})\le0.
+\end{equation}
+If all $d_i\ge2$, the same assertion holds at the original cutoff $Z=X/(\log X)^{2k+2}$. In particular for $g(t)=t^2+1$ and that original cutoff the summand on this set is exactly $-\Lambda(r)$, where $g(n)=pr$.
+\end{theorem}
+\begin{proof}
+For large $X$, $p_i\gg_F X^{d_i-\varepsilon}>X^{1/2}$ and $p_i>r_i$; uniqueness follows since any other prime divisor divides $r_i$. At the original cutoff the inequality $p_i>Z$ also holds when all $d_i\ge2$. The small-LCM divisor tuples at these inputs are precisely the tuples of divisors of $r_i$: a divisor containing any $p_i$ fails the cutoff, and a tuple of divisors of $r_i$ has LCM at most $\prod_i r_i\le X^{1/4}$. Hence
+\begin{equation}\label{eq:pointwiseextreme}
+ L_{F,n}=\prod_i\big(\Lambda(r_i)+\one_{r_i=1}\log p_i\big).
+\end{equation}
+If every $r_i=1$, this is the true prime-weight product and $R_{F,n}=0$. Otherwise some $f_i(n)$ has two distinct prime divisors, so that the true product vanishes, and $R_{F,n}=-L_{F,n}\le0$. This last product is zero unless each nonunit $r_i$ is a prime power. For $k=1$ it gives the asserted exact identity, including $r=1$ since $\Lambda(1)=0$.
+
+We supply the uniform counting bound needed to sum \eqref{eq:pointwiseextreme}. Fix a tuple $\mathbf r$, set $M=\lcm_i r_i$, and let $B(\mathbf r)$ be the number of simultaneous root classes modulo $M$ for the conditions $r_i\mid f_i(n)$. Define $P_F(M)=\prod_{p\mid M}(1-\rho(p)/p)$. The number $N_X(\mathbf r)$ of inputs with all $f_i(n)/r_i$ prime satisfies
+\begin{equation}\label{eq:uniformquotientsieve}
+ N_X(\mathbf r)\ll_F\frac{X}{(\log X)^k}\frac{B(\mathbf r)}{MP_F(M)}
+ \qquad (r_i\le X^\varepsilon,\ 0<\varepsilon\le 1/(4k)).
+\end{equation}
+For completeness, in each root class $n=b+Mt$ the variable $t$ ranges over an interval of length $L=X/M\ge X^{3/4}$. Put $z=L^{1/4}$. No prime $p\le z$ not dividing $M$ can divide $F(n)$ at a counted input, since every quotient prime exceeds $X^{1/2}$. For the allowed primes put $h(p)=\rho(p)/p$, omitting the zero values, and extend multiplicatively to their squarefree products. CRT gives progression counts $Lh(d)+O(\rho(d))$ on this support. Put $g_0(p)=h(p)/(1-h(p))$, extend multiplicatively, and set $G(z)=\sum_{d\le z}g_0(d)$ on the same support, including 1. The elementary Selberg upper bound gives $L/G(z)+O_F(z^{2+o(1)})$. To verify the uniformity, choose $y_r=\mu(r)g_0(r)/G(z)$ and invert $y_r=\sum_{r\mid d}\lambda_d h(d)$ with $d\le z$. Then $\lambda_1=1$ and the quadratic form for the square weight is
+\[
+ \sum_{d,e\le z}\lambda_d\lambda_e h([d,e])=\sum_{r\le z}y_r^2/g_0(r)=1/G(z),
+\]
+using $1/h((d,e))=\sum_{r\mid(d,e)}1/g_0(r)$. The inversion gives
+\[
+ |\lambda_d|=\frac{g_0(d)}{h(d)G(z)}\sum_{u\le z/d,\ (u,d)=1}g_0(u)\le1,
+\]
+since $g_0(d)/h(d)=\prod_{p\mid d}(1+g_0(p))$ and expansion counts distinct allowed products at most $z$. The square weight is 1 on each sifted input and nonnegative elsewhere. The stated error follows from $\rho([d,e])\ll_{F,\delta}[d,e]^\delta$ for all fixed $\delta>0$. Choose a small fixed $c>0$ depending only on $F$. On squarefree products of the allowed primes below $z^c$, the distribution proportional to $g_0(d)$ includes primes independently with probability $h(p)$. Its mean of $\log d$ is at most $C_F c\log z$, by the rational prime Mertens bound and $\rho(p)\le D$. Taking $c$ smaller if necessary and applying Markov's inequality, at least half of this mass is on $d\le z$. Thus, by the singular series convergence proved above and rational Mertens,
+\[
+ G(z)\ge\tfrac12\prod_{p\le z^c,\ p\nmid M}(1-\rho(p)/p)^{-1}
+ \gg_F (\log z)^k P_F(M).
+\]
+The error $L^{1/2+o(1)}$ is absorbed by the bound. Summing over the $B(\mathbf r)$ classes and using $\log L\ge(3/4)\log X$ proves \eqref{eq:uniformquotientsieve}, with constants independent of the tuple and of $\varepsilon$.
+
+Let $J\ne\varnothing$ be the set of nonunit coordinates of $\mathbf r$. The other coordinates in \eqref{eq:pointwiseextreme} contribute at most $O_F((\log X)^{k-|J|})$. We claim
+\begin{equation}\label{eq:prunedsum}
+ \sum_{\substack{r_i=1\ (i\notin J)\\ r_i=p^{a}\le X^\varepsilon\ (i\in J)}}
+ \frac{B(\mathbf r)}{MP_F(M)}\prod_{i\in J}\Lambda(r_i)
+ \ll_F(1+\varepsilon\log X)^{|J|}.
+\end{equation}
+Here the prime and exponent may vary independently with $i$. At a good prime, two different coordinates cannot have a common root, so each such prime is assigned to at most one coordinate. Its contribution, summed over possible prime powers of that coordinate, is bounded by
+\[
+ \sum_{p^a\le X^\varepsilon}\frac{\rho_{f_i}(p^a)\log p}{p^a(1-\rho(p)/p)}
+ \ll_F 1+\varepsilon\log X
+\]
+when restricted to good primes. Use the bounded good-prime root counts, the usual $\sum_{p\le T}(\log p)/p\ll 1+\log T$, and the convergent higher-power tail. Dropping distinctness restrictions between these good-prime choices only increases the nonnegative sum. At each bad prime $p$, any subset of coordinates assigned exponents $a_i\ge1$ has $B_p\ll_F1$, since its simultaneous root count is bounded by the root count for a polynomial at the largest exponent. Its total weight after division by $p^{\max a_i}$ and multiplication by $(1-\rho(p)/p)^{-1}(\log p)^{|J_p|}$ is bounded uniformly even when the exponents run to infinity: $\sum_{a_i\ge1}p^{-\max a_i}<\infty$. There are only finitely many bad primes and assignments of coordinate subsets to them. CRT and these bounds prove \eqref{eq:prunedsum}. Combining \eqref{eq:uniformquotientsieve}--\eqref{eq:prunedsum} and summing the nonempty $J$ bounds the absolute negative mass by
+\[
+ \ll_F X\sum_{j=1}^k(\varepsilon+1/\log X)^j
+ \ll_F X(\varepsilon+1/\log X).
+\]
+This is \eqref{eq:extreme}.
+\end{proof}
+For the original fixed quadratic the theorem allows a fixed $\varepsilon>0$ small enough that the extreme region accounts for at most $\mathfrak S_g X/4$ of the negative mass for all sufficiently large $X$. For any fixed family one can make the same choice at the half-power cutoff. This is cancellation and pruning in the actual signed expansion, not a limit of a positive quotient transform. It supplies no sign bound on the complement of $\mathcal E_\varepsilon$.
+
+\begin{corollary}[Full unbalanced quadratic prime range]\label{cor:semiprime}
+For $g(t)=t^2+1$ and $Z=X/(\log X)^4$, let $\mathcal U$ be the inputs $X<n\le2X$ with $g(n)=pr$, $p$ prime and $1\le r\le Z$. The prime $p$ is unique and the entire remainder at each such input is $-\Lambda(r)$. In particular
+\begin{equation}\label{eq:semiprime}
+ \sum_{n\in\mathcal U}R_{g,n}(X;Z)
+ =-\sum_{\substack{q\le Z\\ q\ {\rm prime}}}\log q\,\#\{X<n\le2X:q\mid g(n),\ g(n)/q\ {\rm prime}\}
+ +O(X/\log X).
+\end{equation}
+\end{corollary}
+\begin{proof}
+The exact identity holds since $p=g(n)/r>X^2/Z>Z$ and $p>r$, so that every divisor containing $p$ is above the cutoff and all others below it. To remove the terms $r=q^a$, $q$ prime, $a\ge2$, first take $r\le X^{1/4}$. Equation \eqref{eq:uniformquotientsieve} with $k=1$ bounds their weighted count by
+\[
+ \ll \frac{X}{\log X}\sum_{q,\ a\ge2}\frac{\rho_g(q^a)\log q}{q^a(1-\rho_g(q)/q)}\ll X/\log X.
+\]
+For $X^{1/4}<q^a\le Z$ discard primality of the large factor. Root-progression counting gives at most $\rho_g(q^a)(X/q^a+1)$ inputs for each such power, and $\rho_g(q^a)\le2$. The main part is $O(X^{1-1/16})$, by multiplying the convergent series $\sum_{q,a\ge2}(\log q)q^{-3a/4}$ by $X^{-1/16}$. The progression errors are $O(\sqrt X(\log X)^2)$, since there are at most $O(\sqrt X\log X)$ powers with exponent at least two and size at most $X$, and each weight is $O(\log X)$. Both are $o(X/\log X)$. Only the prime cofactors remain, giving \eqref{eq:semiprime}. This calculation does not evaluate the semiprime sum itself, and gives no estimate for inputs not in $\mathcal U$.
+\end{proof}
+
+\section{Sparsity of exact complementary-factor bilinear forms}\label{sec:incidence}
+In testing a fixed-shift determinant or dispersion argument, we found that the exact cofactor projection can retain almost all small-divisor information. We give the rational and Gaussian versions separately. These do not replace the M\"obius function by a different arithmetic function in the signed remainder; the operator statements specify precisely what is lost when the large-factor coefficient is treated as arbitrary.
+
+For a fixed polynomial $P\in\mathbb Z[t]$ of degree $r\ge2$ with positive leading coefficient and at least two distinct complex roots, let $X$ be sufficiently large that $P$ is positive and strictly increasing on $(X,2X]$. For $1\le U\le X/4$ define
+\[
+ M_{d,m}=\one_{\{\exists n\in(X,2X]\cap\mathbb Z:\ P(n)=dm\}},\qquad U<d\le2U,\ m\ge1,
+ \qquad r_d=\sum_m M_{d,m}.
+\]
+Each incidence has a unique input. Put $\rho_P(d)=\#\{a\bmod d:P(a)=0\bmod d\}$, so $r_d=X\rho_P(d)/d+O(\rho_P(d))$ and $r_d\ge X/(4U)$ on every nonempty row. Define
+\begin{equation}\label{eq:xisparse}
+ \xi_P(X,U)=\begin{cases}
+ U^2(1+\log(2U))^3/X,& r=2,\\
+ U^2 X^{-1/2}(\log(2X))^{2r+3},&r>2.
+ \end{cases}
+\end{equation}
+\begin{theorem}[Uniform cofactor almost-isometries]\label{thm:incidence}
+For every finite vector of complex coefficients $(a_d)$,
+\begin{align}
+ \left|\sum_m\left|\sum_d a_d M_{d,m}\right|^2-\sum_d r_d|a_d|^2\right|&\ll_P\xi_P(X,U)\sum_d r_d|a_d|^2,\label{eq:l2isometry}\\
+ (1-C_P\xi_P(X,U))\sum_d r_d|a_d|&\le \sum_m\left|\sum_d a_d M_{d,m}\right|\le\sum_d r_d|a_d|.\label{eq:l1isometry}
+\end{align}
+In particular there is uniform relative $o(1)$ error in the quadratic case if $U^2(1+\log(2U))^3=o(X)$, and in the general case if the second expression in \eqref{eq:xisparse} is $o(1)$. Both statements allow arbitrary subcollections of the rows, or zero coefficients. For real $a_d$ the middle expression of \eqref{eq:l1isometry} is the supremum of $|\sum_{d,m}a_d b_m M_{d,m}|$ over real $|b_m|\le1$.
+\end{theorem}
+\begin{proof}
+For distinct $d,e$, a common cofactor gives the equation $eP(n)=dP(n')$. For $r>2$ the polynomial $eP(x)-dP(y)$ has no complex linear factor. This is the argument of Wang--Xu \cite[Lemma 2.5]{WX}: a nonvertical and nonhorizontal line factor would give an invertible affine transformation permuting the distinct roots of $P$. A power of this transformation fixes at least two points, hence is the identity, so its slope is a root of unity. Leading coefficients give slope to the $r$th power equal to $e/d$ or $d/e$, impossible for distinct positive $d,e$. Vertical or horizontal factors would make $P$ constant in the other variable. Each absolutely irreducible component therefore has degree at least two. A component not equal to its complex conjugate has at most $O_r(1)$ real points by B\'ezout; components equal to their conjugates have real equations after scaling. Pila's uniform plane-curve bound \cite[Theorem, p.~903]{Pila} gives at most $O_r(X^{1/2}(\log(2X))^{2r+3})$ integral points in the box, summed over the components. This yields the same upper bound for each off-diagonal row intersection. Its coefficient-height uniformity is essential here; Wang--Xu \cite[Lemma 2.7]{WX} already use a closely related ratio count.
+
+For $r=2$, write $P(t)=A t^2+B t+C$, $A>0$, $\Delta=B^2-4AC\ne0$. Let $Y=2An+B$, $Y'=2An'+B$, $a=d/(d,e)$, $b=e/(d,e)$. Then
+\begin{equation}\label{eq:normcollision}
+ (bY)^2-ab(Y')^2=b(b-a)\Delta=:K\ne0.
+\end{equation}
+If $ab$ is a square, the integer factorization of the difference of squares gives $O(\tau(|K|))$ choices. Otherwise write $ab=s v^2$ with squarefree $s>1$. The positive algebraic integer $\alpha=bY+vY'\sqrt{s}$ in the maximal order of $\mathbb Q(\sqrt{s})$ has norm $K$. At most $\tau(|K|)$ integral ideals have norm $|K|$: this follows prime by prime from the split, ramified and inert possibilities. Two such generators of the same ideal and same norm differ by a positive norm-one unit. Any such unit exceeding 1 has integral trace at least 3 and is at least $(3+\sqrt5)/2$. The values of $\alpha$ in the dyad have ratio bounded by 3 for large $X$, uniformly in $d,e$ (both $Y$ and $Y'$ have this ratio bound and both coefficients in the real embedding are positive). Thus only a bounded number of the generators of one ideal are possible. Each determines $n,n'$. This is the classical ideal-and-unit method, also used for ratio collisions in Pouly \cite[Section 6.1]{Pouly}; retaining the dyadic ratio rather than the entire height range is useful here. We obtain the uniform bound
+\[
+ \sum_m M_{d,m}M_{e,m}\ll_P \tau(e)\tau(|e-d|),\qquad d\ne e,
+\]
+because $b\mid e$ and $|b-a|\mid |e-d|$. Cauchy--Schwarz and $\sum_{h\le2U}\tau(h)^2\ll U(1+\log(2U))^3$ bound the sum over $e\ne d$ by $O_P(U(1+\log(2U))^3)$ for every row. The divisor-square bound follows from $\tau(h)^2\le\tau_4(h)$ prime by prime and summation over the four factors. In degree $r>2$ the earlier bound gives the row sum $O_P(U X^{1/2}(\log(2X))^{2r+3})$ instead. Dividing either bound by $r_d\ge X/(4U)$ shows that the off-diagonal sum in every nonempty row is $O_P(\xi_P r_d)$.
+
+Expand the square in \eqref{eq:l2isometry}. Its diagonal is exactly the stated diagonal sum. The off-diagonal term is bounded by that row-sum estimate using $2|a_d a_e|\le |a_d|^2+|a_e|^2$. For \eqref{eq:l1isometry}, at most $O_P(\xi_P r_d)$ incidences of row $d$ occur in columns containing any other row, because the number of such incidences is bounded by the off-diagonal sum of the row. The singleton columns alone contribute at least $(1-C_P\xi_P)\sum_d r_d|a_d|$; the upper bound is the triangle inequality. For real coefficients the maximizing $b_m$ is the sign of $\sum_d a_d M_{d,m}$. No assumption about multiplicative signs was used in deriving the row estimates.
+\end{proof}
+
+\begin{corollary}[A genuine M\"obius coefficient does not fix the unrestricted estimate]\label{cor:moebiusincidence}
+Let $P=F$ be the admissible product in Section 1, with total degree at least two. In the ranges of Theorem \ref{thm:incidence} where $\xi_F=o(1)$ and $U\ge X^\delta$ for some fixed $\delta>0$, the true small-divisor coefficient has
+\begin{align}
+ \sum_d \mu(d)r_d&\ll_{F,A,\delta}X(\log X)^{-A}\quad\text{for every fixed }A>0,\label{eq:uncorrelated}\\
+ \sup_{|b_m|\le1}\left|\sum_{d,m}\mu(d)b_m M_{d,m}\right|&\sim c_F^*\log 2\,X(\log U)^{k-1},\label{eq:correlated}
+\end{align}
+where $c_F^*>0$ is given by
+\[
+ c_F^*=\frac{\prod_i\kappa_i}{(k-1)!}
+ \prod_p\left[(1+\rho(p)/p)\prod_i\prod_{\mathfrak p\mid p\text{ in }K_i}(1-(N\mathfrak p)^{-1})\right].
+\]
+The supremum is over real bounded coefficients, not specifically the M\"obius function on the cofactor.
+\end{corollary}
+\begin{proof}
+For the absolute row weights, the series $\sum_q\mu^2(q)\rho(q)q^{-s}$ factors as $H_*(s)\prod_i\zeta_{K_i}(s)$, with $H_*(s)$ absolutely convergent in $\Re s>1/2$ by good-prime linear-term cancellation and the finite exceptional factors. The factors at 1 are positive; the convolution argument of Lemma \ref{lem:roots} therefore gives mean $c_F^* T(\log T)^{k-1}$. Partial summation on $(U,2U]$ and the root-progression count yield $\sum_d\mu^2(d)r_d\sim c_F^*\log2\,X(\log U)^{k-1}$ (the error from counting the progressions is $O_F(U(\log(2U))^{k-1})$). Apply \eqref{eq:l1isometry}.
+
+For the signed weights use instead $\sum_q\mu(q)\rho(q)q^{-s}=H_-(s)\prod_i\zeta_{K_i}(s)^{-1}$. The same local argument makes $H_-$ absolutely convergent in $\Re s>1/2$: finite exceptional factors, which now include zeta factors rather than reciprocal factors, have absolutely convergent geometric series there. The hyperbolic truncation argument used in \eqref{eq:hyperbola}, with no logarithmic factors and $T$ in place of $Z$, shows $\sum_{q\le T}\mu(q)\rho(q)/q\ll_{F,A}(\log(2T))^{-A}$ for all fixed $A$. In detail, discard convolution variables above $\sqrt T$ by their absolutely summable power margin after dividing by the variable; in the remaining hyperbola use the rectangle complement partition and \eqref{eq:S0}. Each rectangular coordinate sum has arbitrarily strong logarithmic decay and the absolute sums cost only powers of $\log T$. Thus the dyadic signed sum with $1/q$ has that decay. Counting each root progression contributes error $O_F(U(\log(2U))^{k-1})$, absorbed into \eqref{eq:uncorrelated} since $U\ge X^\delta$ and either stipulated sparsity range has $U\le X^{1/2}$ for large $X$.
+\end{proof}
+Equation \eqref{eq:correlated} reaches the full absolute mass even though \eqref{eq:uncorrelated} exhibits arbitrary logarithmic savings. It is a consequence of the geometry of the original cofactor map, not a change to the primes or to $\mu(d)$. After swapping divisor names, it cautions against treating the large M\"obius cofactor of the target remainder as an unrestricted bounded coefficient and hoping to infer cancellation from the small side alone. It gives no lower bound on the actual correlation with $b_m=\mu(m)$; that is a genuinely more structured problem. The degree restriction is necessary for this argument: for $P(t)=t$ the off-diagonal equations have linear components and dense collisions.
+
+\section{The exact Gaussian determinant graph}\label{sec:gauss}
+For the fixed polynomial $g(t)=t^2+1$, each rational divisor of $g(n)$ corresponds to a unique ideal dividing $(n+i)$ in $\mathbb Z[i]$ with that norm. Indeed odd inert primes cannot divide $g(n)$, and the two conjugate primes above an odd split prime cannot both divide $n+i$ (their simultaneous divisibility would force the rational prime to divide the imaginary coordinate 1). The prime 2 has valuation at most 1 in $g(n)$, and is ramified. Thus squarefreeness and the ideal M\"obius sign correspond exactly to those of the rational divisor. Choosing generators gives
+\[
+ (a+bi)(c+di)=n+i,\qquad ac-bd=n,\quad ad+bc=1.
+\]
+This is an exact integral determinant equation, not an angular interval. In particular, if two small factors $u,u'$ of complex absolute value at most $L$ share the same Gaussian cofactor $v$ on the line, their equations $\Im(uv)=\Im(u'v)=1$ either force $u=u'$ (when the small vectors are parallel) or imply $|v|\le2L$ by solving the two linear equations with nonzero integral determinant. Since $|v|>X/L$ for $X<n\le2X$, the latter is impossible for $2L^2<X$. The exact Gaussian projection has no off-diagonal overlap in this range. Forgetting the Gaussian argument gives instead the rational result of Section \ref{sec:incidence}.
+
+At balanced Gaussian norms one can also test an expansion argument directly on the determinant graph. The following elementary geometric statement concerns the raw graph before any arithmetic reweighting or extra transformations.
+\begin{theorem}[Small separators at balanced Gaussian norms]\label{thm:gaussgraph}
+Fix constants $0<A<B$. Put $R=\sqrt X$ and let the vertices be primitive vectors $u\in\mathbb Z^2$ with $AR\le |u|\le BR$. Join vertices if $|\det(u,w)|=1$ and $X<u\cdot w\le2X$. This graph has bounded degree $O_{A,B}(1)$. For every $0<\epsilon<A/2$ and all sufficiently large $X$, one may delete $O_{A,B}(\epsilon X)$ vertices and incident edges so that every remaining connected component has at most $O_{A,B}(\epsilon^{-2})$ vertices. The assertion also holds for subgraphs and for a bipartite copy of the two factor roles. For $A=1/2,B=5$ the original graph has $\gg X$ edges, so the removal can be an arbitrarily small fraction of its edges as $\epsilon$ decreases. The graph describes actual balanced Gaussian factors of $n+i$ after writing $u=(a,b)$, $w=(c,-d)$ and selecting determinant $-1$.
+\end{theorem}
+\begin{proof}
+All solutions of one fixed determinant sign, with $u$ fixed and primitive, are $w=w_0+t u$, $t\in\mathbb Z$. The norm upper bound gives $O_{A,B}(1)$ such $t$. This proves the degree bound.
+
+Mark all rays spanned by primitive vectors of length strictly less than $AR$. For large $X$ the coordinate axes occur, so successive rays have angular gap at most $\pi/2$. No graph vertex is on a marked ray, by primitivity. Nor can an edge cross one in its shorter angular sector: $u\cdot w>0$ makes that sector acute, and a primitive vector in its interior is an integral positive combination $i u+j w$ since the edge determinant is $\pm1$. Its length is at least $\max(|u|,|w|)\ge AR$, contradicting the marked-ray condition. Consequently every connected component is confined to one angular gap.
+
+For consecutive marked vectors $r,s$ the determinant has absolute value 1. Otherwise their half-open fundamental parallelogram contains a nonzero lattice point with coordinates $(\alpha,\beta)$ relative to $r,s$ in $[0,1)^2$. Primitivity of $r,s$ forces both coordinates positive. Either that point or its reflection in $(r+s)/2$ has positive coordinates summing to at most 1. It is a lattice point of norm less than $AR$ in the interior of the angular gap. Its primitive ray contradicts consecutiveness. Thus $r,s$ form a lattice basis. Moreover $|r|+|s|\ge AR$: otherwise $r+s$ is a nonzero short vector strictly between the rays. In an angular gap any vertex has the form $i r+j s$ with positive integer $i,j$. Since the gap is at most $\pi/2$, the upper norm bound implies $i|r|\le BR$, $j|s|\le BR$.
+
+Delete the vertices of all gaps incident to a marked vector of length at most $\epsilon R$. The other bounding vector in such a gap has length at least $(A-\epsilon)R$. Thus the gap contains $O_{A,B}(R/|r|)$ vertices for its short endpoint $r$. There are at most two gaps per ray. Summing gives $O_{A,B}(\epsilon R^2)$ deleted vertices, since $\sum_{0<|r|\le\epsilon R}|r|^{-1}\ll\epsilon R$ if $\epsilon R\ge1$ (bound the lattice points in each unit-width annulus by $O(1+j)$), and otherwise the sum is empty. Bounded degree gives the same order for incident edges. In every other gap both bounding vectors have length greater than $\epsilon R$; the positive-coordinate bounds give at most $(B/\epsilon)^2$ vertices there. This proves the separation statement, including the bipartite variant with at most twice the vertex count.
+
+Finally there are $\gg R^2$ primitive vectors with $R/2\le|u|\le R$, by elementary lattice counting and M\"obius inversion (count all lattice points in the annulus after scaling by $1/d$ and use $\sum_{d\ge1}\mu(d)/d^2=1/\zeta(2)$; the boundary error summed over $d\le R$ is $O(R\log(2R))$). For each such vector choose $w_0$ with determinant 1 and then choose $t$ to put $u\cdot(w_0+tu)$ in $(X,2X]$; the progression spacing is $|u|^2\le X$. The identity $|u|^2|w|^2=(u\cdot w)^2+1$ gives $R\le |w|\le5R$ for large $X$. This supplies $\gg X$ edges at the stated constants (at most two choices of the counted endpoint per undirected edge).
+\end{proof}
+The graph obstruction is limited to this fixed annulus and the raw determinant relation. It does not prohibit cancellations within the small components, estimates using multiplicative coefficients, or longer moves through additional norm ranges. Recent determinant methods for linear correlations, e.g. Lichtman's November 2026 preprint \cite[Sections 2.1 and 6]{Lichtman}, use additional arithmetic averages. No inference from that preprint to polynomial M\"obius cancellation is asserted here. For the raw balanced graph, deleting an arbitrarily small proportion of the available edges suffices to leave uniformly bounded components; a global expander argument on that graph alone cannot deliver the missing sign mixing. The rational and Gaussian results quantify distinct losses of information in possible Cauchy--Schwarz arguments.
+
+\paragraph{Separate prime-detection tests.}
+A different attempt was to eliminate explicit full-value parity by multiplying two squarefree half-divisor sums. For any squarefree integer $N>1$ define $A(N)=\sum_{d\mid N,d<\sqrt N}\mu(d)$ and $B(N)=\sum_{d\mid N,d<\sqrt N}\mu(d)\log(N/d^2)$. Pairing $d$ with $N/d$ shows that $A(N)=0$ when $\mu(N)=1$, whereas $B(N)=\Lambda(N)$ when $\mu(N)=-1$. Consequently $A(N)B(N)=\Lambda(N)$: the only nonzero possibility is prime $N$, when $A(N)=1$. This exact identity is not an evaluated asymptotic. Its product involves two divisors below $\sqrt N$ whose LCM can be as large as $N$; at $N=n^2+1$ it requires the very balanced-scale information that is missing. Raising logarithmic powers to suppress large-divisor contributions does not repair this: for squarefree $N$, the normalized sum $\sum_{d\mid N}\mu(d)(\log(N/d)/\log N)^j$ is the probability that $j$ independent draws of a prime factor, with probabilities $\log p/\log N$, hit every distinct prime (inclusion-exclusion). It tends to 1 for every fixed squarefree $N$, not only for primes. In particular a semiprime with comparable prime logarithms is counted nearly fully by high powers. These are pointwise limitations, not an assumption that a conjectural distribution of balanced semiprimes holds.
+
+Iwaniec's quadratic almost-prime theorem \cite{IwaP2} supplies values with at most two prime factors counted with multiplicity; replacing its parity-insensitive lower bound by a prime lower bound still requires a sign estimate on that selected thin set. For instance Pell solutions $n^2+1=2v^2$ have negative Liouville sign but, for $v>1$, are not primes. Unrestricted sign changes on quadratic values do not certify negative sign among the selected almost primes. Gaussian angular estimates such as Huang--Liu--Rudnick \cite[Introduction]{HLR} also do not isolate the single imaginary coordinate: for norm scale $X^2$ the line lies at angular scale $X^{-1}$, and the integral height condition is discrete. An angular averaging result at a broader scale cannot be substituted. The large-prime-factor route has the same missing distinction: even a factor $p>X^{1+\delta}$ allows a growing complementary factor. Section \ref{sec:extreme} evaluates the signed contribution when that complement is small, but does not force it to equal one. These independent tests supply no positive fixed margin for the entire remainder.
+
 \section{Relationship to prior work and adversarial checks}
 The Golomb-calculus approach of Hindry--Rivoal \cite{HR} derives signed series and the singular-series constant, and identifies an unproved interchange needed for the prime-value asymptotic. We use classical reciprocal-zeta cancellation as in their treatment, not a new proof of that cancellation. The finite result here is a common-LCM truncation of the product of the individual von Mangoldt divisor expansions, with explicit progression error and a multivariate signed hyperbolic cutoff. Bad-prime shared divisors are included by inclusion-exclusion. The unknown large-LCM sum is not evaluated by the signed-series calculation. For a single polynomial the underlying one-variable evaluation is classical in spirit; no assertion of historical novelty for it is made. We have not found an exact matching general common-LCM formulation in the sources examined, but the literature check is not exhaustive.
 
@@ -254,11 +420,13 @@ For quadratic congruences the interior published sieve of Merikoski \cite[Propos
 
 The shift-averaged asymptotic and M\"obius cancellation of Grimmelt, Merikoski, Pandey and Pascadi \cite{GMPP} do not authorize fixing $h=1$; their shift-average estimates require a growing range of shifts. Likewise equidistribution of quadratic roots to prime moduli \cite{DFI} at fixed root-fraction scales cannot itself give the signed term at the critical scale. On $Y<p\le2Y$ the relation $a^2+1=mp$ has $a\asymp\sqrt Y$ for bounded $m$. In the subcritical inverse-quotient moment normalization $(\log Y)/Y^{1-s}$, $0\le s<1/2$, such a stratum has weight at most $O_H(Y^{s-1/2})$ by the elementary upper-bound sieve for the finitely many fixed quotient quadratics (each is admissible or has a fixed divisor). Its main term is lost. The supercritical normalization requires new prime-sensitive estimates. The present signed remainder \eqref{eq:Rquad} instead eliminates the unit quotient algebraically but retains all other complementary factors and the correct constant. The small-LCM theorem supplies no cancellation for M\"obius values on these actual quadratic sequences. Both approaches therefore stop before the parity-sensitive step.
 
+The ratio-counting ingredient in Section \ref{sec:incidence} has direct antecedents in Wang--Xu's Lemmas 2.5--2.7 and the reconstruction argument of Pouly's Section 6, including its generalized Pell count. We claim no novelty for those ingredients. The additional consequences here are uniform row-wise singleton-column estimates and the two operator inequalities (in particular the signed-versus-absolute M\"obius comparison), with a dyadic uniform generator bound and an elementary shifted-divisor row estimate for quadratics. The Gaussian separator uses elementary unimodular geometry; no priority for that geometry is asserted. The extreme-factor estimate uses established sieve machinery and the finite cutoff identity; it is useful here because it bounds a genuine signed part of the otherwise unproved remainder, including mixed degrees and shared exceptional primes. These applications have been checked against the stated references, not subjected to independent review.
+
 \paragraph{Checks of the weak steps.}
 The support bound for a quadratic uses the primality of the inner variable only to count its available values and the bound on roots modulo that prime; a divisor bound alone at $D=2$ is insufficient, and the separate moment argument is necessary. The model sum counts roots modulo $mp$ even on the diagonal $m=p$; the diagonal has been explicitly corrected. For the signed truncation, absolute convergence is used only for the auxiliary convolution coefficients, never for the full signed hyperbolic series. The rectangle complement is partitioned into disjoint intervals in the first large coordinate, so the one-dimensional signed cancellation applies with a genuinely large lower endpoint. No growing polynomial coefficient or moving field occurs in those estimates. The prime-power step is checked separately rather than inferring the desired count directly from the von Mangoldt product. These restrictions distinguish the two proved statements from a solution of the prime-value problem.
 
 \paragraph{Checkpoint.}
-The shortest established chain is Theorem \ref{thm:main} plus $R_F=o(X)$, then the prime-power removal and dyadic summation. The first unknown step is the aggregate signed large-LCM estimate, already for the exact expression \eqref{eq:Rquad}. For infinitude it would suffice to prove the strict limsup bound in Corollary \ref{cor:remainder} for $g$. An unrestricted extension of a bilinear local-density estimate at the balanced endpoint cannot supply it; Theorem \ref{thm:endpoint} gives a quantitative obstruction. The next mathematical target is a bound using the actual signed M\"obius structure and the complement relation $d_im_i=f_i(n)$, including both bounded and balanced complements, or an alternative arithmetic identity that controls their aggregate. Merely reducing the error in the subcritical moment, enlarging a quotient-tail cutoff, or choosing a favorable shift anew at each scale does not accomplish this. The full fixed-family conjecture remains unresolved.
+The shortest established chain is Theorem \ref{thm:main} plus $R_F=o(X)$, then the prime-power removal and dyadic summation. The first unknown step is the aggregate signed large-LCM estimate, already for the exact expression \eqref{eq:Rquad}. For infinitude it would suffice to prove the strict limsup bound in Corollary \ref{cor:remainder} for $g$. An unrestricted extension of a bilinear local-density estimate at the balanced endpoint cannot supply it; Theorem \ref{thm:endpoint} gives a quantitative obstruction. For the stronger all-dyads lower bound, it suffices to prove $R_F(X;Z)\ge(-\Sg+\eta)X$ with fixed $\eta>0$ for all sufficiently large $X$; this is not established. Corollary \ref{cor:semiprime} also reduces the entire unbalanced quadratic prime-factor range to the weighted genuine semiprime count, up to $O(X/\log X)$. Theorem \ref{thm:extreme} allows us to remove the extreme prime-factor set at cost at most $\Sg X/4$ by taking $\varepsilon$ small enough. The next mathematical target is a one-sided bound on the actual structured remainder outside that set, retaining the M\"obius signs rather than optimizing over arbitrary cofactor weights. The rational almost-isometry and the Gaussian separator show why such optimization or raw graph expansion cannot substitute for arithmetic structure. A bound $\sum_{n\notin\mathcal E_\varepsilon}R_{F,n}\ge-\Sg X/2$ for all large $X$ would suffice for a margin $\Sg/4$; cancellation of the full remainder to $o(X)$ is still needed for the conjectured asymptotic. Merely reducing the error in the subcritical moment, enlarging a quotient-tail cutoff, or choosing a favorable shift anew at each scale does not accomplish this. The full fixed-family conjecture remains unresolved.
 
 \paragraph{AI disclosure.}
 The proof development, adversarial checks, literature comparison and manuscript writing used substantial assistance from OpenAI ChatGPT (GPT-6.2) in regular Chat. The title-page email addresses are the only contact byline. The results were internally checked, not independently peer reviewed or formally verified. Classical analytic number theory theorems are cited rather than claimed as new. This private draft makes no priority claim and has not been submitted or posted externally.
@@ -274,5 +442,11 @@ The proof development, adversarial checks, literature comparison and manuscript 
 \bibitem{GM} L. Grimmelt and J. Merikoski, On the greatest prime factor and uniform equidistribution of quadratic polynomials, preprint, v2 (2025), \href{https://arxiv.org/abs/2505.00493v2}{arXiv:2505.00493v2}.
 \bibitem{GMPP} L. Grimmelt, J. Merikoski, M. Pandey and A. Pascadi, Primes and the M\"obius function over quadratic polynomials, preprint (30 October 2026), \href{https://arxiv.org/abs/2610.41356}{arXiv:2610.41356}, in particular the shift-averaged bilinear estimates.
 \bibitem{DFI} W. Duke, J. B. Friedlander and H. Iwaniec, Equidistribution of roots of a quadratic congruence to prime moduli, \emph{Ann. of Math.} 141 (1995), 423--441. \href{https://doi.org/10.2307/2118527}{DOI:10.2307/2118527}.
+\bibitem{WX} V. Y. Wang and M. W. Xu, Paucity phenomena for polynomial products, \emph{Bull. Lond. Math. Soc.} 56 (2024), 2718--2726. \href{https://doi.org/10.1112/blms.13095}{DOI:10.1112/blms.13095}, Lemmas 2.5--2.7.
+\bibitem{Pila} J. Pila, Density of integer points on plane algebraic curves, \emph{Int. Math. Res. Not.} 1996 (18), 903--912. \href{https://doi.org/10.1155/S1073792896000554}{DOI:10.1155/S1073792896000554}.
+\bibitem{Pouly} B. Pouly, Parity information in a rough cofactor and exact reconstruction thresholds, preprint, v1 (27 November 2026), \href{https://hexagonmath.org/2611.01203v1}{hexagon:2611.01203v1}, Section 6. The posted preprint discloses AI assistance; we use the classical ideal-and-unit count, not its probabilistic conclusions.
+\bibitem{Lichtman} J. D. Lichtman, Improved bounds for the binary Chowla conjecture, preprint, v1 (20 November 2026), \href{https://arxiv.org/abs/2611.28392v1}{arXiv:2611.28392v1}, Sections 2.1, 6.
+\bibitem{IwaP2} H. Iwaniec, Almost-primes represented by quadratic polynomials, \emph{Invent. Math.} 47 (1978), 171--188. \href{https://doi.org/10.1007/BF01578070}{DOI:10.1007/BF01578070}.
+\bibitem{HLR} B. Huang, J. Liu and Z. Rudnick, Gaussian primes in almost all narrow sectors, \emph{Acta Arith.} (2020), \href{https://doi.org/10.4064/aa190331-23-7}{DOI:10.4064/aa190331-23-7}.
 \end{thebibliography}
 \end{document}

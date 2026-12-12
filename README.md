@@ -2,9 +2,9 @@
 
 ## A signed divisor expansion for fixed families
 
-[Read the paper (PDF, 11 pages)](bateman-horn-signed-divisors-endpoint.pdf) · [LaTeX source](bateman-horn-signed-divisors-endpoint.tex)
+[Read the paper (PDF, 18 pages)](bateman-horn-signed-divisors-endpoint.pdf) · [LaTeX source](bateman-horn-signed-divisors-endpoint.tex)
 
-The calculation recovers the main term for divisor tuples below a least-common-multiple threshold. The large-divisor contribution still requires an estimate that respects the Möbius signs.
+The calculation recovers the main term for divisor tuples below a least-common-multiple threshold. The revision controls the extreme complementary-factor range for the quadratic problem. The intermediate and balanced ranges still require an estimate that respects the Möbius signs.
 
 ## Quotient transforms of fixed polynomial values
 
