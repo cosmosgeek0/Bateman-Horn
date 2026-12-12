@@ -2,9 +2,9 @@
 
 ## A signed divisor expansion for fixed families
 
-[Read the paper (PDF, 39 pages)](bateman-horn-signed-divisors-endpoint.pdf) · [LaTeX source](bateman-horn-signed-divisors-endpoint.tex)
+[Read the paper (PDF, 45 pages)](bateman-horn-signed-divisors-endpoint.pdf) · [LaTeX source](bateman-horn-signed-divisors-endpoint.tex)
 
-The calculation recovers the main term for divisor tuples below a least-common-multiple threshold. The revision controls the extreme complementary-factor range for the quadratic problem. The extended argument removes small factors and bounds the semiprime contribution to a signed detector. A joint sieve estimate treats both cofactors when a marked prime stays below the square-root scale by a fixed power. The central three-prime range and the required positive lower bound remain open.
+The paper controls a signed divisor expansion below a least-common-multiple cutoff. For the quadratic problem it gives a central three-prime upper estimate and an explicit accounting of the error terms. A positive lower bound for the signed remainder remains open.
 
 ## Quotient transforms of fixed polynomial values
 

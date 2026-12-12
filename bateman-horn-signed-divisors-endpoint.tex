@@ -17,7 +17,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For every fixed admissible family of distinct irreducible integral polynomials we evaluate the finite signed divisor expansion of the product of von Mangoldt functions, restricted to divisor tuples of least common multiple at most $X/(\log X)^{2k+2}$. It equals the Bateman--Horn singular series times the input length, with error $O_F(X/(\log X)^3)$. The remaining signed large-LCM sum, expressed using exact complementary factors, is equivalent to the missing weighted prime-value asymptotic. Independently, for a fixed irreducible quadratic, and more generally for polynomial products of total degree at least three, we exhibit a signed discrepancy of main-term size in a balanced-modulus bilinear congruence sum even when the inner coefficient is the genuine prime indicator. The outer coefficient is a bounded support indicator. The latter result excludes an unrestricted coefficient extension of a local-density estimate at that endpoint; it does not exclude a structured M\"obius-specific estimate. In the integrated revision we also prune the extreme prime-factor region of the actual signed remainder with a uniform $O_F(X(\varepsilon+1/\log X))$ bound (and identify the full unbalanced quadratic contribution with a weighted semiprime count), prove divisor--cofactor $\ell^1$ and $\ell^2$ almost-isometries including a genuine M\"obius coefficient, and give small separators in the fixed-height balanced Gaussian determinant graph. The latter are precise limitations on unrestricted bilinear and raw graph expansion routes. This version also proves signed cancellation on a factorable large-divisor sector above $X^{1.18}$, sharp signed filtering of nonsquarefree values in degrees at most two, a smooth signed main term with uniform absolute small-factor pruning in all degrees, and a two-dimensional upper sieve for actual complementary Gaussian norms. The last estimate permits suppressing the entire genuine semiprime contribution to a suitably chosen signed detector while keeping its singular-series mean. A further lower-bound reduction retains only a rough squarefree signed sum. The present revision proves summable signed cancellation in forced root classes and deduces uniform root-selective pruning to every fixed order in the roughness exponent, with a stretched-exponential bound for fixed Gevrey cutoffs. This includes angular selections of small Gaussian prime ideals. The estimate yields a positive mean at small fixed roughness, but does not reach the exponent $2/5$ needed for the half-divisor sign classification. The new joint marked-divisibility estimate keeps a genuine prime factor below $X^{1/2}$ with a fixed margin and treats both actual cofactors beyond product-modulus level $X$, giving an upper bound $O(X/(\log X)^3)$ in two simultaneous factor bands. None of these results proves prime infinitude for $n^2+1$.
+For every fixed admissible family of distinct irreducible integral polynomials we evaluate the finite signed divisor expansion of the product of von Mangoldt functions, restricted to divisor tuples of least common multiple at most $X/(\log X)^{2k+2}$. It equals the Bateman--Horn singular series times the input length, with error $O_F(X/(\log X)^3)$. The remaining signed large-LCM sum, expressed using exact complementary factors, is equivalent to the missing weighted prime-value asymptotic. Independently, for a fixed irreducible quadratic, and more generally for polynomial products of total degree at least three, we exhibit a signed discrepancy of main-term size in a balanced-modulus bilinear congruence sum even when the inner coefficient is the genuine prime indicator. The outer coefficient is a bounded support indicator. The latter result excludes an unrestricted coefficient extension of a local-density estimate at that endpoint; it does not exclude a structured M\"obius-specific estimate. In the integrated revision we also prune the extreme prime-factor region of the actual signed remainder with a uniform $O_F(X(\varepsilon+1/\log X))$ bound (and identify the full unbalanced quadratic contribution with a weighted semiprime count), prove divisor--cofactor $\ell^1$ and $\ell^2$ almost-isometries including a genuine M\"obius coefficient, and give small separators in the fixed-height balanced Gaussian determinant graph. The latter are precise limitations on unrestricted bilinear and raw graph expansion routes. This version also proves signed cancellation on a factorable large-divisor sector above $X^{1.18}$, sharp signed filtering of nonsquarefree values in degrees at most two, a smooth signed main term with uniform absolute small-factor pruning in all degrees, and a two-dimensional upper sieve for actual complementary Gaussian norms. The last estimate permits suppressing the entire genuine semiprime contribution to a suitably chosen signed detector while keeping its singular-series mean. A further lower-bound reduction retains only a rough squarefree signed sum. The present revision proves summable signed cancellation in forced root classes and deduces uniform root-selective pruning to every fixed order in the roughness exponent, with a stretched-exponential bound for fixed Gevrey cutoffs. This includes angular selections of small Gaussian prime ideals. The estimate yields a positive mean at small fixed roughness, but does not reach the exponent $2/5$ needed for the half-divisor sign classification. The new joint marked-divisibility estimate keeps a genuine prime factor below $X^{1/2}$ with a fixed margin and treats both actual cofactors beyond product-modulus level $X$, giving an upper bound $O(X/(\log X)^3)$ in two simultaneous factor bands. A further central-region refinement retains a marked genuine prime in a Type II cofactor sieve and combines it with a weighted cover, bounding all squarefree three-prime values with factors at least $X^{1/2}$ by $(0.945544+o(1))\mathfrak S_g X/\log X$. We give the full rough signed-mean error budget and a fixed-family overfactor bound. None of these results proves prime infinitude for $n^2+1$.
 \end{abstract}
 
 \section{Statements and scope}
@@ -948,6 +948,155 @@ For a fixed compact rectangle of logarithmic exponents $(\log p/L,\log q/L)$ ins
 
 For an independent lower-bound test, the ordinary dimension-one lower sieve on $g(n)$ with level $D=X/L^C$ and roughness $z=X^\lambda$, $2/5<\lambda<1/2$, gives the lower bound $(2\mathfrak S_g\log((1-\lambda)/\lambda)+o(1))X/L$ for the number of rough inputs. This follows from $f(t)=2e^\gamma t^{-1}\log(t-1)$ for $2<t<3$ and the fixed-root Mertens product. But this count includes the even-factor configurations that have zero weight in \eqref{eq:roughtriple}. Subtracting the available switched upper bound for inputs having a prime divisor in $(X^\lambda,X^{2/3}]$ already costs $(2\mathfrak S_g\log(2(1-\lambda)/\lambda)+o(1))X/L$ (the same calculation as after \eqref{eq:roughtriple}, with the minimum-prime condition dropped, since the rough cofactor still has no small primes). This upper estimate exceeds the lower-sieve coefficient by $2\mathfrak S_g\log2$; using it does not give a positive prime lower bound even before larger possible small factors are subtracted. A substantially stronger evaluation, not a formal combination of the two bounds, is required. The joint estimate of this section does not yet provide such an evaluation or a positive rough signed mean. It relies on special fixed-quadratic Type I input and has not been transferred to general polynomial families. The new proof is a consequence of the cited spectral theorem and standard local and sieve manipulations, not a new spectral bound. No historical priority claim is made.
 
+\section{Central prime triples: marked-prime Type II level and the positive-margin budget}\label{sec:central}
+We continue with the fixed polynomial $g(n)=n^2+1$. In this section write $\rho_g$ for its root count and $\mathfrak S_g$ for its singular series, and $L=\log X$. Let $T_{\rm cent}(X)$ count squarefree values $g(n)=pqr$ on $X<n\le2X$ with three distinct primes all at least $X^{1/2}$. The count includes the negative half-divisor sector in this range, and does not require all three primes to be below $\sqrt{g(n)}$. We obtain a stronger central upper bound, retaining one genuine prime coefficient in a spectral estimate. It is not a three-prime asymptotic.
+
+\subsection{Prime-weighted dispersion at the central scale}
+For three balanced bands of norms $B\asymp X^{2/3}$, choose one generator of each Gaussian prime ideal in the first two bands, and allow all four associates of the generator in the third. Products $uvw=n+i$ then represent the actual prime triples, with at most bounded multiplicity. The outer generator $u$ is primitive. Write $z=vw$ and $Q_u$ for the number of eligible products with $X<\Re(uz)\le2X$ and $\Im(uz)=1$, retaining the two prime-norm indicators in the multiplicity of $z$. If two products $z,z'$ occur for the same $u$, then
+\[
+ z'-z=j\bar u,\qquad \Re(uz')-\Re(uz)=jN(u),\qquad
+ \Im(\bar z z')=-j,\qquad |j|\ll X^{1/3}.
+\]
+Here $N(u)=|u|^2$. The first equality follows from primitivity and the homogeneous equation $\Im(u(z'-z))=0$; the third follows by conjugating $uz$. Thus the dispersion off-diagonal is a correlation of the two Gaussian semiprime-product coefficients on an affine line, with determinant $-j$. Ordinary equidistribution of prime ideals in angular intervals does not evaluate this correlation. In particular $j$ is not an independent shift of the quadratic polynomial.
+
+For any proposed local main terms $m_u$ of size $O(X/(BL^2))$, a sufficient variance estimate for an $o(X/L^3)$ error in one balanced band is
+\begin{equation}\label{eq:centralvariance}
+ \sum_{u\ \mathrm{prime\ ideal}}|Q_u-m_u|^2=o(X^{4/3}/L^5).
+\end{equation}
+Indeed there are $O(B/L)$ eligible outer ideals, and Cauchy--Schwarz gives the asserted error. The diagonal of the expanded second moment is $O(X/L^2)$: the multiplicity of a product of two primes is bounded, and the elementary switched upper sieve of Section 14 gives $Q_u\ll X/(BL)$ in each root class. That sieve alone gives $\sum_u Q_u^2\ll X^{4/3}/L^3$. This does not imply \eqref{eq:centralvariance}; in addition to logarithmic savings one must evaluate and subtract the actual off-diagonal main term. In particular the fixed-shift Type II information in \cite[Proposition 6.4]{Pas} cannot be used with two factors both of size $B$ (their product has exponent $4/3$ and neither factor is in the admissible small-factor range). The shift-averaged estimates of \cite{GMPP} do not supply the needed fixed-height correlation either. We have not proved \eqref{eq:centralvariance}.
+
+A separate additive Fourier attempt uses the identity $pqr-n^2=1$ on the integer variables. With balanced prime bands, Parseval bounds the $L^2$ norms of the square sum and the triple-product sum by $O(X^{1/2})$ and $O(X/L^{3/2})$, respectively; the latter uses bounded multiplicity of a product of three primes. Direct Cauchy--Schwarz on the nonzero-frequency contribution permits $O(X^{3/2}/L^{3/2})$, not the required $o(X/L^3)$. A nontrivial minor-arc argument retaining the prime coefficients is missing. We therefore turn to a one-sided use of the spectral information, not an assumed three-prime equidistribution.
+
+\subsection{A uniform marked-prime cofactor level}
+Put $b=33/40$, $u_0=57/82$, and define
+\begin{equation}\label{eq:centrallevel}
+ d_*(u)=\max\left(1-u,\frac{64-39u}{121}\right),\qquad 2/5\le u\le b.
+\end{equation}
+The two branches meet at $u_0$. The following consequence of the fixed-shift Type II theorem is useful for primes in central configurations, including ones above $X^{u_0}$.
+\begin{lemma}[Marked-prime sieve level]\label{lem:centrallevel}
+Let $V$ be a fixed smooth function supported in $(4/5,29/10)$ and $I_V=\int V$. Fix $0<\xi<1/100$ sufficiently small. Uniformly for $A=X^u$ with $2/5\le u\le b$, let $D_1=X^{d_*(u)-\xi}$. If $a_p$ is bounded by 1 and supported on primes $A<p\le2A$, and $b_d$ is divisor-bounded and supported on squarefree $d\le D_1$ (with fixed divisor-bound exponent), then for some $c>0$ depending on the fixed margins,
+\begin{equation}\label{eq:centralmark}
+ \sum_{p,d}a_p b_d\left(\sum_{pd\mid g(n)}V(n/X)-XI_V\frac{\rho_g(pd)}{pd}\right)\ll X^{1-c}.
+\end{equation}
+The implied constant may depend on $V,\xi$ and the divisor bound, but is uniform in the band location and these coefficients. The same conclusion holds for the band edges shifted by $O(1/L)$ in logarithmic exponents, with the margins decreased by fixed factors. No assumption of coprimality of $p,d$ is needed for this lemma.
+\end{lemma}
+\begin{proof}
+We use \cite[Notation 6.2 and Proposition 6.4(i)]{Pas}. For total modulus size $P=x^\alpha$, $1\le\alpha<3/2$, and squarefree smaller factor of size $N$, it gives a power saving with arbitrary divisor-bounded factor coefficients and smooth test functions, in particular if
+\[
+ x^{\alpha-1+e}\ll N\ll x^{(2-(1+2\theta)\alpha)/(3-4\theta)-e},
+ \qquad \theta=7/64,
+\]
+where $e>0$ is a sufficiently small fixed margin. Only the first of its two admissible upper branches is needed here. On a dyad $d\asymp H=X^v$ we have $\alpha=u+v+O(1/L)$ when $x\asymp X$. The upper condition with strict margin follows from
+\[
+ (4-2\theta)v<2-(1+2\theta)u,
+ \quad\hbox{i.e.}\quad v<(64-39u)/121.
+\]
+The lower condition follows from $u\le b<1$. All margins in the upper condition can be made uniform by choosing $e$ sufficiently small in terms of $\xi$.
+
+For $AH\le X^{1-\xi/4}$ the elementary progression discrepancy is $O_V(\rho_g(pd))$ per pair, giving total $O(X^{1-\xi/4+o(1)})$. This covers all bands when $u\le u_0$, up to harmless fixed constants. In the remaining case $u>u_0$ and $v\le(64-39u)/121-\xi$. We describe explicitly how to cover the transition $AH\asymp X$, including the moduli a little below $X$; the spectral proposition is not invoked at $\alpha<1$.
+
+First subdivide each of the two dyads into a fixed number of intervals of sufficiently small fixed relative width. Take scales $M,N$ just below their lower endpoints, and write $Q=MN$, $y=pd/Q$, so $1.02\le y\le1.25$ on this pair of subintervals. The coefficients can be set to zero off these subintervals. If $Q\ge(3/4)X$, apply the cited proposition at $x=(3/4)X$, with $P=Q$ and $\Phi(t)=V(3t/4)$. This is supported in $(1,4)$. The modulus cutoff $\Psi(y)$ can be taken to equal $1/\log(Qy)$ on the indicated interval, with a fixed smooth extension compactly supported in $(1,4)$, thus removing the source theorem's factor $\log(pd)$. Its derivatives of all fixed orders are uniformly bounded. The exponent conditions just checked have strict margins, including $\alpha<3/2$. Signed or complex-valued tests are handled by decomposing into real and imaginary parts and adding and subtracting a dominating nonnegative smooth bump.
+
+For the remaining bands we have $X^{1-\xi/4+o(1)}\le Q<(3/4)X$ and $R=X/Q>1$. We use the cited proposition at $x=P=Q$, so $\alpha=1$. Its first squarefree upper branch at $\alpha=1$ is $25/82$. Since $v\le25/82-\xi$ and $u+v\ge1-\xi/4+o(1)$, the exponent $v/(u+v)$ is below $25/82$ with a fixed margin and is bounded away from zero. Thus both exponent conditions are satisfied. To transfer the input test exactly, set
+\[
+ F_R(t,y)=\sum_{j\in\mathbb Z} V((j+t)y/R)-(R/y)I_V .
+\]
+It is periodic of period one in $t$, of mean zero. Poisson summation, with the usual Fourier convention, gives
+\[
+ F_R(t,y)=(R/y)\sum_{h\ne0}\widehat V(hR/y)e(ht).
+\] On the compact $y$-interval above it and all its fixed-order derivatives in $(t,y)$ are uniformly bounded for $R\ge1$, by rapid decay of $\widehat V$ and its derivatives. Choose a fixed nonnegative smooth $w$ supported in $(1,3)$ with $\sum_j w(j+t)=1$; a bump positive on a closed interval longer than one can be normalized by its positive periodic sum. Then
+\[
+ \Phi_{R,y}(s)=w(s/y)F_R(s/y,y)
+\]
+is supported in a fixed compact subinterval of $(1,4)$, has integral zero, and has uniformly bounded fixed-order derivatives, also in $y$. For a modulus $m=yQ$ and a root $a\bmod m$, summation of this function over that progression, scaled by $Q$, gives exactly $F_R(a/m,y)$. Thus its root sum is the discrepancy in \eqref{eq:centralmark}, including the subtracted density term.
+
+To remove the dependence of the input test on the varying $y$, subdivide each of the current factor subintervals into relative intervals of length at most $X^{-\tau}$ for a sufficiently small fixed $\tau>0$, and freeze $y$ in each product rectangle. There are $O(X^{2\tau})$ rectangles, and replacing $\Phi_{R,y}$ by $\Phi_{R,y_*}$ incurs $O(X^{-\tau})$ per root by uniform differentiability; each root has only boundedly many representatives on the test support. The total freezing error is $O(X^{-\tau}Q^{1+o(1)})$. The frozen test still has integral zero. It is a uniformly smooth signed test to which the source theorem applies after adding and subtracting a fixed nonnegative smooth bump. The power-saving constants are uniform on this derivative-bounded family, as in the derivative bounds of its Notation 6.2. Choose $\tau$ small enough to absorb the $O(X^{2\tau})$ subdivisions in the fixed spectral power saving. This proves the claim for these bands too. Summing $O(L)$ dyads for $d$, and reducing $c$ to absorb logarithmic and divisor-bound losses, proves \eqref{eq:centralmark}. The margins also accommodate $O(1/L)$ changes in exponents. All tests are at fixed shift $1$.
+\end{proof}
+
+\subsection{A stronger upper bound for the entire central triple sector}
+\begin{theorem}[Weighted central triple bound]\label{thm:centraltriple}
+For fixed $2/5<\lambda\le1/2$, let $T^{\rm all}_\lambda(X)$ count squarefree values $g(n)$ on $X<n\le2X$ having exactly three prime factors, all at least $X^\lambda$. Then
+\begin{equation}\label{eq:centralC}
+ T^{\rm all}_\lambda(X)\le (C(\lambda)+o(1))\frac{\mathfrak S_g X}{L},\qquad
+ C(\lambda)=\frac{2}{3b-2}\int_\lambda^b\frac{b-u}{u d_*(u)}\,du.
+\end{equation}
+In particular
+\begin{equation}\label{eq:centralnumeric}
+ T_{\rm cent}(X)\le (0.945544+o(1))\frac{\mathfrak S_g X}{L}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Use the classical weighted-sieve idea of covering each three-factor value by a nonnegative weight on its individual prime divisors (compare Richert weights and the quadratic almost-prime method \cite{IwaP2,FI}). Put
+\[
+ w_b(u)=\frac{(b-u)_+}{3b-2}.
+\]
+For any of the three-factor inputs, $\sum_{p\mid g(n)}\log p/L=\log g(n)/L=2+O(1/L)$, and so
+\begin{equation}\label{eq:covertriple}
+ \sum_{p\mid g(n)} w_b(\log p/L)\ge 1-O(1/L).
+\end{equation}
+This pointwise bound holds regardless of the relative factor sizes; factors beyond $X^b$ receive zero weight.
+
+Take a fixed nonnegative smooth majorant $V$ of the dyadic input indicator with support as in Lemma \ref{lem:centrallevel} and $1\le I_V\le1+\zeta$ for any prescribed fixed $\zeta>0$. In a band $p\asymp A=X^u$ restricted to $X^\lambda\le p\le X^b$, use the level $D_1=X^{d_*(u)-\xi}$. Let $z=\min(X^\lambda/2,D_1^{1/(1+\nu)})$ with $0<\nu<1/4$ fixed. Then $p>z$, $z$ is at least a fixed power of $X$, and $1+\nu\le \log D_1/\log z\le3$ for large $X$. Use upper linear sieve weights on the condition $P^-(g(n)/p)>z$. Their coefficients are bounded, squarefree-supported up to $D_1$ on products of primes at most $z$. The same weights apply to the whole marked band because the local density for the modulus $d$ is $\rho_g(d)/d$, independent of $p$: $p$ is coprime to each such $d$ and $\rho_g(pd)=\rho_g(p)\rho_g(d)$. In particular the sieve tests divisibility of the actual quotient, not of an independent cofactor. Lemma \ref{lem:centrallevel} estimates the summed error even with the genuine prime weights $w_b(\log p/L)$ retained (normalize these by a fixed constant if necessary).
+
+The upper linear sieve \cite[Chapter 12]{FI}, with $F(s)=2e^\gamma/s$ in this range, together with $\prod_{\ell\le z}(1-\rho_g(\ell)/\ell)\sim e^{-\gamma}\mathfrak S_g/\log z$, gives the band upper bound
+\[
+ (2+o(1))\frac{\mathfrak S_g XI_V}{L(d_*(u)-\xi)}
+ \sum_{p\ \mathrm{in\ band}}w_b(\log p/L)\frac{\rho_g(p)}p+O(X^{1-c}).
+\]
+All actual three-prime inputs covered by \eqref{eq:covertriple} survive this sieve. The asymptotic sieve bound is uniform since $z$ is at least a fixed power, the sieve parameter stays in a fixed compact subinterval of $(1,3]$, and the density is fixed. Sum over $O(L)$ disjoint prime bands; the power error is $o(X/L)$. The continuous function $d_*(u)$ changes by $O(1/L)$ within a band. By the prime number theorem in the class $1\pmod4$, the measure assigning mass $\rho_g(p)/p$ at $\log p/L$ converges on the fixed interval $[\lambda,b]$ to $du/u$. Thus the normalized limsup of the triple count is at most
+\[
+ 2(1+\zeta)\int_\lambda^b\frac{w_b(u)}{u(d_*(u)-\xi)}\,du.
+\]
+The limits $\zeta,\xi\downarrow0$ are taken after $X\to\infty$, so there is no claim of a spectral saving uniform in vanishing margins. This proves \eqref{eq:centralC}.
+
+For $\lambda=1/2$, the exact constant is
+\[
+ C(1/2)=\frac{2}{3b-2}\left(\int_{1/2}^{u_0}\frac{b-u}{u(1-u)}du+
+ \int_{u_0}^b\frac{121(b-u)}{u(64-39u)}du\right).
+\]
+Antiderivatives for these integrands are $b\log u+(1-b)\log(1-u)$ and
+$121[(b/64)\log u+(1-39b/64)\log(64-39u)/39]$, respectively. Substitution gives $0.94554382358146\ldots$. For a rational verification of the strict rounded bound in \eqref{eq:centralnumeric}, express each logarithmic difference as $\log r$ for the corresponding ratio of rational endpoints, use $2\sum_{j=0}^{10}t^{2j+1}/(2j+1)$ with $t=(r-1)/(r+1)$, and bound the absolute remainder by $2|t|^{23}/(23(1-t^2))$. This gives $0.9455438<C(1/2)<0.945544$. The coefficient is about $31.8\%$ below $2\log2$. Without the spectral branch, the same choice of $b$ yields $0.965982066\ldots$; the rest of the improvement is due to the pointwise weighted cover. No optimality or historical priority is asserted.
+\end{proof}
+
+In particular \eqref{eq:centralmark} allows a marked prime of size $X^{4/5}$ together with a squarefree sieve factor of size nearly $X^{(64-39(4/5))/121}=X^{164/605}$, so the product exponent can exceed 1 by a fixed amount. This is a central-sector application, since a factor of such size is compatible with the two other primes both above $X^{1/2}$. At the exactly balanced prime exponent $2/3$ the elementary branch still dominates. The theorem does not retain a second balanced prime as a spectral coefficient, nor does it imply a two-band $O(X/L^3)$ estimate at the center. It is an improved upper bound after summing over the factor ranges, including the central triangle itself.
+
+\subsection{Fixed-family consequence of the weighted cover}
+The pointwise covering principle also applies to all the fixed admissible families of Section 1, without the quadratic spectral gain. For fixed integer $r>D=\deg F$, and fixed $1/3\le\lambda<b_1<1$ with $rb_1>D$, let $E_{r,\lambda}$ count squarefree values $F(n)$ having at least $r$ distinct prime factors, all at least $X^\lambda$, on the same dyadic interval. Then the classical Selberg upper sieve gives the explicit estimate
+\begin{equation}\label{eq:familycover}
+ E_{r,\lambda}\le(2^k k! k\Sg+o(1))\frac{X}{L^k}
+ \int_\lambda^{b_1}\frac{b_1-u}{(rb_1-D)u(1-u)^k}\,du.
+\end{equation}
+Indeed the sum over the actual prime factors of $(b_1-u)_+/(rb_1-D)$ is at least $1-O_F(1/L)$, since $\log F(n)=DL+O_F(1)$. In a marked-prime band $p\asymp X^u$ take the Selberg square weight of radius $R_1=X^{(1-u-\xi)/2}$, with a fixed sufficiently small $\xi>0$; this is below $X^\lambda$ and hence below all marked primes. The congruence main term for each pair of sieve divisors is multiplicative by coprimality with $p$. The elementary discrepancy summed over all such pairs and marked primes is $O_F(X^{u}R_1^2 X^{o(1)})=O_F(X^{1-\xi+o(1)})$, using bounded Selberg coefficients and the squarefree root-count bound. The main quadratic form is $1/G(R_1)$, with $G(R_1)=\sum_{d\le R_1}\mu^2(d)\prod_{\ell\mid d}\rho(\ell)/(\ell-\rho(\ell))$. The usual Selberg normalization satisfies
+\[
+ G(R_1)\sim\frac{(\log R_1)^k}{k!\Sg}.
+\]
+For clarity, the Dirichlet series of its summand at exponent $s$ factors as $H(s)\prod_i\zeta_{K_i}(1+s)$ with absolute convergence of the residual coefficients with a power margin; the good-prime linear terms cancel as in Lemma \ref{lem:roots}. Each ideal-count harmonic sum is $\kappa_i\log t+O_F(1)$ by partial summation. Repeated convolution on the product cutoff gives $(\prod_i\kappa_i)(\log t)^k/k!+O_F((1+\log t)^{k-1})$, and the residual factor gives $H(0)\prod_i\kappa_i=1/\Sg$ by the same Euler-factor and fixed-field Mertens comparison. This proves the normalization. Sum the band upper bounds and apply the fixed-root prime harmonic density $k\,du/u$, following from the prime ideal theorem for the $k$ fixed fields, then take $\xi\downarrow0$ after the limsup. This proves \eqref{eq:familycover}. It is a classical weighted-sieve application with explicit fixed-family constants; it controls an overfactored rough stratum, not the signs of the full remainder. No squarefree-values asymptotic for general polynomials has been assumed.
+
+\subsection{Full error budget for the rough signed mean}
+Let $\lambda\in(2/5,1/2)$ be fixed. For the rough squarefree inputs of \eqref{eq:roughtriple} denote their number by $R_\lambda$, the number of semiprimes by $S_2$, the number of triples with one prime at least $\sqrt{g(n)}$ by $U_3$, and the number of four-factor values by $S_4$. For sufficiently large $X$ there are at most four factors. Decompose the bad triples $T_\lambda=T_c+T_o$ according as their minimum prime is at least $X^{1/2}$ or below it. The earlier exact half-divisor calculation gives
+\begin{align}
+ P_X-2T_\lambda&=R_\lambda-S_2-U_3-S_4-3T_c-3T_o,\\
+ M_{\lambda,\delta}&=2L(R_\lambda-S_2-U_3-S_4-3T_c-3T_o)
+ +O_\lambda((\delta+L^{-1})X),\label{eq:centralbudget}
+\end{align}
+where $M_{\lambda,\delta}$ is the rough signed mean for the tailored detector. Its error is the uniform transition-band allowance already proved via Theorem \ref{thm:roughdet}; prime-power inputs are not included in $R_\lambda$. In the quadratic, removing nonsquarefree rough inputs costs $o(X/L)$ as in the rough squarefree estimate of Section 14.
+
+Every input counted by $U_3$, $S_4$, or $T_o$ has a prime in $[X^\lambda,\sqrt{2X+1}]$. Indeed in $U_3$ the product of the two smaller primes is at most $\sqrt{g(n)}\le2X+1$; in $S_4$ the smallest prime is at most $g(n)^{1/4}\le\sqrt{2X+1}$. The elementary marked-prime upper sieve of Section 14, applied to the union of these three disjoint classes (not separately overcounting them), gives
+\begin{equation}\label{eq:outerbudget}
+ U_3+S_4+T_o\le(h(\lambda)+o(1))\frac{\mathfrak S_g X}{L},\qquad
+ h(\lambda)=2\log\frac{1-\lambda}{\lambda}.
+\end{equation}
+Thus $U_3+S_4+3T_o\le(3h(\lambda)+o(1))\mathfrak S_g X/L$. This allowance tends to zero with $1/2-\lambda$; in contrast $T_c$ has the fixed upper coefficient in Theorem \ref{thm:centraltriple}. If one proves $R_\lambda-S_2\ge(a+o(1))\mathfrak S_g X/L$ and $T_c\le(b_c+o(1))\mathfrak S_g X/L$ with a strict gap $a-3h(\lambda)-3b_c>0$, the error in \eqref{eq:centralbudget} can be absorbed by choosing a sufficiently small \emph{fixed} transition width $\delta$, since its constant $C_\lambda$ is independent of $\delta$. More explicitly a sufficient budget for $M_{\lambda,\delta}$ to exceed its own transition error by $\eta X$ is
+\begin{equation}\label{eq:marginbudget}
+ 2\mathfrak S_g(a-3h(\lambda)-3b_c)>2C_\lambda\delta+\eta,
+ \qquad \eta>0.
+\end{equation}
+For $\lambda=0.49$ and the current central bound this would require $a>3.0766634\ldots$ even before the transition allowance. The ordinary lower rough sieve supplies only $R_\lambda\ge(h(\lambda)+o(1))\mathfrak S_g X/L$, not a lower bound for $R_\lambda-S_2$; it is inadequate even if the semiprimes and all other outer losses were zero. In the whole range $2/5<\lambda<1/2$ the coefficient $h(\lambda)$ is at most $0.810931$, whereas $3C(1/2)>2.836631$. The central improvement therefore does not make this combination of upper and lower sieves positive. Even the conjectural prime coefficient $1/2$ would only permit a total bad-triple upper coefficient strictly below $1/4$ in the original expression $2L(P_X-2T_\lambda)$ before transition losses; that prime coefficient itself has not been proved.
+
+For scale-sensitive comparison, order the three primes and consider disjoint multiplicative dyads for the two smaller ones. In the central region there are at most $L^2/(4(\log 2)^2)+O(L)$ such pairs, because every prime lies in $[X^{1/2},(4X^2+1)/X]$. If a future genuine triple asymptotic has a uniform absolute error at most $e X/L^3$ in each band (with exact sector cuts), its aggregate count error is at most $(e/(4(\log 2)^2)+o(1))X/L$. This costs at most $(e/(\log 2)^2+o(1))X$ in the original signed mean at fixed prime count, or $(3e/(2(\log 2)^2)+o(1))X$ in the count budget \eqref{eq:centralbudget}. Uniform $o(X/L^3)$ per band is sufficient for $o(X)$ signed error. A single balanced-band estimate, or a saving for one marked prime with a small sieve factor, does not justify summation of a three-prime asymptotic over the full central region.
+
+The specific unproved dispersion input is the prime-supported off-diagonal correlation leading to \eqref{eq:centralvariance} (or a substitute that estimates the actual triple sector with comparable quantitative accuracy). A positive lower estimate for the rough signed mean is still needed as well; bounding central triples alone does not supply one. The general-family weighted cover \eqref{eq:familycover} supplies some quantitative control on overfactored values, but not the signed large-LCM remainder in Corollary \ref{cor:remainder}. In particular no part of this section proves infinitude of prime values of $n^2+1$ or the fixed-family Bateman--Horn conjecture. The new central estimate is a weighted-sieve consequence of published spectral information and a uniform test-function reduction, not a new spectral theorem or a claim of priority. All claims here have undergone internal construction and disproof checks, not independent peer review.
+
 \section{Relationship to prior work and adversarial checks}
 The Golomb-calculus approach of Hindry--Rivoal \cite{HR} derives signed series and the singular-series constant, and identifies an unproved interchange needed for the prime-value asymptotic. We use classical reciprocal-zeta cancellation as in their treatment, not a new proof of that cancellation. The finite result here is a common-LCM truncation of the product of the individual von Mangoldt divisor expansions, with explicit progression error and a multivariate signed hyperbolic cutoff. Bad-prime shared divisors are included by inclusion-exclusion. The unknown large-LCM sum is not evaluated by the signed-series calculation. For a single polynomial the underlying one-variable evaluation is classical in spirit; no assertion of historical novelty for it is made. We have not found an exact matching general common-LCM formulation in the sources examined, but the literature check is not exhaustive.
 
@@ -971,6 +1120,8 @@ Theorem \ref{thm:forcedroot} and Theorem \ref{thm:rootsieve} strengthen the abso
 
 \paragraph{Joint-sector checkpoint.}
 Theorem \ref{thm:jointmarked} and Corollary \ref{cor:threeband} give a further constructive fixed-shift estimate above total product level $X$. Both cofactor divisibility variables have been retained, including their overlap. The first genuine missing step in the root-first computation is the prime-sensitive estimate of the nonzero frequencies in \eqref{eq:rootfirst} (with the third prime restriction), or a substitute covering the region with all three primes above $X^{1/2}$. The new upper-sieve bound neither controls the full negative triple sector with a sufficiently small constant nor evaluates the positive rough signed mean in \eqref{eq:roughtriple}. The general-family signed remainder remains open.\par
+\paragraph{Central-sector checkpoint.}
+Lemma \ref{lem:centrallevel} and Theorem \ref{thm:centraltriple} keep one actual prime coefficient and give a stronger central three-factor upper bound with fixed shift. The exact affine off-diagonal identity in Section \ref{sec:central} retains the other two prime-norm coefficients, but its needed variance estimate \eqref{eq:centralvariance} is not proved. The budget \eqref{eq:marginbudget} includes all the outer three- and four-factor ranges and the transition error; the available rough lower sieve and new upper bound do not provide a positive margin. The fixed-family bound \eqref{eq:familycover} does not evaluate the general signed large-LCM remainder. No claim of a solution is made.
 \paragraph{AI disclosure.}
 The proof development, adversarial checks, literature comparison and manuscript writing used substantial assistance from OpenAI ChatGPT (GPT-6.2) in regular Chat. The title-page email addresses are the only contact byline. The results were internally checked, not independently peer reviewed or formally verified. Classical analytic number theory theorems are cited rather than claimed as new. This private draft makes no priority claim and has not been submitted or posted externally.
 
