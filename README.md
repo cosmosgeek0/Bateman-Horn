@@ -2,9 +2,9 @@
 
 ## A signed divisor expansion for fixed families
 
-[Read the paper (PDF, 45 pages)](bateman-horn-signed-divisors-endpoint.pdf) · [LaTeX source](bateman-horn-signed-divisors-endpoint.tex)
+[Read the paper (PDF, 53 pages)](bateman-horn-signed-divisors-endpoint.pdf) · [LaTeX source](bateman-horn-signed-divisors-endpoint.tex)
 
-The paper controls a signed divisor expansion below a least-common-multiple cutoff. For the quadratic problem it gives a central three-prime upper estimate and an explicit accounting of the error terms. A positive lower bound for the signed remainder remains open.
+For rough squarefree values of the quadratic polynomial, one signed half-divisor mean cancels contributions with an odd number of prime factors greater than one. Semiprimes and some higher even-factor terms can still contribute. Controlling them is necessary for this route to a prime lower bound.
 
 ## Quotient transforms of fixed polynomial values
 
