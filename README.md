@@ -2,9 +2,9 @@
 
 ## A signed divisor expansion for fixed families
 
-[Read the paper (PDF, 60 pages)](bateman-horn-signed-divisors-endpoint.pdf) · [LaTeX source](bateman-horn-signed-divisors-endpoint.tex)
+[Read the paper (PDF, 66 pages)](bateman-horn-signed-divisors-endpoint.pdf) · [LaTeX source](bateman-horn-signed-divisors-endpoint.tex)
 
-For rough squarefree quadratic values, one signed divisor mean cancels the odd composite terms. The paper computes one sector of the mixed moment and its permutation orbits. The complementary sector could still cancel the gain. A prime lower bound remains open.
+**Correction to Section 18.** The continuous part of the signed Dickman measure has mass −1. Including the atom at zero gives total mass zero. This leaves the first moment and the leading term of the crossing calculation unchanged. The paper evaluates further terms in the opposite crossing orbits. The remaining terms still prevent a prime lower bound.
 
 ## Quotient transforms of fixed polynomial values
 
