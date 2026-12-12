@@ -10,13 +10,14 @@
 \newcommand{\one}{\mathbf 1}
 \newcommand{\lcm}{\operatorname{lcm}}
 \newcommand{\ee}{\mathrm e}
-\title{A signed divisor truncation for fixed polynomial prime tuples\thanks{Private research draft for MathDB problem 406223. No solution of Bateman--Horn or priority claim is made.}\\[3pt]\large with complementary-factor estimates and obstructions}
+\setlength{\emergencystretch}{2em}
+\title{A signed divisor truncation for fixed polynomial prime tuples\thanks{Private research draft for MathDB problem 406223. No solution of Bateman--Horn or priority claim is made.}\\[3pt]\large with complementary-factor estimates and signed arithmetic pruning}
 \author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
 \date{12 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-For every fixed admissible family of distinct irreducible integral polynomials we evaluate the finite signed divisor expansion of the product of von Mangoldt functions, restricted to divisor tuples of least common multiple at most $X/(\log X)^{2k+2}$. It equals the Bateman--Horn singular series times the input length, with error $O_F(X/(\log X)^3)$. The remaining signed large-LCM sum, expressed using exact complementary factors, is equivalent to the missing weighted prime-value asymptotic. Independently, for a fixed irreducible quadratic, and more generally for polynomial products of total degree at least three, we exhibit a signed discrepancy of main-term size in a balanced-modulus bilinear congruence sum even when the inner coefficient is the genuine prime indicator. The outer coefficient is a bounded support indicator. The latter result excludes an unrestricted coefficient extension of a local-density estimate at that endpoint; it does not exclude a structured M\"obius-specific estimate. In the integrated revision we also prune the extreme prime-factor region of the actual signed remainder with a uniform $O_F(X(\varepsilon+1/\log X))$ bound (and identify the full unbalanced quadratic contribution with a weighted semiprime count), prove divisor--cofactor $\ell^1$ and $\ell^2$ almost-isometries including a genuine M\"obius coefficient, and give small separators in the fixed-height balanced Gaussian determinant graph. The latter are precise limitations on unrestricted bilinear and raw graph expansion routes. None of the results proves prime infinitude for $n^2+1$.
+For every fixed admissible family of distinct irreducible integral polynomials we evaluate the finite signed divisor expansion of the product of von Mangoldt functions, restricted to divisor tuples of least common multiple at most $X/(\log X)^{2k+2}$. It equals the Bateman--Horn singular series times the input length, with error $O_F(X/(\log X)^3)$. The remaining signed large-LCM sum, expressed using exact complementary factors, is equivalent to the missing weighted prime-value asymptotic. Independently, for a fixed irreducible quadratic, and more generally for polynomial products of total degree at least three, we exhibit a signed discrepancy of main-term size in a balanced-modulus bilinear congruence sum even when the inner coefficient is the genuine prime indicator. The outer coefficient is a bounded support indicator. The latter result excludes an unrestricted coefficient extension of a local-density estimate at that endpoint; it does not exclude a structured M\"obius-specific estimate. In the integrated revision we also prune the extreme prime-factor region of the actual signed remainder with a uniform $O_F(X(\varepsilon+1/\log X))$ bound (and identify the full unbalanced quadratic contribution with a weighted semiprime count), prove divisor--cofactor $\ell^1$ and $\ell^2$ almost-isometries including a genuine M\"obius coefficient, and give small separators in the fixed-height balanced Gaussian determinant graph. The latter are precise limitations on unrestricted bilinear and raw graph expansion routes. This version also proves signed cancellation on a factorable large-divisor sector above $X^{1.18}$, sharp signed filtering of nonsquarefree values in degrees at most two, a smooth signed main term with uniform absolute small-factor pruning in all degrees, and a two-dimensional upper sieve for actual complementary Gaussian norms. The last estimate permits suppressing the entire genuine semiprime contribution to a suitably chosen signed detector while keeping its singular-series mean. A further lower-bound reduction retains only a rough squarefree signed sum. None of these results proves prime infinitude for $n^2+1$.
 \end{abstract}
 
 \section{Statements and scope}
@@ -413,6 +414,264 @@ A different attempt was to eliminate explicit full-value parity by multiplying t
 
 Iwaniec's quadratic almost-prime theorem \cite{IwaP2} supplies values with at most two prime factors counted with multiplicity; replacing its parity-insensitive lower bound by a prime lower bound still requires a sign estimate on that selected thin set. For instance Pell solutions $n^2+1=2v^2$ have negative Liouville sign but, for $v>1$, are not primes. Unrestricted sign changes on quadratic values do not certify negative sign among the selected almost primes. Gaussian angular estimates such as Huang--Liu--Rudnick \cite[Introduction]{HLR} also do not isolate the single imaginary coordinate: for norm scale $X^2$ the line lies at angular scale $X^{-1}$, and the integral height condition is discrete. An angular averaging result at a broader scale cannot be substituted. The large-prime-factor route has the same missing distinction: even a factor $p>X^{1+\delta}$ allows a growing complementary factor. Section \ref{sec:extreme} evaluates the signed contribution when that complement is small, but does not force it to equal one. These independent tests supply no positive fixed margin for the entire remainder.
 
+\section{Signed cancellation on a factorable large-divisor sector}\label{sec:factorablesigned}
+The following result is for the actual remainder for $g(n)=n^2+1$, with a fixed smooth input weight. Put $\vartheta=7/64$ and
+\[
+ \sigma(u)=\max\left\{\frac{2-(1+2\vartheta)u}{3-4\vartheta},
+ \frac{(2-u)(1-2\vartheta)}{3-2\vartheta}\right\}.
+\]
+For squarefree $d$ define $s_y(d)=\prod_{p\mid d,\ p\le y}p$ and $r_y(d)=d/s_y(d)$.
+\begin{theorem}[A signed sector above level $X$]\label{thm:sector}
+Fix $0<a<b<1$ and $0<c<e<1$ with $a+c>1$, $b+e<3/2$ and $b<\sigma(b+e)$. Set $y=X^b$. For every fixed nonnegative $V\in C_c^\infty((1,2))$ and every $A>0$,
+\begin{equation}\label{eq:sector}
+ \sum_n V(n/X)\!\sum_{\substack{d\mid g(n),\ \mu^2(d)=1\\X^a<s_y(d)\le X^b\\X^c<r_y(d)\le X^e}}
+ \mu(d)\log\frac{g(n)}d\ll_{a,b,c,e,V,A}X(\log X)^{-A}.
+\end{equation}
+In particular one can take $(a,b,c,e)=(.20,.21,.98,.99)$, with divisors between $X^{1.18}$ and $X^{1.20}$.
+\end{theorem}
+\begin{proof}
+Use the published Proposition 6.4(i) of Pascadi \cite{Pas}, with his Notation 6.2: writing $P=MN=X^u$, $1\le u<3/2$, it estimates the sum over $m\sim M,s\sim N$ of
+\[
+ a_m b_s\left(\sum_{n:ms\mid g(n)}V(n/X)-X\!\int V\,\frac{\rho_g(ms)}{ms}\right)\Psi(ms/P)\log(ms)
+\]
+by $O(X^{1-\delta})$ for divisor-bounded coefficients, with $b_s$ supported on squarefree integers, provided $X^{u-1+\eta}\ll N\ll X^{\sigma(u)-\eta}$ for a sufficiently small fixed $\eta>0$. Here $\Psi$ is a fixed smooth weight supported in $[1,4]$; $V$ satisfies the input-weight hypotheses there. All weights in this application are fixed or uniformly bounded in the stipulated coefficient class.
+
+The unique decomposition $d=sr$ has $s$ squarefree in $(X^a,X^b]$, $r$ squarefree in $(X^c,X^e]$ with all prime divisors greater than $y$. Conversely all such pairs are coprime and have the required decomposition. Thus take the coefficients $\mu(s)$ and $\mu(r)\one_{P^-(r)>y}$. Subdivide both ranges into intervals of multiplicative ratio at most $4/3$ (at most $O((\log X)^2)$ pairs of intervals); if their lower endpoints are $t_s,t_r$, choose $N=3t_s/4,M=3t_r/4$. Both lie strictly inside the dyadic ranges of the proposition and $sr/P$ lies in $[16/9,256/81]$. Choose one $\Psi$ equal to 1 there. The strict inequalities in the statement give a fixed margin in both Type II restrictions, since $r\le X^e$, $s\le X^b$ and $\sigma$ is decreasing. Sharp interval restrictions are allowed in the coefficients. To remove the factor $\log(sr)$, use $1/\log(sr)=\int_0^\infty (sr)^{-t}\,dt$ and apply the same estimate to coefficients multiplied by $(t_s/s)^t,(t_r/r)^t$. These remain bounded by one; integrating the prefactor $(t_st_r)^{-t}$ costs $O(1/\log X)$. The two applications with $V$ and $V(t)\log t$ (nonnegative on its support) treat
+\[
+ \log(g(n)/sr)=2\log X+2\log(n/X)-\log(sr)+O(X^{-2}).
+\]
+The last error is negligible by the divisor bound. The total spectral error has a power saving, absorbing the finitely many logarithmic factors.
+
+In the local main term $\rho_g(sr)=\rho_g(s)\rho_g(r)$, since the factors are coprime. By the one-variable specialization of the signed series in the proof of Corollary \ref{cor:moebiusincidence}, the sums of $\mu(s)\rho_g(s)/s$ and $\mu(s)\rho_g(s)\log s/s$ over the stipulated interval are $O_A((\log X)^{-A})$ for every $A$ (partial summation for the second). The absolute $r$ sums cost at most $O((\log X)^2)$, by Lemma \ref{lem:roots}. This proves \eqref{eq:sector}. In the displayed numerical example $\sigma(1.20)\ge .2247$, so the margins are strict. No shift or polynomial coefficient has been averaged.
+\end{proof}
+The result genuinely estimates a subset of the signed large-divisor sum, rather than only its density discrepancy. It does not assert cancellation for prime $d$ or for all nonfactorable $d$. It concerns a fixed smooth input weight, not a uniform sharp interval estimate. In particular it does not estimate the whole semiprime remainder in \eqref{eq:semiprime}.
+
+\section{Square-divisor filtering of the sharp signed expansion}\label{sec:squarefilter}
+The next estimate removes small square-divisor conditions without assuming cancellation of the polynomial M\"obius function. The cutoff is deliberately a fixed power away from $X$.
+\begin{theorem}[Forced square divisors]\label{thm:squarefilter}
+Fix $0<\theta_1\le\theta_2<1$ and $0<\alpha<\min(\theta_1,1-\theta_2)$, let $X^{\theta_1}\le Z\le X^{\theta_2}$, and put $Q=X^\alpha$. With $L_{F,n}(X;Z)$ as in \eqref{eq:L}, for all fixed $A>0$,
+\begin{equation}\label{eq:forcedsquare}
+ \sum_{\substack{2\le q\le Q\\\mu^2(q)=1}}
+ \left|\sum_{\substack{X<n\le2X\\q^2\mid F(n)}}L_{F,n}(X;Z)\right|
+ \ll_{F,\theta_1,\theta_2,\alpha,A} X(\log X)^{-A}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $a$ be a root of $F$ modulo $q^2$ and for $p\mid q$ let $I_p=\{i:f_i(a)\equiv0\pmod p\}$, a nonempty set. In the CRT calculation of Section 3 the allowed memberships at $p\mid q$ are now $J_p\subseteq I_p$, including the empty set. For the divisor tuple let $M_0=\lcm(d'_i)$, and $b=(M_0,q)$. The modulus of a simultaneous progression is $q^2M_0/b$. Summing the progression errors for fixed $q$ over all roots $a$ and tuples costs at most
+\[
+ \ll_F \rho(q^2)(\log X)^k\sum_{b\mid q}(2^k-1)^{\omega(b)}\frac{Z}{b}(\log X)^{k-1}.
+\]
+Here the outside-$q$ roots are counted by Lemma \ref{lem:roots}, including the finitely many bad primes as in \eqref{eq:aperr}. For squarefree $q$, $\rho(q^2)\ll_F D^{\omega(q)}$ by simple roots at good primes and the finite remaining factors. The sum of the errors for $q\le Q$ is $ZQX^{o(1)}$, hence has a fixed power saving by the stipulated strict margin.
+
+For the main integrand first hold fixed the memberships at primes dividing $q$ and at the bad primes not dividing $q$. Let $b_i'$ be the corresponding squarefree divisors, $B_0=\lcm(b_i')\le C_F q$. Factor out the density $1/q^2$ for the fixed class $a$. The local coefficients for $p\mid q$ are just $(-1)^{|J_p|}$, including 1 for the empty membership. The other bad-prime coefficients are as in Section 3. At good primes outside $q$, replace $H_g$ in \eqref{eq:multivar} by
+\[
+ H_q(\mathbf u)=H_g(\mathbf u)\prod_{\substack{p\mid q\\p\notin\mathcal B}}
+ \left(1-\sum_i\rho_{f_i}(p)p^{-1-u_i}\right)^{-1}.
+\]
+There is a fixed sufficiently small $0<\tau<1/2$ for which $\rho(p)p^{-1+\tau}<1$ at all good primes: this follows from admissibility for finitely many small primes and the bound $D$ for large primes. The absolute coefficient norm of $H_q$ at $\Re u_i=-\tau$ is $\ll_F C_F^{\omega(q)}=X^{o(1)}$; at $\Re u_i=0$ it is $\ll_F(\log X)^k$, by \eqref{eq:Habs} and the singular-series/Mertens bound. In the convolution, the tail $\prod v_i>\sqrt{Z/B_0}$ is therefore power-saving, uniformly for $q\le Q$. On the complement $\log(Z/(B_0\prod v_i))\gg\log X$. The hyperbola-to-rectangle argument of \eqref{eq:hyperbola} and Lemma \ref{lem:mobius} gives the signed main integrand $H_q(\mathbf0)/\prod_i\kappa_i$, plus $O_A((\log X)^{-A})$, uniformly in these memberships. In absorbing log powers the exponent $A$ in the lemma can be increased arbitrarily. The main value is independent of the $b_i'$ and the memberships $J_p$ at $p\mid q$. Its sum over those memberships vanishes because $\sum_{J\subseteq I_p}(-1)^{|J|}=0$ for every such prime. There is at least one such prime since $q>1$. The remaining errors, after integration and summing memberships and root classes, are bounded by $X(\log X)^{-A}$ times a constant times
+\[
+ \sum_{q\ {
+m squarefree}}\frac{\rho(q^2)2^{k\omega(q)}}{q^2}<\infty.
+\]
+The Euler product converges since $D,k$ are fixed. This proves \eqref{eq:forcedsquare}.
+\end{proof}
+\begin{corollary}[Nonsquarefree values for degrees at most two]\label{cor:squarefilter}
+If all $d_i\le2$, and $X^{\theta_1}\le Z\le X^{\theta_2}$ as above, then for every fixed $A>0$,
+\[
+ \sum_{\substack{X<n\le2X\\F(n)\ {\rm nonsquarefree}}}L_{F,n}(X;Z),\qquad
+ \sum_{\substack{X<n\le2X\\F(n)\ {\rm nonsquarefree}}}R_{F,n}(X;Z)
+ \ \ll_{F,\theta_1,\theta_2,A}X(\log X)^{-A}.
+\]
+These are signed estimates, not estimates of the corresponding absolute masses.
+\end{corollary}
+\begin{proof}
+We prove a power-saving bound for inputs admitting any $q>Q$ with $q^2\mid F(n)$. It suffices here to consider squarefree $q$. Pairwise resultants bound $\gcd(f_i(n),f_j(n))$ by fixed nonzero integers. Thus outside a fixed finite set of primes, each prime $p\mid q$ divides at most one coordinate and that coordinate is divisible by $p^2$. Remove the finitely many exceptional primes from $q$, losing at most a fixed factor. Some coordinate then has a squarefree divisor $v\gg_F Q^{1/k}$ with $v^2\mid f_i(n)$. For a linear coordinate the root progression bound for $Q'\ll v\ll\sqrt X$, where $Q'\asymp_F Q^{1/k}$, gives $O_F(X(Q')^{-1+o(1)}+X^{1/2+o(1)})$. For a quadratic it gives $O_F(X(Q')^{-1+o(1)}+X^{2/3+o(1)})$ up to $v=X^{2/3}$, using bounded prime-power root counts (at a fixed bad prime, bounded by the fixed discriminant). For larger $v$ put $m=f_i(n)/v^2\ll_F X^{2/3}$. If $f_i(t)=At^2+Bt+C$, then
+\[
+ (2An+B)^2-4Am v^2=B^2-4AC=\Delta\ne0.
+\]
+If $Am$ is a square, factoring the difference of squares gives $O_\Delta(1)$ solutions for each $m$. Otherwise $2An+B+2v\sqrt{Am}$ is an algebraic integer of norm $\Delta$ in a real quadratic field. The number of integral ideals of norm $|\Delta|$ is bounded in terms of $\Delta$ alone, uniformly over quadratic fields. Generators of each such ideal differ by units; among positive generators of a specified norm the ratios are positive norm-one units. Any such unit greater than 1 is bounded below by an absolute constant greater than 1 (its trace is an integer at least 3). The generator and its conjugate are bounded above in absolute value by $O_F(X)$, so the positive generator is also at least $\gg_F X^{-1}$; there are $O_F(\log X)$ possibilities per ideal. This bounds the number of pairs $(n,v)$ per $m$, including when $Am$ has square factors, since the representation with the specified $m$ is injective. The total is $O_F(X^{2/3}\log X)$. All bounds give $O_F(X^{1-\delta})$ for some fixed $\delta>0$ after choosing $\alpha$ as in the theorem.
+
+Use $\mu^2(F(n))=\sum_{q^2\mid F(n)}\mu(q)$. The tail just bounded contributes a power saving even after multiplication by the divisor bound $X^{o(1)}$ for the number of terms and for $|L_{F,n}|$. The $q=1$ term is the full signed sum, and the terms $2\le q\le Q$ are bounded by \eqref{eq:forcedsquare}. This gives the first assertion. For the true prime-weight product on nonsquarefree inputs, either some coordinate is a proper prime power, or two prime coordinates share a prime (impossible for all sufficiently large $X$ by the resultants). Section 4 bounds the proper powers by a power saving. Subtract the first assertion to obtain the second.
+\end{proof}
+The forced-square theorem is valid in all degrees, but the unconditional tail argument here is restricted to degrees at most two; we do not claim an unrestricted squarefree-values theorem or uniformity at the cutoff $X/(\log X)^{2k+2}$.
+
+\section{A smooth signed detector and absolute pruning of small primes}\label{sec:smoothdetector}
+We now change the divisor cutoff. In particular the next remainder is not the sharp large-LCM remainder. Put $L=\log X$. Fix real smooth compactly supported functions $W_i$ on $\mathbb R$ equal to 1 in a neighborhood of 0, with $W_i(t)=0$ for $t\ge\theta_i>0$ and $\sum_i\theta_i<1$. Define
+\begin{equation}\label{eq:smoothL}
+ \mathcal L_n=\prod_i\left[\sum_{d\mid f_i(n)}\mu(d)\log(f_i(n)/d)W_i(\log d/L)\right],\qquad
+ \mathcal R_n=\prod_i\Lambda(f_i(n))-\mathcal L_n.
+\end{equation}
+For simultaneous prime values $\mathcal L_n=\prod_i\log f_i(n)$ for all sufficiently large $X$.
+\begin{theorem}[Smooth main term and small-factor absolute mass]\label{thm:smooth}
+For every fixed admissible family as in Section 1 and fixed weights above, and each $A>0$,
+\begin{equation}\label{eq:smoothmain}
+ \sum_{X<n\le2X}\mathcal L_n=\Sg X+O_{F,W,A}(X L^{-A}),\qquad
+ \sum_{X<n\le2X}|\mathcal L_n|\ll_{F,W} X.
+\end{equation}
+For $j\ge1$ a fixed integer, put $\omega_{\varepsilon}(N)=\#\{p:p\mid N,\ p\le X^\varepsilon\}$. Uniformly for $0<\varepsilon\le1$,
+\begin{equation}\label{eq:smallabsmass}
+ \sum_{\substack{X<n\le2X\\\omega_\varepsilon(F(n))\ge j}}|\mathcal L_n|
+ \ll_{F,W,j}\varepsilon^j X.
+\end{equation}
+In particular for $\varepsilon\le1/2$ the absolute mass of $\mathcal R_n$ on inputs with any prime factor at most $X^\varepsilon$ is $\ll_{F,W}\varepsilon X+O_F(X^{1-\delta_F})$ for some $\delta_F>0$.
+\end{theorem}
+\begin{proof}
+For the main-term assertion use the CRT argument of Section 3 with the extra product of cutoff factors. The progression errors cost $O_F(X^{\sum\theta_i}L^{2k-1})$, since every LCM is at most $X^{\sum\theta_i}$ and the weights have bounded size. Separate the bad memberships and convolve as in \eqref{eq:multivar}. For fixed small $\mathbf v$ the inner sum is now a product of one-dimensional sums
+\[
+ \sum_{m\ge1}\frac{a_i(m)}m (L_i-\log m)
+ W_i((\log b_i'+\log v_i+\log m)/L),
+ \qquad L_i=\log f_i(t)-\log b_i'-\log v_i.
+\]
+Choose a fixed $\lambda>0$ small enough that each cutoff is identically 1 when its nonnegative argument is at most $3\lambda$. Remove $\prod v_i>X^\lambda$ by \eqref{eq:Habs}, the absolute sums of Lemma \ref{lem:mobius}, and the finite supports. For the remaining $\mathbf v$, the cutoff is 1 for $m\le X^\lambda$ for sufficiently large $X$; on larger $m$ partial summation using the tails in \eqref{eq:S0}--\eqref{eq:S1} and bounded variation of the cutoff gives $O_{F,W,A}(L^{-A})$ relative to the uncut signed sum. Its value is $1/\kappa_i$. These arguments use $|L_i|\ll L$, and all absolute log factors are absorbed by increasing $A$. The bad-prime and auxiliary factor calculation is unchanged. This proves the main term in \eqref{eq:smoothmain}.
+
+For the absolute estimates use Fourier inversion with
+\[
+ \phi_{i,n}(t)=\big(\log f_i(n)/L-t\big)W_i(t),\qquad
+ \widehat\phi_{i,n}(u)=\frac1{2\pi}\int_{\mathbb R}\phi_{i,n}(t)e^{-iut}\,dt.
+\]
+These transforms satisfy uniform bounds $|\widehat\phi_{i,n}(u)|\ll_{F,W,B}(1+|u|)^{-B}$ for every $B>0$. For each factor, exact finite M\"obius factorization gives
+\begin{equation}\label{eq:fourierproduct}
+ \frac1L\sum_{d\mid f_i(n)}\mu(d)\log(f_i(n)/d)W_i(\log d/L)
+ =\int_{\mathbb R}\widehat\phi_{i,n}(u)\prod_{p\mid f_i(n)}(1-e^{iu\log p/L})\,du.
+\end{equation}
+No squarefree-value hypothesis is required. For a vector of frequencies put $U=1+\max_i|u_i|$ and define the strongly multiplicative nonnegative function $h$ by $h(p^a)=\min(2,U\log p/L)$ for $a\ge1$, $h(1)=1$. The product of absolute prime factors in \eqref{eq:fourierproduct} is bounded by $\prod_i h(f_i(n))$.
+
+We use the fixed-family Nair--Tenenbaum estimate \cite{NT,Hen}, in the form of Henriot's Theorem 1, (1.1). For any strongly multiplicative $0\le H(p)\le2$ it yields, uniformly in $H$,
+\begin{equation}\label{eq:NT}
+ \sum_{X<n\le2X}\prod_i H(f_i(n))\ll_F \frac{X}{L^k}
+ \exp\left(\sum_{p\le X}\frac{H(p)\sum_i\rho_{f_i}(p)}p\right).
+\end{equation}
+Indeed the multi-variable function $\prod_i H(n_i)$ belongs to the required class with $A=2$ and a fixed subpower constant: $2^{\sum_i\omega(n_i)}\ll_{F,\delta}(\prod_i n_i)^\delta$ for the small fixed $\delta$ in the theorem. The polynomials are fixed, irreducible and pairwise coprime, with no fixed prime divisor of their product. The theorem bounds the sum by $X\prod_{p\le X}(1-\rho(p)/p)$ times the truncated sum of $\prod_i H(m_i)\rho_{f_i}(m_i)/m_i$ with $\prod m_i\le X$. Enlarge the latter nonnegative sum to the product of local series. Good primes have bounded root counts at every power, giving the stated linear term and a convergent higher-power error; the finitely many bad primes also have bounded root counts at all powers. The first product is $O_F(L^{-k})$. All constants are independent of $U$, $\varepsilon$, and of the chosen functions in this uniform class.
+
+For $h$ the prime sum in \eqref{eq:NT} is $O_F(1+\log U)$: up to $X^{1/U}$ use $U\log p/L$ and $\sum_{p\le t}\log p/p\ll\log t$ for $t\ge2$, and above that point use $h\le2$ and rational Mertens. If $X^{1/U}<2$, the first range is empty and $\log L\ll1+\log U$. Hence \eqref{eq:NT} is $\ll_F X L^{-k}U^{C_F}$.
+
+For the restricted mass with $\omega_\varepsilon\ge j$, when $U\varepsilon\le1$ replace $h(p)$ for $p\le X^\varepsilon$ by $H(p)=\log p/(\varepsilon L)$, and leave $H=h$ at the other primes. This still lies in the same uniform class. At every occurrence of a small prime $h(p)=(U\varepsilon)H(p)$. There are at least $j$ such occurrences among the coordinates, even if exceptional primes divide more than one coordinate. The product of original factors is at most $(U\varepsilon)^j\prod_i H(f_i(n))$. The new part of the prime sum is $O_F(1)$ by the same logarithmically weighted prime bound (or is empty), so \eqref{eq:NT} still gives $\ll_F X L^{-k}U^{C_F}$. For $U\varepsilon>1$ simply use $h$ itself and the upper bound with the extra factor $(U\varepsilon)^j\ge1$. Multiply by the uniform Schwartz envelopes in \eqref{eq:fourierproduct} and integrate over all $k$ frequencies; sufficiently rapid decay absorbs $U^{C_F+j}$. The factor $L^k$ cancels the $L^{-k}$ in \eqref{eq:NT}, proving \eqref{eq:smallabsmass}; the unrestricted case follows from the same calculation with $j=0$.
+
+For $\varepsilon\le1/2$, no simultaneous prime inputs have a prime divisor at most $X^\varepsilon$ for sufficiently large $X$. The true prime-weight product on the excluded inputs is supported on proper prime powers and has a power saving by Section 4 (shrink the exponent to absorb log powers). The triangle inequality proves the last assertion.
+\end{proof}
+For any fixed $W$ one may now take $\varepsilon>0$ small enough to leave a positive main-term mass of the signed detector on $P^-(F(n))>X^\varepsilon$. All small-prime-factor inputs, not merely those having an extreme large prime factor, have been removed at a uniform $O(\varepsilon X)$ cost. The detector need not be nonnegative, and a positive value does not certify a prime tuple. On the rough set the number of distinct prime factors is bounded in terms of $F,\varepsilon$, so the detector has size $O_{F,W,\varepsilon}(L^k)$ and there are $\gg_{F,W,\varepsilon}X/L^k$ inputs with positive detector. This is a lower bound for a signed arithmetic detector, not for primes. The constant in \eqref{eq:smallabsmass} depends on $W$ and its derivatives; one cannot shrink a cutoff transition simultaneously with $\varepsilon$ and retain an unstated uniform constant.
+
+\section{A two-factor upper sieve at the fixed quadratic shift}\label{sec:determinantsieve}
+We return to the determinant equation, this time to obtain a positive arithmetic estimate rather than an obstruction. The argument counts the actual complementary norms with small-prime sieving on both factors. Its only exponential-sum input is the classical Weil bound for ordinary Kloosterman sums \cite[Ch.~11]{IK}.
+\begin{lemma}[Uniform determinant box count]\label{lem:detbox}
+Let $T\ge2$, $H\ge cT$ for a fixed $c>0$, and take intervals $I_a=[c_1T,c_2T]$, $I_b$, $I_c$ of lengths $B\asymp T$, $C\asymp H$, respectively, with fixed implied constants and $0<c_1<c_2$. Count integral matrices $\gamma=\left(\begin{smallmatrix}a&b\\c'&d\end{smallmatrix}\right)$ of determinant 1 with $a\in I_a,b\in I_b,c'\in I_c$; there is no further restriction on $d$. Write $J=\log(c_2/c_1)$ and $T_0=BCJ/\zeta(2)$. For squarefree $h\ge1$ and every $\gamma_0\in\mathrm{SL}_2(\mathbb Z/h\mathbb Z)$, the count with $\gamma\equiv\gamma_0\pmod h$ is
+\begin{equation}\label{eq:detcount}
+ \frac{T_0}{|\mathrm{SL}_2(\mathbb Z/h\mathbb Z)|}
+ +O_\eta\left(h^2 TH\,T^{-1/2+\eta}\right)
+ \qquad(0<\eta<1/2).
+\end{equation}
+The constants may depend on the fixed interval-size constants, but not their translates for $I_b,I_c$.
+\end{lemma}
+\begin{proof}
+For fixed positive $a\equiv a_0\pmod h$, put $h_1=(a,h)$, $h_2=h/h_1$, $A=ah_1$, and $k_a=ad_0-1$, using any representative $d_0$ of the lower-right residue. Here $(A,h_2)=1$ and $(k_a,A)=1$. The determinant condition is $d=(1+bc')/a$. Its residue condition is equivalent to
+\[
+ bc'\equiv k_a\pmod A,\quad b\equiv b_0\pmod{h_1},\quad
+ b\equiv b_0,\ c'\equiv c_0\pmod{h_2}.
+\]
+At primes of $h_1$, $b_0,c_0$ are units and the first two conditions force $c'\equiv c_0\pmod{h_1}$; at primes of $h_2$, $a$ is a unit and the determinant forces $d\equiv d_0$. This also proves the converse. In the following finite Fourier completion let $B(x),C(x)$ count, modulo $A$, the integers of $I_b,I_c$ in the specified progressions modulo $h_2$. Denote their unnormalized Fourier transforms on $\mathbb Z/A\mathbb Z$ by $\widehat B(u),\widehat C(v)$, with negative exponential in the transform. The count at fixed $a$ is the completed sum
+\[
+ A^{-2}\sum_{u,v\bmod A}\widehat B(u)\widehat C(v)K(u,v),\quad
+ K(u,v)=\sum_{\substack{x\bmod A\ (x,A)=1\\x\equiv b_0\ (h_1)}}
+ e^{2\pi i(ux+vk_a\bar x)/A}.
+\]
+When $u,v$ are multiples of $a$, the phase depends only on the two prescribed residues modulo $h_1$, and the number of units in the specified class is $\varphi(A)/\varphi(h_1)$. Finite orthogonality gives their total contribution as
+\[
+ \frac{\varphi(A)}{\varphi(h_1)a^2}
+ \big(B/h+O(1)\big)\big(C/h+O(1)\big).
+\]
+This accounts for all frequencies that are multiples of $a$, not only the zero frequency. For the others, expanding the residue restriction by $h_1$ additive characters and applying Weil gives
+\[
+ |K(u,v)|\le\tau(A)h_1\sqrt a\,(u,v,a)^{1/2}.
+\]
+Indeed $(u+ja,vk_a,A)\le h_1(u,v,a)$ for every frequency $j$ of the mask. For a progression of length $N_0$ and step $h_2$ coprime to $A$, the geometric sum for its Fourier transform, divided by $A$, is $\ll\min(N_0/A,1/|w|)$ at nonzero least absolute residue $w\equiv uh_2\pmod A$; the zero frequency is $N_0/A$. Consequently the ordinary absolute Fourier sum is $\ll N_0/A+\log(2A)$, and
+\[
+ \sum_{u\not\equiv0\ (a)} \frac{|\widehat B(u)|}A (u,a)^{1/2}
+ \ll \tau(a)\log(2A).
+\]
+For the latter bound, $(u,a)=(w,a)$, and summing $\sum_{e\mid a,e\mid w}\sqrt e/|w|$ costs $\ll\log(2A)\sum_{e\mid a}e^{-1/2}$. The same bound holds for $C$. Split the nonexceptional pairs into $a\nmid u$, and $a\mid u,a\nmid v$; apply this weighted estimate to the nondivisible frequency and the ordinary estimate to the other. Their total is $\ll_\eta h^2 a^{1/2+\eta}(1+H/T)$, absorbing divisor and logarithmic factors (including those in $h$) into the displayed power bounds. Since $\varphi(A)=h_1\varphi(a)$, expanding the two counts in the exceptional-frequency term gives main value
+\[
+ \frac{BC}{h^2}\frac{\varphi(a)}{a^2}\frac{h_1}{\varphi(h_1)}
+\]
+with error $O(h(1+H/T))$. Summing these errors over $a\asymp T$ proves the error in \eqref{eq:detcount}.
+
+To sum the main term, observe that $h_1=(a_0,h)$ is constant on the class and
+\[
+ \frac{\varphi(a)}a\frac{h_1}{\varphi(h_1)}=
+ \sum_{e\mid a,(e,h)=1}\frac{\mu(e)}e.
+\]
+For such $e$, the constraints on $a$ give one progression modulo $eh$. Partial summation of the elementary progression count on $I_a$ yields the sum of $1/a$ as $J/(eh)+O(1/T)$, uniformly even if the modulus exceeds the interval length. Hence the sum of the displayed totient factor divided by $a$ is
+\[
+ \frac J h\prod_{p\nmid h}(1-p^{-2})+O(\log(2T)/T).
+\]
+Truncating at $e\le c_2T$ has a negligible tail. Since $|\mathrm{SL}_2(\mathbb Z/h\mathbb Z)|=h^3\prod_{p\mid h}(1-p^{-2})$, this gives precisely the main term claimed.
+\end{proof}
+
+\begin{theorem}[Two rough complementary factors in a dyadic norm band]\label{thm:roughdet}
+For fixed $\lambda>0$, uniformly for $X^\lambda\le P\le 3X$, count pairs $(n,r)$ with $X<n\le2X$, $P<r\le2P$, $r\mid n^2+1$, $r\le\sqrt{n^2+1}$, such that both $r$ and $(n^2+1)/r$ have no prime factor at most $X^\lambda$. Then the count is $\ll_\lambda X/(\log X)^2$. In particular, for distinct primes $p\le q$ and $p q=n^2+1$, the same upper bound holds for $P<p\le2P$ whenever $X^\lambda\le P\le3X$.
+\end{theorem}
+\begin{proof}
+By the Gaussian ideal correspondence of Section \ref{sec:gauss}, there are Gaussian integers with respective norms $r$ and $(n^2+1)/r$ and product $n+i$. Multiplication by opposite units allows the first real coordinate $a$ to be positive and at least the absolute value of its imaginary coordinate $b$. With $T=\sqrt P$, $H=X/T$, the resulting determinant-one matrix (negate the real coordinate of the second factor) lies in a box as in Lemma \ref{lem:detbox}, with $a\in[T/\sqrt2,2T]$, $|b|\le2T$, $|c'|\le5H$. Here $H\ge T/3$ and $T\ge X^{\lambda/2}$. Counting all such matrices is an upper bound for the pairs: each admissible pair has a representative and a given matrix determines its product and first norm. There is no averaging of the imaginary part. We sieve the two row norms $U_1=a^2+b^2$, $U_2=(c')^2+d^2$ in this larger box.
+
+For each prime $\ell$, the local density $\beta(\ell)$ of $\ell\mid U_1U_2$ among determinant-one residues is
+\[
+ \beta(2)=2/3,\quad
+ \beta(\ell)=0\quad(\ell\equiv3\bmod4),\quad
+ \beta(\ell)=\frac4{\ell+1}-\frac2{\ell(\ell+1)}\quad(\ell\equiv1\bmod4).
+\]
+A row is uniform over the nonzero vectors. At a split prime the isotropic vectors occupy two lines, hence one row has probability $2/(\ell+1)$ of isotropy. Given an isotropic first row, precisely one of the $\ell$ permissible second rows is isotropic, namely the one on the other line. At 2 the sole isotropic line cannot contain both rows. Inert primes have no isotropic nonzero row. This proves the formulas, all less than 1, and the sieve dimension is 2 by rational prime Mertens in the fixed progression $1\bmod4$. For squarefree $h$, CRT and \eqref{eq:detcount} give
+\[
+ \#\{\gamma:h\mid U_1U_2\}=\beta(h)T_0+O_\eta(h^5 X T^{-1/2+\eta}),
+ \qquad \beta(h)=\prod_{\ell\mid h}\beta(\ell).
+\]
+The exponent $5$ allows summing over all at most $h^3$ determinant-one classes. It is deliberately nonoptimal.
+
+Use the elementary Selberg quadratic upper bound as in the proof of \eqref{eq:uniformquotientsieve}. Let $R=X^{\lambda/200}$ and allow only primes with $\beta(\ell)>0$, using $g_0(\ell)=\beta(\ell)/(1-\beta(\ell))$. The square weight with $\lambda_1=1$ and $|\lambda_d|\le1$ supported on squarefree $d\le R$ has main quadratic form $1/G(R)$ where $G(R)=\sum_{d\le R}g_0(d)$ on that support. It is at least 1 on every input free of primes up to $R$. For sufficiently small fixed $c_0>0$, the Euler mass $\prod_{\ell\le R^{c_0}}(1+g_0(\ell))\asymp(\log R)^2$ has at least half its weight on $d\le R$, by the independent-prime Markov argument in that earlier proof. Thus $G(R)\gg(\log R)^2$. Take $\eta=1/4$. The total error in the Selberg form is $O(R^{12}XT^{-1/4})$, using $[d,e]\le R^2$ and at most $R^2$ pairs. Since $T\ge X^{\lambda/2}$, it is $O(X^{1-\lambda/20})$ after weakening the exponent. The resulting upper bound is $O_\lambda(X/(\log X)^2)$. This applies to the required rough factors since $R<X^\lambda$, and also to the two primes in the last assertion.
+\end{proof}
+In particular the count of genuine semiprime values with smaller prime in $[X^{1-\delta},3X]$ is $O((\delta+1/\log X)X/\log X)$, uniformly for $0<\delta\le1/4$: sum dyadic bands and apply the theorem with fixed $\lambda=1/2$. This is an upper bound for the actual arithmetic pairs, not for a model. The determinant count and two-dimensional Selberg sieve are classical methods; no priority claim is made for this specific application. The uniform anisotropic box estimate and the following use of it are included with full proofs.
+
+\section{Suppressing the entire semiprime contribution to a signed main term}\label{sec:semiprimesuppression}
+The preceding theorem makes it possible to handle the genuine semiprime inputs in a suitably chosen signed detector. This uses a different detector from the sharp signed remainder, and it does not use cancellation of M\"obius on prime cofactors.
+\begin{theorem}[Semiprime suppression]\label{thm:semiprimesuppression}
+For every $\eta>0$ there is a fixed real $W\in C_c^\infty(\mathbb R)$ equal to 1 near zero and supported for nonnegative arguments below some $\theta<1$, such that for $g(n)=n^2+1$ and $\mathcal L_n$ of \eqref{eq:smoothL},
+\[
+ \sum_{X<n\le2X}\mathcal L_n=\mathfrak S_g X+O_{W,A}(X(\log X)^{-A}),\qquad
+ \sum_{\substack{X<n\le2X\\g(n)=pq,\ p,q\ {\rm prime}}}|\mathcal L_n|\le\eta X
+\]
+for all sufficiently large $X$ and each fixed $A>0$. The weight still equals $\log g(n)$ on every prime input for sufficiently large $X$.
+\end{theorem}
+\begin{proof}
+Fix small positive $\varepsilon,\delta\le1/4$. On $t\ge0$ choose a smooth cutoff $\chi_0(t)$ equal to 1 for $t\le\varepsilon/2$ and 0 for $t\ge\varepsilon$, valued in $[0,1]$. Choose a second smooth cutoff $\chi_1(t)$ equal to 1 for $t\le1-\delta$ and 0 for $t\ge1-\delta/2$, also valued in $[0,1]$. Put
+\[
+ W(t)=\chi_1(t)\frac{2-t\chi_0(t)}{2-t}
+ \quad(0\le t<1),\qquad W(t)=0\quad(t\ge1),
+\]
+and extend smoothly to negative arguments with compact support, equal to 1 near 0. In particular $\|W\|_\infty$ for $t\ge0$ is bounded by 2, independently of the two parameters. The smooth-main-term theorem applies with this fixed weight. The input $g(n)=pq$ cannot be a square since $n^2<n^2+1<(n+1)^2$. Take $p<q$, $t=\log p/L$. As $q\ge\sqrt{g(n)}>X$, the support excludes both $q$ and $pq$. The exact summand is
+\begin{equation}\label{eq:semiph}
+ \mathcal L_n=\log g(n)-(\log g(n)-\log p)W(t)
+ =L[2-(2-t)W(t)]+(\log g(n)-2L)(1-W(t)).
+\end{equation}
+The second logarithmic difference is bounded absolutely on this input interval.
+
+For $p\le X^\varepsilon$, the first bracket is $t\chi_0(t)$ and $|1-W(t)|\ll t$, with uniform constants. Thus $|\mathcal L_n|\ll\log p$. Equation \eqref{eq:uniformquotientsieve} and the prime-weight summation in Theorem \ref{thm:extreme} give a total $O(X(\varepsilon+1/L))$, uniformly in $\varepsilon$. For $X^\varepsilon<p<X^{1-\delta}$ the bracket vanishes exactly, hence $|\mathcal L_n|=O(1)$. By Theorem \ref{thm:roughdet} applied with a fixed exponent $\lambda=\varepsilon/2$, summing dyadic bands gives $O_\varepsilon(X/L)$ such inputs. For $p\ge X^{1-\delta}$, use $|\mathcal L_n|\ll L$ and the uniform near-balanced bound after Theorem \ref{thm:roughdet}, giving $O(X(\delta+1/L))$. Combining the three estimates yields
+\[
+ \sum_{g(n)=pq}|\mathcal L_n|\le C(\varepsilon+\delta)X+O_\varepsilon(X/L)
+\]
+with an absolute $C$. Choose the two fixed parameters sufficiently small in terms of $\eta$ and then take $X$ sufficiently large. Prime inputs have only divisor 1 in the support and keep their exact logarithmic weight.
+\end{proof}
+This result removes semiprime mass from an evaluated signed main term without any parity hypothesis. The cost is that the contribution from values with at least three prime factors is not known to be nonpositive or small. The signed detector does not have the sign property of the Richert weights used in the quadratic almost-prime theorem \cite{IwaP2}; a lower bound for a Richert-weight sum cannot be subtracted from an upper bound for a different signed sum. In particular the semiprime suppression does not upgrade the known $P_2$ result to primes.
+
+A further precise one-sided reduction follows from the same two-factor bound. For a fixed $\lambda>2/5$ with $\lambda<1$, take the above $W$ with $\varepsilon<\lambda$ and $0<\delta\le1/4$. On the squarefree values $N=g(n)$ with $P^-(N)>X^\lambda$, each nonunit divisor is past the lower transition, and all such values have at most four prime factors for sufficiently large $X$. Define the half-divisor signed sum $A(N)=\sum_{d\mid N,d<\sqrt N}\mu(d)$. Comparison with \eqref{eq:semiph}'s kernel (now for every divisor) gives
+\[
+ \mathcal L_n=2L A(N)+O_\lambda(1)+O\left(L\#\{d\mid N:X^{1-\delta}\le d<\sqrt N\}\right).
+\]
+This is because the log-kernel is constant 2 in normalized units below the upper transition, apart from the $O(1)$ error from $\log N-2L$, and the remaining half-divisors lie in the indicated band. For squarefree composites with two or four factors, $A(N)=0$ by complementary pairing, and for three factors it is 0 or $-2$: if one prime is above $\sqrt N$, all subsets of the other two are below; otherwise only 1 and the three singleton divisors are below. There is no equality at the midpoint for these squarefree values. The rough-input count is $O_\lambda(X/L)$ by the one-dimensional upper sieve, and every near-balanced divisor and cofactor in the error is rough. Theorem \ref{thm:roughdet} with a fixed sufficiently small exponent depending only on $\lambda$ bounds the total number of these divisors by $O_\lambda((\delta+1/L)X/L)$. Therefore
+\begin{equation}\label{eq:roughlower}
+ \sum_{\substack{X<n\le2X\\g(n)\ {\rm prime}}}\log g(n)\ \ge\!
+ \sum_{\substack{X<n\le2X\\P^-(g(n))>X^\lambda\\\mu^2(g(n))=1}}\mathcal L_n
+ -O_\lambda((\delta+1/L)X).
+\end{equation}
+Here $\lambda<1$ ensures that all prime inputs are included. The bound is one-sided and uses the actual two complementary factors. A positive lower bound for the rough signed sum on the right, exceeding the transition error, would prove the desired all-large-$X$ prime lower bound. It is not established. The uniform small-factor pruning \eqref{eq:smallabsmass} permits small fixed roughness exponents for a fixed cutoff, but does not reach a prescribed exponent $>2/5$. Its constants depend on the cutoff; moreover the lower transition of this particular kernel carries the derivative at zero needed for the main term. There is no justification for discarding that whole transition with an arbitrarily small cost. The first moment of the signed detector is not an estimate for its rough restriction. A direct attempt to combine the $P_2$ Richert weight with this detector would require a new evaluated signed product (or a pointwise nonnegative majorant of the unwanted part); neither follows from the small-LCM computation. These are the remaining substantive gaps, not changes to the target.
+
 \section{Relationship to prior work and adversarial checks}
 The Golomb-calculus approach of Hindry--Rivoal \cite{HR} derives signed series and the singular-series constant, and identifies an unproved interchange needed for the prime-value asymptotic. We use classical reciprocal-zeta cancellation as in their treatment, not a new proof of that cancellation. The finite result here is a common-LCM truncation of the product of the individual von Mangoldt divisor expansions, with explicit progression error and a multivariate signed hyperbolic cutoff. Bad-prime shared divisors are included by inclusion-exclusion. The unknown large-LCM sum is not evaluated by the signed-series calculation. For a single polynomial the underlying one-variable evaluation is classical in spirit; no assertion of historical novelty for it is made. We have not found an exact matching general common-LCM formulation in the sources examined, but the literature check is not exhaustive.
 
@@ -427,6 +686,9 @@ The support bound for a quadratic uses the primality of the inner variable only 
 
 \paragraph{Checkpoint.}
 The shortest established chain is Theorem \ref{thm:main} plus $R_F=o(X)$, then the prime-power removal and dyadic summation. The first unknown step is the aggregate signed large-LCM estimate, already for the exact expression \eqref{eq:Rquad}. For infinitude it would suffice to prove the strict limsup bound in Corollary \ref{cor:remainder} for $g$. An unrestricted extension of a bilinear local-density estimate at the balanced endpoint cannot supply it; Theorem \ref{thm:endpoint} gives a quantitative obstruction. For the stronger all-dyads lower bound, it suffices to prove $R_F(X;Z)\ge(-\Sg+\eta)X$ with fixed $\eta>0$ for all sufficiently large $X$; this is not established. Corollary \ref{cor:semiprime} also reduces the entire unbalanced quadratic prime-factor range to the weighted genuine semiprime count, up to $O(X/\log X)$. Theorem \ref{thm:extreme} allows us to remove the extreme prime-factor set at cost at most $\Sg X/4$ by taking $\varepsilon$ small enough. The next mathematical target is a one-sided bound on the actual structured remainder outside that set, retaining the M\"obius signs rather than optimizing over arbitrary cofactor weights. The rational almost-isometry and the Gaussian separator show why such optimization or raw graph expansion cannot substitute for arithmetic structure. A bound $\sum_{n\notin\mathcal E_\varepsilon}R_{F,n}\ge-\Sg X/2$ for all large $X$ would suffice for a margin $\Sg/4$; cancellation of the full remainder to $o(X)$ is still needed for the conjectured asymptotic. Merely reducing the error in the subcritical moment, enlarging a quotient-tail cutoff, or choosing a favorable shift anew at each scale does not accomplish this. The full fixed-family conjecture remains unresolved.
+
+\paragraph{Updated constructive checkpoint.}
+Theorems \ref{thm:sector}, \ref{thm:squarefilter}, \ref{thm:smooth}, \ref{thm:roughdet} and \ref{thm:semiprimesuppression} give additional genuine arithmetic estimates. The first uses Pascadi's published fixed-shift Type II estimate strictly in its range. The smooth detector uses standard smooth truncated M\"obius techniques (compare the Goldston--Y\i ld\i r\i m divisor sum in Green--Tao \cite{GT}) together with the Nair--Tenenbaum theorem; the uniform absolute pruning is an explicit consequence proved above. The determinant upper sieve uses ordinary Weil bounds, not an expansion assertion about the raw graph. It is not a lower-bound sieve for the two prime norms. There is no known positive margin in the full sharp remainder or its smooth counterpart. Equation \eqref{eq:roughlower} gives a more focused new target: a positive rough signed mean exceeding the small transition-band cost. Its proof does not require all higher-factor strata individually to cancel. To reach general Bateman--Horn one still needs a structured signed estimate on the actual fixed polynomial families. No new claim of historical priority or peer review is made.
 
 \paragraph{AI disclosure.}
 The proof development, adversarial checks, literature comparison and manuscript writing used substantial assistance from OpenAI ChatGPT (GPT-6.2) in regular Chat. The title-page email addresses are the only contact byline. The results were internally checked, not independently peer reviewed or formally verified. Classical analytic number theory theorems are cited rather than claimed as new. This private draft makes no priority claim and has not been submitted or posted externally.
@@ -448,5 +710,9 @@ The proof development, adversarial checks, literature comparison and manuscript 
 \bibitem{Lichtman} J. D. Lichtman, Improved bounds for the binary Chowla conjecture, preprint, v1 (20 November 2026), \href{https://arxiv.org/abs/2611.28392v1}{arXiv:2611.28392v1}, Sections 2.1, 6.
 \bibitem{IwaP2} H. Iwaniec, Almost-primes represented by quadratic polynomials, \emph{Invent. Math.} 47 (1978), 171--188. \href{https://doi.org/10.1007/BF01578070}{DOI:10.1007/BF01578070}.
 \bibitem{HLR} B. Huang, J. Liu and Z. Rudnick, Gaussian primes in almost all narrow sectors, \emph{Acta Arith.} (2020), \href{https://doi.org/10.4064/aa190331-23-7}{DOI:10.4064/aa190331-23-7}.
+\bibitem{Pas} A. Pascadi, Large sieve inequalities for exceptional Maass forms and the greatest prime factor of $n^2+1$, \emph{Forum Math. Pi} 14 (2026), e8, 1--54. \href{https://doi.org/10.1017/fmp.2026.10025}{DOI:10.1017/fmp.2026.10025}, Notation 6.2 and Proposition 6.4(i).
+\bibitem{NT} M. Nair and G. Tenenbaum, Short sums of certain arithmetic functions, \emph{Acta Math.} 180 (1998), 119--144. \href{https://doi.org/10.1007/BF02392880}{DOI:10.1007/BF02392880}.
+\bibitem{Hen} K. Henriot, Nair--Tenenbaum bounds uniform with respect to the discriminant, \emph{Math. Proc. Cambridge Philos. Soc.} 152 (2012), 405--424. \href{https://arxiv.org/abs/1102.1643}{arXiv:1102.1643}, Theorem 1, (1.1).
+\bibitem{GT} B. Green and T. Tao, The primes contain arbitrarily long arithmetic progressions, \emph{Ann. of Math.} 167 (2008), 481--547, Definition 9.2 (Goldston--Y\i ld\i r\i m truncated divisor sum).
 \end{thebibliography}
 \end{document}
